@@ -23,3 +23,4 @@
 
 ## Decisions
 - 2026-11-24: graphify built locally per teammate; gstack used via CLAUDE.md section only (no team mode).
+- 2026-12-01: brainstorm (office hours) scored 13 ideas in `docs/memos/tool-brainstorm-2026-12-01.md`; finalists Dottor Muffa, Scuola di Casa, Importa + Radiografia. Squad picks the lead by 4 Dec. Mama already plans a quote MCP (deck slide 9): ours can only complement it.
