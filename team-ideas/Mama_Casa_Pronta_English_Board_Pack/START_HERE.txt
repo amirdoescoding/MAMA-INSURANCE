@@ -1,0 +1,21 @@
+MAMA CASA PRONTA / BOARD CASE
+
+Open Mama_Casa_Pronta_Board_Presentation.html in Chrome or Edge. The English
+product demo is inside the opening slide. A product screenshot uses a fictional
+tenant journey. Open the demo to show the working plan and optional handover
+tools. Use fictional meter values. Escape or Close returns to the slide.
+
+Arrow keys move the slides. F opens full screen, E opens evidence, M opens the
+index and P opens separate synchronized presenter notes and the timer. The
+nine main slides cover ten minutes. Slide ten is the Q&A appendix.
+
+The partner capacity and holdout examples show how to test assumptions.
+The investment simulator opens with incrementality unmeasured. Try the 95%
+preset and the 95% + delay preset. The values are conditional model outputs.
+Use the workbook for the monthly budget, benchmark inputs and release gates.
+
+The PDF is a static backup. The English tool also opens on its own. The
+presentation and prototype need no connection for the demo. The voluntary
+Mama quote link opens the real external site and requires an internet connection.
+A public deployment, five real usability sessions and verified Mama outcome
+matching remain to be completed.
