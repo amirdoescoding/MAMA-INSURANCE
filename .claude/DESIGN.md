@@ -26,7 +26,8 @@ Sources: `assets/Brand kit/Mama brand kit for the squad.docx`, the company deck,
 
 - **DM Sans** for everything (Google Fonts): 400 text, 500 lead, 700 titles and numbers.
 - **Neulis Cursive Bold** only for short highlights (2nd title line, label). Not on Google Fonts:
-  fallback is DM Sans Bold in the same colour. Never for body or numbers.
+  fallback is **Playpen Sans 800** (Google Fonts, OFL, the closest of 12 compared), then DM Sans Bold, in the
+  same colour. Never for body or numbers.
 - **Title pattern:** two lines. Line one DM Sans Bold, ink. Line two orange, cursive. E.g. "Casa in ordine / senza pensieri".
 - Scale seen on site (desktop → mobile): H1 54 → 32, H2 48 → 28, H3 22, lead 26/500 grey `#434343`, body 16/24.
   Tight title leading (1.0 to 1.1), slight negative tracking.
@@ -42,6 +43,39 @@ Sources: `assets/Brand kit/Mama brand kit for the squad.docx`, the company deck,
   5% opacity behind content, `#FF957C` 24% on orange. No boxes, lines, shadows or decorative icons to fill space.
 - **Logo:** `Mama logo orange.png` on light, `Mama logo white.png` on orange. Proportional resize only, free space around.
 - Payoff when needed: "**Insurance,** made simple". Address: mamainsurance.it.
+
+## Motion and feel (Emil Kowalski rules, enforced)
+
+- **Every animation needs a job:** feedback, spatial context or a state change. Cut pure decoration.
+  Don't animate actions people repeat 100+ times a day, or anything triggered by the keyboard.
+- **Easing:** never use ease-in on UI. Use ease-out for entering and exiting elements, and ease-in-out only for
+  elements already on screen that move or morph. Default curve token: `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`.
+- **Timing:** keep standard UI under 300 ms. Buttons 100 to 160 ms, tooltips 125 to 200 ms, dropdowns 150 to 250 ms.
+  Make spinners spin fast. Delay the first tooltip, then open adjacent ones with 0 ms delay.
+- **Origin-aware:** dropdowns, popovers and menus scale from their trigger (`transform-origin` set at the trigger),
+  never from the centre. Modals stay centred.
+- **Physics:** never animate from `scale(0)`; start at `scale(0.95)`. Buttons get `scale(0.97)` on `:active`.
+  Add a 2 px blur during awkward crossfades.
+- **Interruptible:** use CSS transitions or springs, not keyframes, for anything a user can reverse.
+  Capture pointer events on drag and ignore extra touch points. Dismiss drawers on flick velocity (> 0.11) or distance.
+- **Performance:** animate only `transform` and `opacity`. Never update a parent CSS variable during a drag.
+- **Edge cases:** wrap hover effects in `@media (hover: hover) and (pointer: fine)`. Honour
+  `prefers-reduced-motion` by cutting movement and keeping fades.
+- Review motion at 2 to 5x slow motion in DevTools, then again the next day.
+
+## Design system enforcement (agents must follow)
+
+- **Semantic tokens only.** Name colours, spacing, radius and motion by role (`--color-action`, `--color-text`,
+  `--surface-card`, `--radius-card`, `--duration-fast`, `--ease-out`). Raw hex, px or ms values live only in the
+  token file. Components never use them directly.
+- **Strict, type-safe props.** Every component has typed props (TypeScript `Props` interface in Astro), with unions
+  for variants (`variant: 'primary' | 'secondary'`). No free-form `class` or `style` passthrough that bypasses tokens.
+- **Lint rules:** Stylelint bans raw colours and durations outside the token file and bans `ease-in`. ESLint plus
+  `astro check` with strict TypeScript.
+- **CI fails on misuse:** a GitHub Action runs `astro check`, lint and build on every PR. A token or prop
+  violation fails the PR.
+- **Document every component:** a short comment block on top of each component says when to use it, when not to,
+  and its variants. Keep a `site/COMPONENTS.md` index.
 
 ## Tone of voice (Italian for anything users see)
 
@@ -74,8 +108,9 @@ Same tags everywhere. Log every click as a funnel event.
 ## MamaWiki addendum
 
 - **Logo is a lockup, not a redraw.** Brand kit: resize the Mama logo only proportionally. Never stretch, recolour,
-  redraw it or add effects, and leave free space around it. "Wiki" sits beside the untouched logo with clear space,
-  in the same colour (cursive, or the DM Sans Bold fallback). Files: `assets/mamawiki/`.
+  redraw it or add effects, and leave free space around it. All the identity comes from how "wiki" is set: Playpen
+  Sans 800 (the cursive fallback). v1 (plain DM Sans) was rejected as dull. The v2 variants (A signature, B orange
+  label, C stacked, D tilted label) are in `assets/mamawiki/v2/`, waiting for the user's pick.
 - **wikiHow structure, Mama look.** We borrow the structure: numbered steps, one picture per step, "Cosa ti serve",
   tips and warnings, difficulty and time. We don't borrow its colours, logo or illustration style.
 - **Step illustrations are content.** This is the one exception to the "no graphics" rule: one illustration per step,
