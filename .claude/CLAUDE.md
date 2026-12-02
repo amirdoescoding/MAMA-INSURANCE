@@ -28,10 +28,39 @@ Final pitch to CEO, CMO (Giulia Ferraris) and CFO (Marco Bellini, the hardest to
 - Every number maps to D1 to D3 or a named public source (ISTAT, ANIA, Google Trends, rate cards). State VAT on
   every price. No automated scraping of third-party sites. Case data is synthetic. Key facts in @MEMORY.md.
 
+## Chosen tool: MamaWiki (decided 2026-12-02)
+
+A free, Mama-branded, wikiHow-style site of Italian how-to guides for **home problems and chores**. Why: Mama
+wins high-intent "assicurazione casa" searches, but every insurer bids for them. Task searches are ~13x bigger at
+1/5 of the CPC (D2). A mum protects (insurance) and teaches (MamaWiki).
+
+- **Funnel:** short-form video (awareness) → guide found on Google or in an AI chat (consideration) → user solves
+  the problem → taps "Hai risolto?" → only then the Mama quote CTA → quote on mamainsurance.it.
+- **Activation (core task):** reaches the last step of a guide **and** taps "Hai risolto?" (yes or no).
+- **Scope:** home only, because Mama sells home cover only today (tenants, owners, landlords). Nat-cat prep guides are
+  fine as content, but carry no insurance CTA until Mama sells nat-cat.
+- **Owner split:** the user owns the platform (MamaWiki) and the short-form video.
+- Sitemap and AI-visibility spec: `docs/mamawiki/sitemap.md`. Logo: `assets/mamawiki/`.
+
+### MamaWiki content rules
+
+- Everything users see is in Italian, in the tone from @DESIGN.md. Run all copy through `stop-slop`.
+- The CTA comes **after** the last step and the "Hai risolto?" tap. One CTA per page, never in the middle of a guide.
+- Marketing consent is its own block, separate from the CTA and from the guide.
+- Every guide carries a disclaimer. Any step touching electricity, gas, structure or heights adds a
+  "Quando chiamare un professionista" box.
+- Never promise cover that Mama doesn't sell. Insurance claims must match mamainsurance.it.
+- Every guide maps to a D1 pain theme or a D2 keyword (cite it in the sitemap).
+- We call it retention, never a "trap". The case names a free tool that feels like a trap as a brand risk.
+- AI visibility: `sitemap.xml`, `robots.txt` that allows AI crawlers, `llms.txt`, JSON-LD, and answer-first
+  paragraphs. These make pages citable. They don't guarantee a ranking.
+
 ## Design
 
 - UI and every visual deliverable (tool, memo, deck) follow @DESIGN.md (brand kit + mamainsurance.it).
 - Exhibit 5 checklist in DESIGN.md is the tool's definition of done.
+- **Mockup first:** before any UI/UX work, make a mockup with the `canvas-design` skill and get the user's approval.
+  Only then build.
 
 ## Context via Graphify (read first)
 
@@ -54,11 +83,23 @@ Lean on `/office-hours` and `/plan-ceo-review` for strategy, `/qa` for the live 
 
 - Always use the relevant subagents (`.claude/agents/`) and skills for the task: gstack, canvas-design,
   impeccable, xlsx/docx/pptx/pdf, dataviz. Run independent work in parallel.
+- **Allocate work to subagents.** The main thread plans, splits the work, reviews and integrates. Independent tasks
+  go to parallel subagents.
+
+| Task | Skills / agents |
+|---|---|
+| Mockups (always first) | `canvas-design` |
+| UI build and critique | `impeccable`, `design-taste-frontend`, `no-slop-ui`, `antislop-layoutmobile`, `frontend-developer` agent |
+| Motion and polish | `emil-emil-design-eng`, `emil-animate`, `emil-review-animations` |
+| Copy (Italian UI, guides, docs) | `stop-slop`, `ai-writing-auditor` agent, `content-marketer` agent |
+| SEO and AI visibility | `seo-specialist` agent, `organic-growth-advisor` |
+| Short-form video | `remotion-*`, `hyperframes:*`, `onetake` |
+| QA before merge | `/qa`, `accessibility-tester` agent, `/review` |
 
 ## **GIT**
 
 - Always create a new branch for every new feature. Never work on `main`.
-- Split work into small, focused commits.
+- **One PR per session.** Split the work into small, focused commits inside that PR.
 
 ## 1. Think Before Coding
 
