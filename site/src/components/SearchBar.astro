@@ -1,6 +1,6 @@
 ---
 /**
- * SearchBar: filters guides on the client as you type. Any word can match (first 4 letters), results ranked by
+ * SearchBar: filters guides on the client as you type. Any word of 3+ letters can match (word start, first 4 letters), ranked by
  * words hit. Arrows move, Enter opens, Esc closes. No match shows `popular` chips and `browse` links, never a dead end.
  * Use on home. Not for site-wide full-text search (add Pagefind when there are 50+ guides).
  */
@@ -70,16 +70,19 @@ const t = ui[lang];
     let logged = '';
     let timer = 0;
 
-    // Any word can match; a word matches on its first 4 letters ("rotto" finds "rotta"). Ranked by words hit.
+    // Any word of 3+ letters can match the start of a word, on its first 4 letters ("rotto" finds "rotta").
+    // Each word counts 1 / (guides it hits), so "muffa" outweighs "come". Top 5 by score.
+    const split = (s: string) => norm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+    const hays = items.map((it) => split([it.a, it.b, ...it.keywords].join(' ')));
     const match = (q: string) => {
-      const words = norm(q).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map((w) => w.slice(0, 4));
+      const words = split(q).map((w) => w.slice(0, 4));
+      const hit = words.map((w) => hays.map((h) => h.some((x) => x.startsWith(w))));
+      const score = items.map((_, i) => hit.reduce((sum, row) => sum + (row[i] ? 1 / row.filter(Boolean).length : 0), 0));
       return items
-        .map((it, i) => {
-          const hay = norm([it.a, it.b, ...it.keywords].join(' '));
-          return { it, i, n: words.filter((w) => hay.includes(w)).length };
-        })
+        .map((it, i) => ({ it, i, n: score[i] }))
         .filter((h) => h.n > 0)
         .sort((x, y) => y.n - x.n || x.i - y.i)
+        .slice(0, 5)
         .map((h) => h.it);
     };
 
@@ -264,7 +267,7 @@ const t = ui[lang];
     text-transform: uppercase;
   }
 
-  .results a {
+  .results :global(a) {
     display: grid;
     gap: 2px;
     min-height: var(--touch);
@@ -273,7 +276,7 @@ const t = ui[lang];
     text-decoration: none;
   }
 
-  .results a[aria-selected='true'] { background: var(--surface-cream); }
+  .results :global(a[aria-selected='true']) { background: var(--surface-cream); }
   .results :global(.a) { color: var(--color-title); font-weight: 700; }
   .results :global(.b) { color: var(--color-muted); font-size: 0.9375rem; }
 
@@ -315,7 +318,7 @@ const t = ui[lang];
   .browse a span { color: var(--color-muted); font-size: 0.875rem; }
 
   @media (hover: hover) and (pointer: fine) {
-    .results a:hover, .chips a:hover { background: var(--surface-cream); }
+    .results :global(a:hover), .chips a:hover { background: var(--surface-cream); }
     .browse a:hover { color: var(--color-action-text); }
   }
 </style>
