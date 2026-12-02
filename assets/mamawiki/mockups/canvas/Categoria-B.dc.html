@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Categoria B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Playpen+Sans:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000}a:hover{color:#D73E17}
+.r{width:390px;min-height:1200px;background:#fff;color:#000;font:400 16px/24px 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.g{padding:0 16px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:#F2EEE9}
+.lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button.on{background:#fff;color:#212121;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h1{margin:0;font:700 32px/1.05 'DM Sans',sans-serif;letter-spacing:-.02em;color:#fff}
+.gt{margin:0;font:700 19px/24px 'DM Sans',sans-serif;color:#212121;letter-spacing:0}
+h3{margin:0;font:700 19px/24px 'DM Sans',sans-serif;color:#212121}
+.cur{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;color:#fff;letter-spacing:-.01em}
+p{margin:0}
+.band{position:relative;overflow:hidden;margin:0 16px;padding:22px 18px 24px;border-radius:20px;background:#D73E17;color:#fff}
+.tabs{display:flex;gap:8px}
+.tab{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#F2EEE9;color:#212121;font:500 14px 'DM Sans',sans-serif}
+.tab.on{background:#212121;color:#fff}
+.big{border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ph{height:170px;background:#d9d4cc;position:relative}
+.phl{position:absolute;left:10px;bottom:8px;font:500 11px/16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:6px}
+.badge{position:absolute;left:10px;top:10px;padding:3px 10px;border-radius:999px;background:#fff;color:#C2380F;font:700 12px/18px 'DM Sans',sans-serif}
+.meta{display:flex;gap:8px;margin-top:8px}
+.pill{padding:3px 10px;border-radius:999px;background:#FCF7F1;font:500 13px/18px 'DM Sans',sans-serif;color:#212121}
+.foot{padding:22px 16px 26px;background:#212121;color:#d0d0d0;font-size:13px;line-height:20px}
+.foot b{color:#fff}
+</style>
+</helmet>
+<div class="r">
+<div class="hdr"><img src="/_blob/93cc2f50d210b2e1f315a81fca4ceafe" alt="MamaWiki" style="height:40px"><div class="lang"><button class="{{itCls}}" onClick="{{setIt}}">IT</button><button class="{{enCls}}" onClick="{{setEn}}">EN</button></div></div>
+<div class="band">
+<img src="/_blob/52fec50effef3feae4a62b62414c02d3" alt="" aria-hidden="true" style="position:absolute;width:240px;right:-60px;bottom:-50px;opacity:.24">
+<div style="position:relative;display:flex;flex-direction:column;gap:10px">
+<p style="font:500 13px 'DM Sans',sans-serif;color:#fff">Home › {{t.cat}}</p>
+<h1>{{t.h1a}}<span class="cur">{{t.h1b}}</span></h1>
+<p style="font:500 16px/23px 'DM Sans',sans-serif;color:#fff;max-width:280px">{{t.lead}}</p>
+</div></div>
+<div class="g" style="padding-top:20px;padding-bottom:36px;display:flex;flex-direction:column;gap:16px">
+<div class="tabs"><sc-for list="{{t.tabs}}" as="b" hint-placeholder-count="3"><button class="{{b.cls}}">{{b.n}}</button></sc-for></div>
+<sc-for list="{{t.guides}}" as="x" hint-placeholder-count="3"><div class="big"><div class="ph"><span class="phl">{{t.photo}}</span><sc-if value="{{x.top}}" hint-placeholder-val="{{ false }}"><span class="badge">{{t.top}}</span></sc-if></div><div style="padding:14px 16px 16px"><h2 class="gt">{{x.n}}</h2><div class="meta"><span class="pill">{{x.d}}</span><span class="pill">{{x.m}}</span></div></div></div></sc-for>
+</div>
+<div class="foot"><b>MamaWiki</b> {{t.foot}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["it","en"],"default":"it"},"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const g = (n, d, m, top) => ({ n: n, d: d, m: m, top: !!top });
+    const tab = (n, on) => ({ n: n, cls: on ? 'tab on' : 'tab' });
+    const T = {
+      it: { cat: 'Acqua e muffa', h1a: 'Acqua', h1b: 'e muffa', lead: 'Perdite, macchie, muffa. Cosa fare subito e cosa fare dopo.',
+        tabs: [tab('Tutte', 1), tab('Facili'), tab('Urgenti')], photo: 'foto', top: 'La più cercata',
+        guides: [g('Come togliere la muffa dal bagno', 'Facile', '20 min', 1), g('Lavandino intasato, senza idraulico', 'Facile', '15 min'), g('Lavatrice che non scarica', 'Media', '30 min')],
+        foot: 'è un progetto gratuito di Mama Insurance (Tomorrow Labs S.r.l.).' },
+      en: { cat: 'Water and mould', h1a: 'Water', h1b: 'and mould', lead: 'Leaks, stains, mould. What to do now and what to do next.',
+        tabs: [tab('All', 1), tab('Easy'), tab('Urgent')], photo: 'photo', top: 'Most searched',
+        guides: [g('How to remove bathroom mould', 'Easy', '20 min', 1), g('Blocked sink, no plumber needed', 'Easy', '15 min'), g('Washing machine won’t drain', 'Medium', '30 min')],
+        foot: 'is a free project by Mama Insurance (Tomorrow Labs S.r.l.).' }
+    };
+    const lang = (this.state && this.state.lang) || this.props.lang || 'it';
+    return { t: T[lang], itCls: lang === 'it' ? 'on' : '', enCls: lang === 'en' ? 'on' : '',
+      setIt: () => this.setState({ lang: 'it' }), setEn: () => this.setState({ lang: 'en' }) };
+  }
+}
+</script>
+</body>
+</html>

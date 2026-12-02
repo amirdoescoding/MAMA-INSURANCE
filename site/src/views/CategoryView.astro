@@ -1,0 +1,89 @@
+---
+/**
+ * CategoryView: one category in one language (mockup Categoria B): orange header, big photo cards.
+ * Empty categories show "In arrivo". Filter tabs are left out until a category has more than 6 guides.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import GuideCard from '../components/GuideCard.astro';
+import mamaM from '../assets/mama-m.svg';
+import { ui, routes, categories, type Lang, type CategoryKey } from '../i18n/ui';
+
+interface Props { lang: Lang; category: CategoryKey }
+const { lang, category } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const cat = categories.find((c) => c.key === category)!;
+const guides = (await getCollection('guides')).filter((g) => g.data.lang === lang && g.data.category === category);
+const other = lang === 'it' ? 'en' : 'it';
+const name = cat[lang];
+const [first, ...rest] = name.split(' ');
+---
+
+<Base lang={lang} title={`${name}: MamaWiki`} description={lang === 'it' ? cat.leadIt : cat.leadEn} altUrl={routes[other].category(category)}>
+  <section class="wrap">
+    <div class="band">
+      <img src={mamaM.src} alt="" aria-hidden="true" class="m" />
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={r.home}>{t.home}</a> › {name}</nav>
+      <h1>{first}<span class="hand">{rest.join(' ')}</span></h1>
+      <p>{lang === 'it' ? cat.leadIt : cat.leadEn}</p>
+    </div>
+  </section>
+
+  <section class="wrap list">
+    {guides.length === 0 && <p class="soon">{t.soon}</p>}
+    {guides.map((g, i) => (
+      <GuideCard
+        lang={lang}
+        href={r.guide(g.data.slug)}
+        title={`${g.data.titleA} ${g.data.titleB}`}
+        image={g.data.heroPhoto ?? g.data.steps[0].image}
+        difficulty={g.data.difficulty}
+        time={g.data.time}
+        badge={i === 0 && guides.length > 1 ? t.mostSearched : undefined}
+      />
+    ))}
+  </section>
+</Base>
+
+<style>
+  .band {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-5) var(--space-4);
+    border-radius: var(--radius-section);
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+
+  .band > :not(.m) { position: relative; max-width: 36ch; }
+  .band h1, .band .hand { color: var(--color-on-action); }
+  .crumbs { font-size: var(--text-small); font-weight: 500; }
+
+  .m {
+    position: absolute;
+    right: -60px;
+    bottom: -50px;
+    width: 240px;
+    opacity: 0.24;
+    filter: brightness(0) invert(1);
+  }
+
+  .list {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .soon { color: var(--color-muted); }
+
+  @media (min-width: 768px) {
+    .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

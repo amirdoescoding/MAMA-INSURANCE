@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Ramo No A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Playpen+Sans:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000}a:hover{color:#D73E17}
+.r{width:390px;min-height:1400px;background:#fff;color:#000;font:400 16px/24px 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.g{padding:0 16px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:#F2EEE9}
+.lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button.on{background:#fff;color:#212121;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h2{margin:0;font:700 24px/1.1 'DM Sans',sans-serif;letter-spacing:-.015em;color:#212121}
+h3{margin:0;font:700 17px/22px 'DM Sans',sans-serif;color:#212121}
+p{margin:0}
+.res{padding:22px 16px;border-radius:20px;background:#FCF7F1}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.btn{height:52px;border:0;border-radius:12px;font:700 17px 'DM Sans',sans-serif;background:#fff;color:#212121;box-shadow:inset 0 0 0 1.5px #212121}
+.btn.on{background:#212121;color:#fff}
+.mia{display:flex;gap:12px;align-items:flex-start}
+.mia img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #D73E17}
+.bub{padding:14px 16px;border-radius:4px 18px 18px 18px;background:#FCF7F1}
+.pro{padding:16px;border-radius:15px;background:#212121;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #212121;font:500 14px 'DM Sans',sans-serif;color:#212121;cursor:pointer}
+.chip.on{background:#212121;color:#fff}
+.gc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:10px;align-items:center;background:#fff;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ph{height:80px;border-radius:11px;background:#d9d4cc}
+.meta{font:500 13px/18px 'DM Sans',sans-serif;color:#5e5e5e;margin-top:4px}
+.soft{padding:18px 16px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.cta-o{display:block;margin-top:14px;padding:10px 18px;border-radius:14px;background:#D73E17;color:#fff;text-decoration:none}
+.cta-o b{display:block;font:700 17px/22px 'DM Sans',sans-serif}
+.cta-o small{font:500 13px/18px 'DM Sans',sans-serif}
+.consent{padding:18px 16px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.check{display:flex;gap:10px;margin-top:12px;font-size:14px;line-height:20px;color:#212121;align-items:flex-start}
+.check input{width:22px;height:22px;margin:0;accent-color:#212121;flex:none}
+.btn2{margin-top:14px;height:44px;padding:0 18px;border:0;border-radius:12px;font:700 15px 'DM Sans',sans-serif;background:#fff;color:#C2380F;box-shadow:inset 0 0 0 1.5px #D73E17}
+.disc{padding:16px;border-top:1px solid #ECE7E1;font-size:12px;line-height:18px;color:#5e5e5e}
+</style>
+</helmet>
+<div class="r">
+<div style="display:flex;justify-content:flex-end;padding:14px 16px 0"><div class="lang"><button class="{{itCls}}" onClick="{{setIt}}">IT</button><button class="{{enCls}}" onClick="{{setEn}}">EN</button></div></div>
+<div class="g" style="padding-top:14px;padding-bottom:32px;display:flex;flex-direction:column;gap:16px">
+<div class="res"><div style="display:flex;gap:12px;align-items:center"><img src="/_blob/0bcb6dafa254f227e95853acad95ac34" alt="Mia" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #D73E17"><h2>{{t.q}}</h2></div>
+<div class="btns"><button class="btn">{{t.yes}}</button><button class="btn on">{{t.no}}</button></div></div>
+<div class="mia"><img src="/_blob/0bcb6dafa254f227e95853acad95ac34" alt="Mia"><div class="bub"><p style="font:700 13px/18px 'DM Sans',sans-serif;color:#C2380F">Mia</p><p style="font:500 16px/23px 'DM Sans',sans-serif;color:#212121">{{t.mia}}</p></div></div>
+<div class="pro"><h3 style="color:#fff">{{t.proT}}</h3><p style="font-size:15px;line-height:22px;color:#e8e8e8;margin-top:6px">{{t.pro}}</p></div>
+<h2 style="margin-top:16px">{{t.tryT}}</h2>
+<sc-for list="{{t.rel}}" as="x" hint-placeholder-count="2"><div class="gc"><div class="ph"></div><div><h3 style="font-size:16px;line-height:21px">{{x.n}}</h3><p class="meta">{{x.m}}</p></div></div></sc-for>
+<div class="soft" style="margin-top:8px"><h3>{{t.softT}}</h3><p style="font-size:15px;line-height:22px;margin-top:4px">{{t.soft}}</p><a class="cta-o" href="https://www.mamainsurance.it/?utm_source=mama_tools&amp;utm_medium=mamawiki&amp;utm_campaign=albert_bdd"><b>{{t.ctaB}}</b><small>{{t.ctaS}}</small></a></div>
+<div class="consent"><h3>{{t.conT}}</h3><p style="font-size:15px;line-height:22px;margin-top:4px">{{t.con}}</p>
+<label class="check" for="mkn"><input id="mkn" type="checkbox"><span>{{t.conC}}</span></label>
+<button class="btn2">{{t.conB}}</button></div>
+</div>
+<div class="disc">{{t.disc}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["it","en"],"default":"it"},"$preview":{"width":390,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      it: { q: 'Hai risolto?', yes: 'Sì', no: 'No', mia: 'Capita. Se la muffa torna sempre, il problema è sotto la superficie.',
+        fbT: 'Cosa non ha funzionato?', fb: ['La muffa è tornata', 'Troppo difficile', 'Mi manca un attrezzo', 'Altro'], fbThanks: 'Grazie, ci aiuta a migliorare la guida.',
+        proT: 'Quando chiamare un professionista', pro: 'La macchia supera un metro quadro. Il muro è freddo o gonfio. Senti odore di muffa anche con la finestra aperta. Chiama un idraulico o un tecnico dell’umidità.',
+        tryT: 'Prova anche', rel: [{ n: 'Come trovare una perdita d’acqua', m: 'Media · 40 min' }, { n: 'Macchia d’acqua sul soffitto', m: 'Media · 15 min' }],
+        softT: 'Se è una perdita, Mama ti copre', soft: 'L’assicurazione casa copre i danni da acqua di un tubo rotto, anche quelli al vicino.',
+        ctaB: 'Calcola il tuo prezzo', ctaS: 'in 1 minuto, su mamainsurance.it',
+        conT: 'Consigli di stagione', con: 'Una mail al mese da Mama: cosa controllare in casa prima di pioggia e freddo.', conC: 'Sì, voglio ricevere comunicazioni di marketing da Mama Insurance. Posso annullare quando voglio.', conB: 'Iscrivimi',
+        disc: 'Guida a scopo informativo. Non sostituisce il parere di un tecnico. Leggi le avvertenze.' },
+      en: { q: 'Did it work?', yes: 'Yes', no: 'No', mia: 'It happens. If the mould keeps coming back, the problem is under the surface.',
+        fbT: 'What didn’t work?', fb: ['The mould came back', 'Too hard', 'I’m missing a tool', 'Something else'], fbThanks: 'Thanks, this helps us improve the guide.',
+        proT: 'When to call a professional', pro: 'The stain is bigger than a square metre. The wall is cold or swollen. It smells musty even with the window open. Call a plumber or a damp specialist.',
+        tryT: 'Try these', rel: [{ n: 'How to find a water leak', m: 'Medium · 40 min' }, { n: 'Water stain on the ceiling', m: 'Medium · 15 min' }],
+        softT: 'If it’s a leak, Mama has you covered', soft: 'Home insurance covers water damage from a burst pipe, including damage to your neighbour.',
+        ctaB: 'Get your price', ctaS: 'in 1 minute, on mamainsurance.it (in Italian)',
+        conT: 'Seasonal tips', con: 'One email a month from Mama: what to check at home before rain and cold.', conC: 'Yes, I want marketing emails from Mama Insurance. I can unsubscribe any time.', conB: 'Sign me up',
+        disc: 'For information only. It doesn’t replace advice from a professional. Read the disclaimer.' }
+    };
+    const st = this.state || {};
+    const lang = st.lang || this.props.lang || 'it';
+    const t = T[lang];
+    const picked = st.fb === undefined ? 0 : st.fb;
+    return { t: t, picked: picked !== null,
+      fbs: t.fb.map((n, i) => ({ n: n, cls: i === picked ? 'chip on' : 'chip', pick: () => this.setState({ fb: i === picked ? null : i }) })),
+      itCls: lang === 'it' ? 'on' : '', enCls: lang === 'en' ? 'on' : '',
+      setIt: () => this.setState({ lang: 'it' }), setEn: () => this.setState({ lang: 'en' }) };
+  }
+}
+</script>
+</body>
+</html>

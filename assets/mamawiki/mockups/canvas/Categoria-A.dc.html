@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Categoria A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Playpen+Sans:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000}a:hover{color:#D73E17}
+.r{width:390px;min-height:1200px;background:#fff;color:#000;font:400 16px/24px 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.g{padding:0 16px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:#F2EEE9}
+.lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button.on{background:#fff;color:#212121;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h1{margin:0;font:700 32px/1.05 'DM Sans',sans-serif;letter-spacing:-.02em;color:#212121}
+.gt{margin:0;font:700 16px/21px 'DM Sans',sans-serif;color:#212121;letter-spacing:0}
+h3{margin:0;font:700 16px/21px 'DM Sans',sans-serif;color:#212121}
+.cur{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;color:#D73E17;letter-spacing:-.01em}
+p{margin:0}
+.crumbs{font:500 13px 'DM Sans',sans-serif;color:#5e5e5e}
+.search{display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 16px;border-radius:15px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 16px 'DM Sans',sans-serif;color:#000}
+.search input::placeholder{color:#5e5e5e}
+.search button{height:40px;padding:0 14px;border:0;border-radius:12px;background:#212121;color:#fff;font:700 14px 'DM Sans',sans-serif}
+.gc{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px;align-items:center;background:#fff;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ph{height:92px;border-radius:11px;background:#d9d4cc;position:relative}
+.phl{position:absolute;left:8px;bottom:6px;font:500 11px/16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:6px}
+.meta{display:flex;gap:12px;font:500 13px/18px 'DM Sans',sans-serif;color:#5e5e5e;margin-top:6px}
+.meta b{color:#212121;font-weight:500}
+.foot{padding:22px 16px 26px;background:#212121;color:#d0d0d0;font-size:13px;line-height:20px}
+.foot b{color:#fff}
+</style>
+</helmet>
+<div class="r">
+<div class="hdr"><img src="/_blob/93cc2f50d210b2e1f315a81fca4ceafe" alt="MamaWiki" style="height:40px"><div class="lang"><button class="{{itCls}}" onClick="{{setIt}}">IT</button><button class="{{enCls}}" onClick="{{setEn}}">EN</button></div></div>
+<div class="g" style="display:flex;flex-direction:column;gap:14px;padding-top:6px;padding-bottom:36px">
+<p class="crumbs">Home › {{t.cat}}</p>
+<h1>{{t.h1a}}<span class="cur">{{t.h1b}}</span></h1>
+<p style="font:500 18px/26px 'DM Sans',sans-serif;color:#434343">{{t.lead}}</p>
+<div class="search" style="margin:6px 0 10px"><input id="ca" type="search" placeholder="{{t.ph}}" aria-label="{{t.ph}}"><button>{{t.btn}}</button></div>
+<sc-for list="{{t.guides}}" as="x" hint-placeholder-count="5"><div class="gc"><div class="ph"><span class="phl">{{t.photo}}</span></div><div><h2 class="gt">{{x.n}}</h2><div class="meta"><b>{{x.d}}</b><span>{{x.m}}</span></div></div></div></sc-for>
+</div>
+<div class="foot"><b>MamaWiki</b> {{t.foot}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["it","en"],"default":"it"},"$preview":{"width":390,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const g = (n, d, m) => ({ n: n, d: d, m: m });
+    const T = {
+      it: { cat: 'Acqua e muffa', h1a: 'Acqua', h1b: 'e muffa', lead: 'Perdite, macchie, muffa. Cosa fare subito e cosa fare dopo.',
+        ph: 'Cerca in Acqua e muffa', btn: 'Cerca', photo: 'foto',
+        guides: [g('Come togliere la muffa dal bagno', 'Facile', '20 min'), g('Lavandino intasato, senza idraulico', 'Facile', '15 min'), g('Lavatrice che non scarica', 'Media', '30 min'), g('Come trovare una perdita d’acqua', 'Media', '40 min'), g('Macchia d’acqua sul soffitto: cosa fare', 'Media', '15 min')],
+        foot: 'è un progetto gratuito di Mama Insurance (Tomorrow Labs S.r.l.).' },
+      en: { cat: 'Water and mould', h1a: 'Water', h1b: 'and mould', lead: 'Leaks, stains, mould. What to do now and what to do next.',
+        ph: 'Search Water and mould', btn: 'Search', photo: 'photo',
+        guides: [g('How to remove bathroom mould', 'Easy', '20 min'), g('Blocked sink, no plumber needed', 'Easy', '15 min'), g('Washing machine won’t drain', 'Medium', '30 min'), g('How to find a water leak', 'Medium', '40 min'), g('Water stain on the ceiling: what to do', 'Medium', '15 min')],
+        foot: 'is a free project by Mama Insurance (Tomorrow Labs S.r.l.).' }
+    };
+    const lang = (this.state && this.state.lang) || this.props.lang || 'it';
+    return { t: T[lang], itCls: lang === 'it' ? 'on' : '', enCls: lang === 'en' ? 'on' : '',
+      setIt: () => this.setState({ lang: 'it' }), setEn: () => this.setState({ lang: 'en' }) };
+  }
+}
+</script>
+</body>
+</html>

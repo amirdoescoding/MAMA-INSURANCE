@@ -1,0 +1,28 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-02T12:45:00Z"},"title":"MamaWiki mockups",
+"launch":{"view":"canvas","page":"home"},
+"pages":[{"id":"home","name":"Home"},{"id":"categoria","name":"Categoria"},{"id":"guida-inizio","name":"Guida: inizio"},{"id":"guida-fine","name":"Guida: fine"},{"id":"ramo-no","name":"Ramo No"}],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":1560,"title":"A · Attuale","page":"home","is_interactive":true},
+"Home-B.dc.html":{"x":470,"y":0,"w":390,"h":1560,"title":"B · Mia guarda la ricerca","page":"home","is_interactive":true},
+"Home-C.dc.html":{"x":940,"y":0,"w":390,"h":1560,"title":"C · Mia fa la domanda","page":"home","is_interactive":true},
+"Home-Desktop.dc.html":{"x":1410,"y":0,"w":1440,"h":1060,"title":"B · Desktop 1440","page":"home","is_interactive":true},
+"Categoria-A.dc.html":{"x":0,"y":0,"w":390,"h":1200,"title":"A · Lista con foto","page":"categoria","is_interactive":true},
+"Categoria-B.dc.html":{"x":470,"y":0,"w":390,"h":1200,"title":"B · Foto grandi","page":"categoria","is_interactive":true},
+"Guida-A.dc.html":{"x":0,"y":0,"w":390,"h":1800,"title":"A · Attuale","page":"guida-inizio","is_interactive":true},
+"Guida-B.dc.html":{"x":470,"y":0,"w":390,"h":1800,"title":"B · Foto a tutta pagina","page":"guida-inizio","is_interactive":true},
+"Guida-C.dc.html":{"x":940,"y":0,"w":390,"h":1800,"title":"C · Un passo per schermata","page":"guida-inizio","is_interactive":true},
+"Fine-A.dc.html":{"x":0,"y":0,"w":390,"h":2300,"title":"A · Blocco arancione","page":"guida-fine","is_interactive":true},
+"Fine-B.dc.html":{"x":470,"y":0,"w":390,"h":2300,"title":"B · Parla Mia","page":"guida-fine","is_interactive":true},
+"Fine-C.dc.html":{"x":940,"y":0,"w":390,"h":2300,"title":"C · Compatto","page":"guida-fine","is_interactive":true},
+"No-A.dc.html":{"x":0,"y":0,"w":390,"h":1400,"title":"A · Professionista + guide","page":"ramo-no","is_interactive":true},
+"No-B.dc.html":{"x":470,"y":0,"w":390,"h":1400,"title":"B · Con feedback","page":"ramo-no","is_interactive":true}
+},
+"order":["Main.dc.html","Home-B.dc.html","Home-C.dc.html","Home-Desktop.dc.html","Categoria-A.dc.html","Categoria-B.dc.html","Guida-A.dc.html","Guida-B.dc.html","Guida-C.dc.html","Fine-A.dc.html","Fine-B.dc.html","Fine-C.dc.html","No-A.dc.html","No-B.dc.html"],
+"notes":{
+"t-home":{"x":0,"y":-300,"text":"Home: 3 varianti + desktop. Tocca IT / EN","kind":"title1","maxW":2850,"page":"home"},
+"t-cat":{"x":0,"y":-300,"text":"Categoria: 2 varianti","kind":"title1","maxW":860,"page":"categoria"},
+"t-gi":{"x":0,"y":-300,"text":"Guida, inizio: 3 varianti","kind":"title1","maxW":1330,"page":"guida-inizio"},
+"t-gf":{"x":0,"y":-300,"text":"Guida, fine: 3 varianti","kind":"title1","maxW":1330,"page":"guida-fine"},
+"t-no":{"x":0,"y":-300,"text":"Ramo \"No\": 2 varianti","kind":"title1","maxW":860,"page":"ramo-no"}
+},
+"designSystems":[]}

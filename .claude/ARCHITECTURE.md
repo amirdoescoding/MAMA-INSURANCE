@@ -30,7 +30,7 @@ Short-form video ─┐
 Google / AI chats ─┴─> MamaWiki guide ──> last step ──> "Hai risolto?" (activated)
                                                             ├──> CTA "Calcola il tuo prezzo" (UTM) ──> mamainsurance.it ──> policy
                                                             └──> separate marketing consent
-       every step logged (page_view, guide_last_step, resolved_tap, consent_given, quote_click) ──> PostHog funnel
+       every step logged (guide_view, guide_last_step, resolved_tap, quote_click, guide_feedback, consent_given, search) ──> Umami funnel
 ```
 
 ## 3. Tool stack
@@ -38,7 +38,7 @@ Google / AI chats ─┴─> MamaWiki guide ──> last step ──> "Hai risol
 MamaWiki (2026-12-02), scaffolded in `site/` (placeholder page only):
 - **Astro** static site, guides as Markdown content collection, `@astrojs/sitemap` for `sitemap.xml`.
 - `robots.txt` allowing AI crawlers, `llms.txt`, JSON-LD per page type (spec in `docs/mamawiki/sitemap.md`).
-- **PostHog** free plan: custom events + funnel dashboard.
+- **Umami Cloud** free Hobby plan (no card, no cookies): custom events + funnel report. Script loads only when `PUBLIC_UMAMI_ID` is set (Vercel env). Chosen over PostHog on 2026-12-02 because PostHog asked for a card.
 - **Vercel** (free) project `mamawiki`: root directory `site`, Node 24.x, GitHub connected (previews per push, `main` = production). Temporary URL `mamawiki.vercel.app`, own domain TBD. We can't deploy on mamainsurance.it.
 - Guardrails: semantic tokens, typed props, Stylelint/ESLint, CI check (rules in `.claude/DESIGN.md`).
 Constraints: mobile first, public link, follows `.claude/DESIGN.md`.

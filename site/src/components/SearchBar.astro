@@ -1,0 +1,141 @@
+---
+/**
+ * SearchBar: filters guides on the client as you type. Enter opens the first match.
+ * Use on home and category pages. Not for site-wide full-text search (add Pagefind when there are 50+ guides).
+ */
+import { ui, type Lang } from '../i18n/ui';
+
+export interface SearchItem { title: string; url: string; keywords: string[] }
+interface Props { lang: Lang; items: SearchItem[]; id: string; placeholder?: string }
+const { lang, items, id, placeholder } = Astro.props;
+const t = ui[lang];
+---
+
+<form class="search" role="search" data-search action="#">
+  <label class="sr-only" for={id}>{t.searchLabel}</label>
+  <input id={id} type="search" autocomplete="off" placeholder={placeholder ?? t.searchPh} />
+  <button type="submit">{t.searchBtn}</button>
+  <ul class="results" hidden></ul>
+  <p class="none" hidden>{t.searchNone}</p>
+  <script type="application/json" set:html={JSON.stringify(items)} />
+</form>
+
+<script>
+  import { track } from '../lib/track';
+
+  interface Item { title: string; url: string; keywords: string[] }
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  document.querySelectorAll<HTMLFormElement>('[data-search]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    const list = form.querySelector<HTMLUListElement>('.results')!;
+    const none = form.querySelector<HTMLParagraphElement>('.none')!;
+    const items: Item[] = JSON.parse(form.querySelector('script[type="application/json"]')!.textContent ?? '[]');
+    let hits: Item[] = [];
+
+    const match = (q: string) => {
+      const words = norm(q).split(/\s+/).filter(Boolean);
+      return items.filter((it) => {
+        const hay = norm([it.title, ...it.keywords].join(' '));
+        return words.every((w) => hay.includes(w));
+      });
+    };
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim();
+      hits = q ? match(q) : [];
+      list.replaceChildren(
+        ...hits.map((h) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = h.url;
+          a.textContent = h.title;
+          li.append(a);
+          return li;
+        }),
+      );
+      list.hidden = hits.length === 0;
+      none.hidden = !q || hits.length > 0;
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q) return;
+      hits = match(q);
+      track('search', { query: q.slice(0, 60), results: hits.length });
+      if (hits[0]) location.href = hits[0].url;
+      else none.hidden = false;
+    });
+  });
+</script>
+
+<style>
+  .search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 60px;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-size: 1.0625rem;
+  }
+
+  input::placeholder { color: var(--color-muted); }
+  input:focus-visible { outline: none; }
+  .search:focus-within { outline: 3px solid var(--color-title); outline-offset: 2px; }
+
+  button {
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-button);
+    background: var(--surface-ink);
+    color: var(--text-on-ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  button:active { transform: scale(0.97); }
+
+  .results, .none {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    left: 0;
+    right: 0;
+    z-index: 5;
+    padding: var(--space-2);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-card);
+    list-style: none;
+  }
+
+  .none { padding: var(--space-3) var(--space-4); color: var(--color-muted); }
+
+  .results a {
+    display: block;
+    padding: var(--space-3);
+    border-radius: var(--radius-button);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .results a:hover { background: var(--surface-cream); }
+  }
+</style>

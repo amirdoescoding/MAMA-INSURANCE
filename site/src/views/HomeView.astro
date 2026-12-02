@@ -1,0 +1,109 @@
+---
+/**
+ * HomeView: the home page in one language. Phone: title, search, Mia card, categories (mockup Home A).
+ * Desktop: Mia on the left looking up at the title and search on the right (mockup Home B desktop).
+ */
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import SearchBar from '../components/SearchBar.astro';
+import CategoryTile from '../components/CategoryTile.astro';
+import mia from '../assets/mia-cutout.png';
+import mamaM from '../assets/mama-m.svg';
+import { ui, routes, categories, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const guides = (await getCollection('guides')).filter((g) => g.data.lang === lang);
+const items = guides.map((g) => ({ title: `${g.data.titleA} ${g.data.titleB}`, url: r.guide(g.data.slug), keywords: g.data.keywords }));
+const other = lang === 'it' ? 'en' : 'it';
+---
+
+<Base lang={lang} title={`MamaWiki: ${t.titleA} ${t.titleB}`} description={t.lead} altUrl={routes[other].home}>
+  <section class="wrap hero">
+    <div class="intro">
+      <h1>{t.titleA}<span class="hand">{t.titleB}</span></h1>
+      <p class="lead">{t.lead}</p>
+      <SearchBar lang={lang} items={items} id="home-search" />
+      <ul class="chips" aria-label={t.searchLabel}>
+        {guides.map((g) => <li><a href={r.guide(g.data.slug)}>{g.data.titleA}</a></li>)}
+      </ul>
+    </div>
+    <figure class="mia">
+      <div class="stage">
+        <img src={mamaM.src} alt="" aria-hidden="true" class="m" />
+        <Image src={mia} alt="Mia" widths={[320, 640]} sizes="(min-width: 1024px) 420px, 280px" class="mia-img" loading="eager" />
+      </div>
+      <figcaption><strong>{t.miaHi}</strong> {t.miaSub}</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap cats" aria-labelledby="cats-title">
+    <h2 id="cats-title">{t.startA}<span class="hand">{t.startB}</span></h2>
+    <div class="grid">
+      {categories.map((c) => {
+        const n = guides.filter((g) => g.data.category === c.key).length;
+        return <CategoryTile name={c[lang]} count={n ? t.guides(n) : t.soon} href={n ? r.category(c.key) : undefined} />;
+      })}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: grid; gap: var(--space-5); padding-top: var(--space-4); }
+  .intro { display: grid; gap: var(--space-4); align-content: start; }
+  .lead { color: var(--color-lead); font-size: var(--text-lead); font-weight: 500; line-height: 1.45; max-width: 34ch; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; }
+
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--surface-cream);
+    color: var(--color-title);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .mia { margin: 0; display: grid; gap: var(--space-3); }
+
+  .stage {
+    position: relative;
+    height: 330px;
+    overflow: hidden;
+    border-radius: var(--radius-section);
+    background: var(--surface-cream);
+  }
+
+  .m { position: absolute; width: 400px; max-width: none; left: -21px; top: -110px; }
+
+  .mia-img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: auto;
+    height: 320px;
+    transform: translateX(-50%);
+  }
+
+  figcaption { color: var(--color-lead); font-size: 0.9375rem; }
+  figcaption strong { display: block; color: var(--color-title); font-size: 1.25rem; }
+
+  .cats { display: grid; gap: var(--space-4); padding-top: var(--space-7); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: 460px minmax(0, 1fr); gap: var(--space-7); align-items: center; }
+    .mia { order: -1; }
+    .stage { height: 540px; }
+    .m { width: 620px; left: -60px; top: -200px; }
+    .mia-img { left: 40px; height: 500px; transform: none; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
+  }
+</style>

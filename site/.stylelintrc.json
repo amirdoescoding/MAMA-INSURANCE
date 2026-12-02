@@ -1,0 +1,12 @@
+{
+  "overrides": [{ "files": ["**/*.astro"], "customSyntax": "postcss-html" }],
+  "ignoreFiles": ["src/styles/tokens.css", "dist/**", "node_modules/**"],
+  "rules": {
+    "color-no-hex": [true, { "message": "Use a colour token from src/styles/tokens.css" }],
+    "color-named": ["never", { "message": "Use a colour token from src/styles/tokens.css" }],
+    "function-disallowed-list": [["rgb", "rgba", "hsl", "hsla"], { "message": "Use a colour token from src/styles/tokens.css" }],
+    "declaration-property-value-disallowed-list": [{
+      "/^(transition|animation)/": ["/\\bease-in\\b(?!-out)/", "/(^|[\\s,])\\d*\\.?\\d+m?s\\b/"]
+    }, { "message": "No ease-in, and durations come from tokens (--duration-*)" }]
+  }
+}

@@ -1,0 +1,87 @@
+---
+/**
+ * GuideCard: big photo card linking to a guide (Categoria B in the mockups).
+ * Use in category lists and "related guides". Falls back to the first step drawing when there is no hero photo yet.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  href: string;
+  title: string;
+  image: ImageMetadata | string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  time: string;
+  badge?: string;
+  size?: 'large' | 'compact';
+}
+const { lang, href, title, image, difficulty, time, badge, size = 'large' } = Astro.props;
+const t = ui[lang];
+---
+
+<a class:list={['card', size]} href={href}>
+  <span class="pic">
+    {typeof image === 'string'
+      ? <img src={image} alt="" loading="lazy" />
+      : <Image src={image} alt="" widths={[400, 800]} sizes="(min-width: 768px) 400px, 100vw" />}
+    {badge && <span class="badge">{badge}</span>}
+  </span>
+  <span class="body">
+    <span class="title">{title}</span>
+    <span class="meta"><span class="pill">{t[difficulty]}</span><span class="pill">{time}</span></span>
+  </span>
+</a>
+
+<style>
+  .card {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  .card:active { transform: scale(0.98); }
+
+  .pic { position: relative; display: block; background: var(--surface-cream); }
+  .pic img { width: 100%; aspect-ratio: 358 / 220; object-fit: cover; }
+  .compact .pic img { aspect-ratio: 358 / 160; }
+
+  .badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--surface-card);
+    color: var(--color-action-text);
+    font-size: var(--text-tiny);
+    font-weight: 700;
+  }
+
+  .body { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-4); }
+
+  .title {
+    color: var(--color-title);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .compact .title { font-size: var(--text-h3); }
+
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .pill {
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--surface-cream);
+    color: var(--color-title);
+    font-size: var(--text-small);
+    font-weight: 500;
+  }
+</style>

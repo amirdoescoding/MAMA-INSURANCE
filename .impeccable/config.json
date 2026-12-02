@@ -41,6 +41,24 @@
         ],
         "createdAt": "2026-11-24T15:49:39.856Z",
         "reason": "Claude: generated graphify visualization, gitignored, not a project UI"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "assets/mamawiki/mockups/canvas/*.dc.html"
+        ],
+        "createdAt": "2026-12-02T11:40:09.507Z",
+        "reason": "Claude: flagged boxes are photo placeholders (.ph), illustration frames (.art) and the flex-centred search pill; none is a padded text container"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "assets/mamawiki/mockups/canvas/Fine-B.dc.html"
+        ],
+        "createdAt": "2026-12-02T11:40:09.539Z",
+        "reason": "Claude: Mama m at 5% behind content is the brand rule in .claude/DESIGN.md"
       }
     ]
   }

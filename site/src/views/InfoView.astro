@@ -1,0 +1,23 @@
+---
+/**
+ * InfoView: plain text pages (disclaimer, privacy). Use for legal and info pages only.
+ */
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; title: string; altUrl: string; sections: { h: string; p: string }[] }
+const { lang, title, altUrl, sections } = Astro.props;
+---
+
+<Base lang={lang} title={`${title}: MamaWiki`} description={sections[0]?.p ?? title} altUrl={altUrl}>
+  <article class="wrap info">
+    <h1>{title}</h1>
+    {sections.map((s) => <section><h2>{s.h}</h2><p>{s.p}</p></section>)}
+  </article>
+</Base>
+
+<style>
+  .info { max-width: 720px; display: grid; gap: var(--space-5); padding-top: var(--space-4); }
+  h2 { font-size: 1.25rem; margin-bottom: var(--space-2); }
+  p { max-width: 65ch; }
+</style>

@@ -29,7 +29,7 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [ ] Write the first ~20 launch guides (Italian, stop-slop pass, disclaimer, "Quando chiamare un professionista" box)
 - [ ] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`
 - [ ] Separate marketing consent block (GDPR text, opt-in unticked)
-- [ ] PostHog events: `page_view`, `guide_last_step`, `resolved_tap`, `consent_given`, `quote_click` + funnel dashboard
+- [ ] Umami: create the site on cloud.umami.is, set `PUBLIC_UMAMI_ID` in Vercel, build the funnel report (events wired in `site/src/lib/track.ts`)
 - [ ] Cookie banner / privacy page
 - [ ] Browser test protocol (5 widths, touch, 3G, before/after screenshots) on every UI PR
 - [ ] Production deploy for the demo, works on phone, core task < 3 min

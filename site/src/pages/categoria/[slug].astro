@@ -1,0 +1,10 @@
+---
+import CategoryView from '../../views/CategoryView.astro';
+import { categories } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.key }, props: { category: c.key } }));
+}
+const { category } = Astro.props;
+---
+<CategoryView lang="it" category={category} />

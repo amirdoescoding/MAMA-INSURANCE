@@ -1,0 +1,106 @@
+---
+/**
+ * Base: every page. Head (with the Umami script when PUBLIC_UMAMI_ID is set), header (logo + IT/EN switch), footer.
+ * Use for all pages. Pass `altUrl` so the language switch lands on the same page in the other language.
+ */
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/mamawiki-logo-orange.png';
+import { ui, routes, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  altUrl: string;
+}
+const { lang, title, description, altUrl } = Astro.props;
+const t = ui[lang];
+const r = routes[lang];
+const other: Lang = lang === 'it' ? 'en' : 'it';
+const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" hreflang={other} href={new URL(altUrl, Astro.site)} />
+    {umamiId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId}></script>}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playpen+Sans:wght@800&display=swap"
+    />
+  </head>
+  <body>
+    <header class="wrap hdr">
+      <a href={r.home} aria-label="MamaWiki, home"><Image src={logo} alt="MamaWiki" height={44} class="logo" /></a>
+      <nav class="lang" aria-label="Lingua / Language">
+        <a href={lang === 'it' ? Astro.url.pathname : altUrl} aria-current={lang === 'it' ? 'true' : undefined} lang="it">IT</a>
+        <a href={lang === 'en' ? Astro.url.pathname : altUrl} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <p><strong>MamaWiki</strong> {t.footer}</p>
+        <p class="links"><a href={r.privacy}>{t.privacy}</a> · <a href={r.disclaimer}>{t.disclaimerPage}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-3);
+  }
+
+  .logo { width: auto; height: 44px; }
+
+  .lang {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-pill);
+  }
+
+  .lang a {
+    min-width: 44px;
+    min-height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-pill);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .lang a[aria-current] {
+    background: var(--surface-card);
+    color: var(--color-title);
+    box-shadow: var(--shadow-pill);
+  }
+
+  main { padding-bottom: var(--space-7); }
+
+  .foot {
+    padding-block: var(--space-5) var(--space-6);
+    background: var(--surface-ink);
+    color: var(--text-on-ink-soft);
+    font-size: var(--text-small);
+  }
+
+  .foot strong { color: var(--text-on-ink); }
+  .links { margin-top: var(--space-2); }
+</style>
