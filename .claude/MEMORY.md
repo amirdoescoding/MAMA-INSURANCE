@@ -24,3 +24,9 @@
 ## Decisions
 - 2026-11-24: graphify built locally per teammate; gstack used via CLAUDE.md section only (no team mode).
 - 2026-12-01: brainstorm (office hours) scored 13 ideas in `docs/memos/tool-brainstorm-2026-12-01.md`; finalists Dottor Muffa, Scuola di Casa, Importa + Radiografia. Squad picks the lead by 4 Dec. Mama already plans a quote MCP (deck slide 9): ours can only complement it.
+- 2026-12-02: **MamaWiki chosen** (supersedes the 12-01 finalists). It's a wikiHow-style site of Italian home how-to
+  guides, fed by short-form video, Google and AI chats. Evidence: task searches 9.23M/yr vs 0.72M for insurance, at 1/5
+  of the CPC (D2). Activation = last step + "Hai risolto?" tap. CTA only after that. Home only: Mama sells home cover
+  only, and nat-cat and accident cover are "in development" (deck slide 12). Logo = lockup (brand kit forbids
+  redrawing). Stack: Astro + PostHog. Workflow: one PR per session, canvas-design mockup before any UI. The user
+  owns the platform and the video.
