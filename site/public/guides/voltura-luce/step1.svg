@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 220"><rect width="358" height="220" fill="#FCF7F1"/><g stroke="#E8DCCD" stroke-width="3"><path d="M0 55H358M0 110H358M0 165H358M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"/></g>
+<rect x="96" y="20" width="120" height="180" rx="8" fill="#fff" stroke="#212121" stroke-width="5"/>
+<path d="M116 56H196M116 74H180M116 92H196M116 110H170" stroke="#BFBFBF" stroke-width="4" stroke-linecap="round"/>
+<rect x="110" y="130" width="92" height="34" rx="6" fill="#D73E17"/><text x="156" y="153" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="16" fill="#fff">POD</text>
+<circle cx="246" cy="92" r="28" fill="#fff" stroke="#212121" stroke-width="6"/><path d="M266 112L292 138" stroke="#212121" stroke-width="9" stroke-linecap="round"/>
+</svg>

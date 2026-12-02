@@ -1,0 +1,34 @@
+---
+lang: en
+slug: rental-deposit
+translationOf: deposito-cauzionale
+category: trasloco-e-nuova-casa
+titleA: Rental deposit
+titleB: how much and how to get it back
+summary: "The deposit usually can't be more than three months' rent. Make an entry report with photos, then at the end repeat it and ask for the money back in writing."
+keywords: ["rental deposit Italy", "deposit back", "security deposit rental", "cauzione affitto", "deposit interest Italy"]
+difficulty: easy
+time: "30 min + return time"
+cost: "€0"
+tools: ["The rental contract", "Dated photos of the flat", "The entry report", "Your IBAN"]
+steps:
+  - title: "Check the amount in the contract."
+    text: "The deposit cannot be more than three months' rent (art. 11, Law 392/1978). If it is higher, ask in writing why."
+    image: /guides/deposito-cauzionale/step1.svg
+  - title: "Make the entry report with photos."
+    text: "Photos of each room, the walls, floors and windows, with the date. A report signed by both of you helps you prove the condition of the flat."
+    image: /guides/deposito-cauzionale/step2.svg
+  - title: "Repeat the report when you leave."
+    text: "Compare the entry photos with the exit ones. Usually the landlord keeps money only for unpaid rent or damage beyond normal wear."
+    image: /guides/deposito-cauzionale/step3.svg
+  - title: "Ask for the money back in writing."
+    text: "Write by registered letter (A/R) or PEC. Ask for the deposit, the legal interest and a transfer to your IBAN."
+    image: /guides/deposito-cauzionale/step4.svg
+tip: "Legal interest on the deposit is due to the tenant at the end of each year (art. 11, Law 392/1978). Check that the landlord has paid it."
+warning: "If the landlord doesn't reply, write again and keep proof of your request."
+noProBox: "The landlord keeps an amount or doesn't reply? Send a written request with the photos. Then ask a tenants' union such as SUNIA or a lawyer for help."
+bridge: "If you rent, Mama's RC Rischio Locativo covers damage to the landlord's home from covered events."
+softBridge: "If you rent, Mama's RC Rischio Locativo covers damage to the landlord's home from covered events."
+reviewed: 2026-12-02
+source: 'D2 "deposito cauzionale": 8,146/mo, ≈98k/yr, CPC €0.31.'
+---
