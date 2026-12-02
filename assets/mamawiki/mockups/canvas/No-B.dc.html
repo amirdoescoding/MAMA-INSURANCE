@@ -51,8 +51,9 @@ p{margin:0}
 <div class="res"><div style="display:flex;gap:12px;align-items:center"><img src="/_blob/0bcb6dafa254f227e95853acad95ac34" alt="Mia" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #D73E17"><h2>{{t.q}}</h2></div>
 <div class="btns"><button class="btn">{{t.yes}}</button><button class="btn on">{{t.no}}</button></div></div>
 <div class="mia"><img src="/_blob/0bcb6dafa254f227e95853acad95ac34" alt="Mia"><div class="bub"><p style="font:700 13px/18px 'DM Sans',sans-serif;color:#C2380F">Mia</p><p style="font:500 16px/23px 'DM Sans',sans-serif;color:#212121">{{t.mia}}</p></div></div>
-<div><h3>{{t.fbT}}</h3><div class="chips" style="margin-top:10px"><sc-for list="{{fbs}}" as="f" hint-placeholder-count="4"><button class="{{f.cls}}" onClick="{{f.pick}}">{{f.n}}</button></sc-for></div>
-<sc-if value="{{picked}}" hint-placeholder-val="{{ true }}"><p style="font:500 13px/18px 'DM Sans',sans-serif;color:#5e5e5e;margin-top:8px">{{t.fbThanks}}</p></sc-if></div>
+<div><h3>{{t.fbT}}</h3><p style="font:500 13px/18px 'DM Sans',sans-serif;color:#5e5e5e">{{t.fbHint}}</p><div class="chips" style="margin-top:10px"><sc-for list="{{fbs}}" as="f" hint-placeholder-count="4"><button class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.n}}</button></sc-for></div>
+<sc-if value="{{other}}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;margin-top:10px"><input id="fbo" type="text" placeholder="{{t.otherPh}}" aria-label="{{t.otherPh}}" style="flex:1;min-width:0;height:44px;padding:0 12px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px #212121;font:400 15px 'DM Sans',sans-serif"><button class="chip" style="height:44px;border-radius:12px">{{t.send}}</button></div></sc-if>
+<sc-if value="{{picked}}" hint-placeholder-val="{{ true }}"><p style="font:500 13px/18px 'DM Sans',sans-serif;color:#1d6b3a;margin-top:8px">✓ {{t.fbThanks}}</p></sc-if></div>
 <div class="pro"><h3 style="color:#fff">{{t.proT}}</h3><p style="font-size:15px;line-height:22px;color:#e8e8e8;margin-top:6px">{{t.pro}}</p></div>
 <h2 style="margin-top:16px">{{t.tryT}}</h2>
 <sc-for list="{{t.rel}}" as="x" hint-placeholder-count="2"><div class="gc"><div class="ph"></div><div><h3 style="font-size:16px;line-height:21px">{{x.n}}</h3><p class="meta">{{x.m}}</p></div></div></sc-for>
@@ -69,7 +70,7 @@ class Component extends DCLogic {
   renderVals() {
     const T = {
       it: { q: 'Hai risolto?', yes: 'Sì', no: 'No', mia: 'Capita. Se la muffa torna sempre, il problema è sotto la superficie.',
-        fbT: 'Cosa non ha funzionato?', fb: ['La muffa è tornata', 'Troppo difficile', 'Mi manca un attrezzo', 'Altro'], fbThanks: 'Grazie, ci aiuta a migliorare la guida.',
+        fbT: 'Cosa non ha funzionato?', fb: ['La muffa è tornata', 'Troppo difficile', 'Mi manca un attrezzo', 'Altro'], fbThanks: 'Salvato. Puoi sceglierne più di uno.', otherPh: 'Raccontaci in breve', send: 'Invia', fbHint: 'Scegli tutto quello che vale',
         proT: 'Quando chiamare un professionista', pro: 'La macchia supera un metro quadro. Il muro è freddo o gonfio. Senti odore di muffa anche con la finestra aperta. Chiama un idraulico o un tecnico dell’umidità.',
         tryT: 'Prova anche', rel: [{ n: 'Come trovare una perdita d’acqua', m: 'Media · 40 min' }, { n: 'Macchia d’acqua sul soffitto', m: 'Media · 15 min' }],
         softT: 'Se è una perdita, Mama ti copre', soft: 'L’assicurazione casa copre i danni da acqua di un tubo rotto, anche quelli al vicino.',
@@ -77,7 +78,7 @@ class Component extends DCLogic {
         conT: 'Consigli di stagione', con: 'Una mail al mese da Mama: cosa controllare in casa prima di pioggia e freddo.', conC: 'Sì, voglio ricevere comunicazioni di marketing da Mama Insurance. Posso annullare quando voglio.', conB: 'Iscrivimi',
         disc: 'Guida a scopo informativo. Non sostituisce il parere di un tecnico. Leggi le avvertenze.' },
       en: { q: 'Did it work?', yes: 'Yes', no: 'No', mia: 'It happens. If the mould keeps coming back, the problem is under the surface.',
-        fbT: 'What didn’t work?', fb: ['The mould came back', 'Too hard', 'I’m missing a tool', 'Something else'], fbThanks: 'Thanks, this helps us improve the guide.',
+        fbT: 'What didn’t work?', fb: ['The mould came back', 'Too hard', 'I’m missing a tool', 'Something else'], fbThanks: 'Saved. You can pick more than one.', otherPh: 'Tell us briefly', send: 'Send', fbHint: 'Pick all that apply',
         proT: 'When to call a professional', pro: 'The stain is bigger than a square metre. The wall is cold or swollen. It smells musty even with the window open. Call a plumber or a damp specialist.',
         tryT: 'Try these', rel: [{ n: 'How to find a water leak', m: 'Medium · 40 min' }, { n: 'Water stain on the ceiling', m: 'Medium · 15 min' }],
         softT: 'If it’s a leak, Mama has you covered', soft: 'Home insurance covers water damage from a burst pipe, including damage to your neighbour.',
@@ -88,9 +89,11 @@ class Component extends DCLogic {
     const st = this.state || {};
     const lang = st.lang || this.props.lang || 'it';
     const t = T[lang];
-    const picked = st.fb === undefined ? 0 : st.fb;
-    return { t: t, picked: picked !== null,
-      fbs: t.fb.map((n, i) => ({ n: n, cls: i === picked ? 'chip on' : 'chip', pick: () => this.setState({ fb: i === picked ? null : i }) })),
+    const sel = st.fb || [0, 2];
+    const last = t.fb.length - 1;
+    return { t: t, picked: sel.length > 0, other: sel.indexOf(last) >= 0,
+      fbs: t.fb.map((n, i) => ({ n: n, cls: sel.indexOf(i) >= 0 ? 'chip on' : 'chip', on: sel.indexOf(i) >= 0 ? 'true' : 'false',
+        pick: () => this.setState({ fb: sel.indexOf(i) >= 0 ? sel.filter((k) => k !== i) : sel.concat([i]) }) })),
       itCls: lang === 'it' ? 'on' : '', enCls: lang === 'en' ? 'on' : '',
       setIt: () => this.setState({ lang: 'it' }), setEn: () => this.setState({ lang: 'en' }) };
   }
