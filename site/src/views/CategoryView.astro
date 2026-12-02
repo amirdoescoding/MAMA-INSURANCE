@@ -38,7 +38,7 @@ const jsonLd = [breadcrumb(Astro.site!, [{ name: t.home, url: r.home }, { name, 
       <GuideCard
         lang={lang}
         href={r.guide(g.data.slug)}
-        title={`${g.data.titleA} ${g.data.titleB}`}
+        title={`${g.data.titleA}: ${g.data.titleB}`}
         image={g.data.heroPhoto ?? g.data.steps[0].image}
         difficulty={g.data.difficulty}
         time={g.data.time}

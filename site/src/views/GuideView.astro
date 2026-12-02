@@ -91,7 +91,7 @@ const jsonLd = [
       <section class="related" aria-labelledby="related">
         <h2 id="related">{t.related}</h2>
         {related.map((x) => (
-          <GuideCard lang={lang} size="compact" href={r.guide(x.data.slug)} title={`${x.data.titleA} ${x.data.titleB}`}
+          <GuideCard lang={lang} size="compact" href={r.guide(x.data.slug)} title={`${x.data.titleA}: ${x.data.titleB}`}
             image={x.data.heroPhoto ?? x.data.steps[0].image} difficulty={x.data.difficulty} time={x.data.time} />
         ))}
       </section>

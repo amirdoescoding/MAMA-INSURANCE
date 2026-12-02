@@ -18,7 +18,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const r = routes[lang];
 const guides = (await getCollection('guides')).filter((g) => g.data.lang === lang);
-const items = guides.map((g) => ({ title: `${g.data.titleA} ${g.data.titleB}`, url: r.guide(g.data.slug), keywords: g.data.keywords }));
+const items = guides.map((g) => ({ title: `${g.data.titleA}: ${g.data.titleB}`, url: r.guide(g.data.slug), keywords: g.data.keywords }));
 const other = lang === 'it' ? 'en' : 'it';
 const site = Astro.site!;
 const jsonLd = [org(site), { '@type': 'WebSite', name: 'MamaWiki', url: new URL(r.home, site).href, inLanguage: lang,
