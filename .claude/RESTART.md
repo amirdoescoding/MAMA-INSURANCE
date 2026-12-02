@@ -1,11 +1,11 @@
 # Restart
 
-**Last session (2026-12-02):** the squad chose **MamaWiki**. Setup PR from `docs/mamawiki-setup`: CLAUDE/DESIGN/
-ARCHITECTURE/MEMORY/TODOS re-pointed, logo lockup in `assets/mamawiki/`, sitemap and AI spec in
-`docs/mamawiki/sitemap.md`. Log: `.logs/2026-12/02/mamawiki-setup.md`.
+**Last session (2026-12-02, branch `feat/guides-batch-1`):** 15 new guides (IT + EN, step SVGs) written by 3 parallel
+agents, 5 each. Bridges checked against `docs/mamawiki/mama-coverage.md` (read from mamainsurance.it today: Assistenza
+casa gives real bridges for lavandino and caldaia). Hero photo shopping list in `docs/mamawiki/hero-photos.md`.
+Check, lint, build pass; 32 guide pages; visual check at 390 and 1440. Log: `.logs/2026-12/02/guides-batch-1.md`.
 
-**Waiting on the user:** decide the freemium
-line and the domain.
+**Waiting on the user:** hero photos + credits, autolettura gas bridge yes/no, freemium line, domain.
 
-**Next session (new branch, one PR):** canvas-design mockups of the home, category and guide pages (mobile first),
-get approval, then build in `site/` (Astro already scaffolded, Vercel `mamawiki` live at mamawiki.vercel.app). Set up tokens, lint and CI first. In parallel: add MamaWiki to the scoring table in the brainstorm memo.
+**Next session (new branch, one PR):** last 4 guides, fact-check list in TODOS, then AI visibility (robots, llms.txt,
+JSON-LD) or the UI polish pass.
