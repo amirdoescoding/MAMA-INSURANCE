@@ -22,3 +22,16 @@
 ## Self-rating
 7/10. The setup is complete and consistent. Three gaps are still open: the freemium line, MamaWiki isn't in the
 scoring table yet, and the insurance bridges need checking against mamainsurance.it.
+
+## Part 2 (same session, same PR)
+- The user rejected logo v1 as dull. v2: 4 variants in `assets/mamawiki/v2/` using Playpen Sans 800 (closest free
+  match to Neulis Cursive). Recommendation: B (orange label). Waiting for the user's pick.
+- Rules added: Emil Kowalski motion rules, origin-aware popovers and speed rules (DESIGN.md), design-system
+  enforcement (semantic tokens, typed props, lint, CI) (DESIGN.md), and the browser test protocol (5 widths, touch,
+  3G, before/after screenshots, summary) (CLAUDE.md).
+- `site/`: minimal Astro + `@astrojs/sitemap`, placeholder page (`noindex`). Local Node 22.17 is too old for Astro 7,
+  so builds run through `npx -p node@24`.
+- Vercel project `mamawiki`: root directory `site`, Astro preset, Node 24.x, GitHub connected. The first CLI deploy
+  went to production at https://mamawiki.vercel.app (placeholder, 200 OK). Pushes create previews.
+- Not done yet: Stylelint/ESLint/CI (no components to lint yet, it's in TODOS). The browser test protocol starts
+  with the first real UI.
