@@ -45,7 +45,7 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
   </head>
   <body>
     <header class="wrap hdr">
-      <a href={r.home} aria-label="MamaWiki, home"><Image src={logo} alt="MamaWiki" height={44} class="logo" /></a>
+      <a href={r.home} aria-label="MamaWiki, home"><Image src={logo} alt="MamaWiki" height={44} densities={[1, 2, 3]} loading="eager" class="logo" /></a>
       <nav class="lang" aria-label="Lingua / Language">
         <a href={lang === 'it' ? Astro.url.pathname : altUrl} aria-current={lang === 'it' ? 'true' : undefined} lang="it">IT</a>
         <a href={lang === 'en' ? Astro.url.pathname : altUrl} aria-current={lang === 'en' ? 'true' : undefined} lang="en">EN</a>
