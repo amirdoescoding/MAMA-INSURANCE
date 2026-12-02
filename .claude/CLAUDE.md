@@ -61,6 +61,19 @@ wins high-intent "assicurazione casa" searches, but every insurer bids for them.
 - Exhibit 5 checklist in DESIGN.md is the tool's definition of done.
 - **Mockup first:** before any UI/UX work, make a mockup with the `canvas-design` skill and get the user's approval.
   Only then build.
+- Motion rules (Emil Kowalski: ease-out, < 300 ms, origin-aware popovers, `scale(0.95)` not 0) and design-system
+  enforcement (semantic tokens, typed props, lint, CI) are in @DESIGN.md. They are mandatory.
+- **Browser test after every UI change:** use `/browse` or `/qa`. Test at 360, 390, 768, 1024 and 1440 px, with
+  touch emulation, and on a throttled 3G connection. Fix anything that looks broken or feels off. Save a before and
+  after screenshot for every fix in `.logs/YYYY-MM/DD/screens/` (`<fix>-before.png`, `<fix>-after.png`), then send
+  the user a summary of each fix.
+
+## Site and deploy
+
+- The site lives in `site/` (Astro). The Vercel project `mamawiki` is linked from the repo root with **root
+  directory `site`**, Node 24.x, and GitHub connected. Every push gets a preview URL and `main` deploys to production.
+- Astro needs Node ≥ 22.23. Local Node is older, so run it with
+  `npx -y -p node@24 node node_modules/astro/bin/astro.mjs <cmd>` from `site/`, or install Node 24 (`.nvmrc`).
 
 ## Context via Graphify (read first)
 

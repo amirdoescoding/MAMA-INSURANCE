@@ -16,6 +16,7 @@ MAMA-INSURANCE/
 ├── docs/                 # Case brief, data analysis report, research, extracted/ (text of binary docs)
 │   ├── memos/            # Brainstorm and strategy memos
 │   └── mamawiki/         # MamaWiki sitemap, IA, AI-visibility spec
+├── site/                 # MamaWiki Astro site (Vercel root directory)
 ├── graphify-out/         # Knowledge graph, local only (gitignored)
 └── .graphifyignore       # Paths kept out of the graph
 ```
@@ -34,11 +35,12 @@ Google / AI chats ─┴─> MamaWiki guide ──> last step ──> "Hai risol
 
 ## 3. Tool stack
 
-Proposed for MamaWiki (2026-12-02), not scaffolded yet:
+MamaWiki (2026-12-02), scaffolded in `site/` (placeholder page only):
 - **Astro** static site, guides as Markdown content collection, `@astrojs/sitemap` for `sitemap.xml`.
 - `robots.txt` allowing AI crawlers, `llms.txt`, JSON-LD per page type (spec in `docs/mamawiki/sitemap.md`).
 - **PostHog** free plan: custom events + funnel dashboard.
-- Free hosting (Vercel, Netlify or Cloudflare Pages) on its own domain. We can't deploy on mamainsurance.it.
+- **Vercel** (free) project `mamawiki`: root directory `site`, Node 24.x, GitHub connected (previews per push, `main` = production). Temporary URL `mamawiki.vercel.app`, own domain TBD. We can't deploy on mamainsurance.it.
+- Guardrails: semantic tokens, typed props, Stylelint/ESLint, CI check (rules in `.claude/DESIGN.md`).
 Constraints: mobile first, public link, follows `.claude/DESIGN.md`.
 
 ## 4. External

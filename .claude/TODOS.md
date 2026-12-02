@@ -16,17 +16,23 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [ ] Illustration pipeline for step pictures (AI-generated in brand palette vs photos)
 
 ## MamaWiki platform (Exhibit 5)
-- [x] Logo lockup (`assets/mamawiki/`)
+- [ ] Logo: v1 rejected (dull). Pick a v2 variant in `assets/mamawiki/v2/` (A signature, B label, C stacked, D tilted label), then export the final files + favicon
 - [x] Sitemap / IA + AI-visibility spec (`docs/mamawiki/sitemap.md`)
 - [ ] Mockups via canvas-design: home, category, guide page (mobile first), get approval
-- [ ] Scaffold Astro site, guide content collection, `@astrojs/sitemap`
+- [x] Scaffold Astro in `site/` + `@astrojs/sitemap`, Vercel project `mamawiki` (root `site`, GitHub connected)
+- [ ] Token file (semantic tokens) + Stylelint (no raw colours/durations, no ease-in) + ESLint + `astro check` strict
+- [ ] GitHub Action: check, lint, build on every PR (fails on token/prop misuse)
+- [ ] `site/COMPONENTS.md`: when to use each component
+- [ ] Guide content collection with a typed schema
 - [ ] `robots.txt` (allow AI crawlers), `llms.txt`, JSON-LD per page type
 - [ ] Write the first ~20 launch guides (Italian, stop-slop pass, disclaimer, "Quando chiamare un professionista" box)
 - [ ] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`
 - [ ] Separate marketing consent block (GDPR text, opt-in unticked)
 - [ ] PostHog events: `page_view`, `guide_last_step`, `resolved_tap`, `consent_given`, `quote_click` + funnel dashboard
 - [ ] Cookie banner / privacy page
-- [ ] Deploy to a public link, works on phone, core task < 3 min
+- [ ] Browser test protocol (5 widths, touch, 3G, before/after screenshots) on every UI PR
+- [ ] Production deploy for the demo, works on phone, core task < 3 min
+- [ ] Remove the `noindex` placeholder and set the final `site` URL when the domain is decided
 - [ ] Tested by ≥5 people outside the squad
 - [ ] 1-page build log
 
