@@ -71,7 +71,20 @@ Same tags everywhere. Log every click as a funnel event.
 - [ ] Each funnel step recorded in a simple dashboard
 - [ ] Looks like Mama: tone, colours, plain language (this file)
 
+## MamaWiki addendum
+
+- **Logo is a lockup, not a redraw.** Brand kit: resize the Mama logo only proportionally. Never stretch, recolour,
+  redraw it or add effects, and leave free space around it. "Wiki" sits beside the untouched logo with clear space,
+  in the same colour (cursive, or the DM Sans Bold fallback). Files: `assets/mamawiki/`.
+- **wikiHow structure, Mama look.** We borrow the structure: numbered steps, one picture per step, "Cosa ti serve",
+  tips and warnings, difficulty and time. We don't borrow its colours, logo or illustration style.
+- **Step illustrations are content.** This is the one exception to the "no graphics" rule: one illustration per step,
+  in the brand palette, showing the action. No decorative art.
+- **Guide page order:** two-line title → summary, difficulty, time → "Cosa ti serve" → numbered steps → tips and
+  warnings → "Hai risolto?" → CTA block (only here) → related guides → disclaimer.
+- Quote link uses `utm_medium=mamawiki`.
+
 ## Files
 
 - Board: `assets/design/mama-design-board.png` (philosophy: `assets/design/philosophy.md`)
-- Logos, m: `assets/Brand kit/`
+- Logos, m: `assets/Brand kit/`. MamaWiki lockup: `assets/mamawiki/`
