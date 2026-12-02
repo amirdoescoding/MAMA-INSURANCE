@@ -44,7 +44,8 @@ wins high-intent "assicurazione casa" searches, but every insurer bids for them.
 
 ### MamaWiki content rules
 
-- Everything users see is in Italian, in the tone from @DESIGN.md. Run all copy through `stop-slop`.
+- Italian is the main language (`/`), English second (`/en/`), decided 2026-12-02. Same tone from @DESIGN.md in both.
+  Run all copy through `stop-slop`. The quote on mamainsurance.it is Italian only: the English CTA says so.
 - The CTA comes **after** the last step and the "Hai risolto?" tap. One CTA per page, never in the middle of a guide.
 - Marketing consent is its own block, separate from the CTA and from the guide.
 - Every guide carries a disclaimer. Any step touching electricity, gas, structure or heights adds a
