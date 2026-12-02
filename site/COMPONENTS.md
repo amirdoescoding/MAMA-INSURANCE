@@ -2,7 +2,7 @@
 
 | Component | Use it for | Don't use it for |
 |---|---|---|
-| `layouts/Base.astro` | Every page: head, header with IT/EN switch, footer, tracking init. Pass `altUrl` for the other language | |
+| `layouts/Base.astro` | Every page: head, header with IT/EN switch, footer, tracking init. Pass `altUrl` for the other language, `jsonLd` for schema.org nodes (`src/lib/jsonld.ts`). Sets canonical and hreflang | |
 | `components/SearchBar.astro` | Guide search on home (client-side filter, Enter opens first hit) | Full-text search: add Pagefind past ~50 guides |
 | `components/CategoryTile.astro` | Category grid on home. No `href` = "In arrivo" | Guide lists |
 | `components/GuideCard.astro` | Guide in a list. `size: 'large' \| 'compact'`. Falls back to the first step drawing without a hero photo | |

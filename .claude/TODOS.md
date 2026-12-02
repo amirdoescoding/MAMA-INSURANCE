@@ -28,7 +28,8 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [x] GitHub Action: check, lint, build on every PR (fails on token/prop misuse)
 - [x] `site/COMPONENTS.md`: when to use each component
 - [x] Guide content collection with a typed schema
-- [ ] `robots.txt` (allow AI crawlers), `llms.txt`, JSON-LD per page type
+- [x] `robots.txt` (allow AI crawlers), `llms.txt`, JSON-LD per page type, canonical (2026-12-03). Validate one guide
+  on validator.schema.org by hand
 - [x] Guide 1 live in IT + EN: "Come togliere la muffa dal bagno" (hero photo + 4 step drawings)
 - [x] 15 more guides IT + EN (batches A water, B moving/renting, C boiler/security/gas), 2026-12-02
 - [x] **Last 4 guides:** salvavita, spese condominiali, pulire grondaie, alluvione (no CTA), 2026-12-03
