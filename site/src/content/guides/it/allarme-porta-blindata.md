@@ -15,10 +15,10 @@ heroCredit: TODO source and licence
 tools: [La porta e la sua targhetta, Una torcia, Il manuale dell'allarme]
 steps:
   - title: "Cerca la classe della porta."
-    text: "Sull'etichetta o sul certificato trovi la sigla RC, da RC1 a RC6, secondo la norma UNI EN 1627. Per un appartamento la RC2 è la classe minima comune. Al piano terra conviene la RC3."
+    text: "Sull'etichetta o sul certificato trovi la sigla RC, da RC1 a RC6, secondo la norma UNI EN 1627. La classe RC vale per la porta intera: anta, telaio e serratura. La RC2 è una scelta comune per un appartamento. Al piano terra o in zone esposte molti consigliano la RC3. Molte porte blindate non hanno un certificato: chiedilo al venditore."
     image: /guides/sicurezza-porta/step1.svg
   - title: "Guarda il cilindro."
-    text: "Il cilindro è la parte dove inserisci la chiave. Cerca la sigla EN 1303 e una protezione antiscasso. Se la chiave gira a vuoto o il cilindro si muove, chiama un fabbro."
+    text: "Il cilindro è la parte dove inserisci la chiave. Il cilindro deve avere la sigla EN 1303. Meglio se è antitrapano e antiestrazione. Se la chiave gira a vuoto o il cilindro si muove, chiama un fabbro."
     image: /guides/sicurezza-porta/step2.svg
   - title: "Controlla cerniere e telaio."
     text: "Spingi la porta con la mano. Se si muove o ha gioco, le cerniere o il telaio vanno sistemati."
@@ -27,7 +27,7 @@ steps:
     text: "Se l'allarme ha una modalità test, attivala. Apri ogni porta e finestra che dà accesso, anche quella del balcone. Ogni sensore deve accorgersi dell'apertura."
     image: /guides/sicurezza-porta/step4.svg
 tip: "Metti i sensori su porta, balcone e finestre del piano terra. Sono i punti più esposti."
-warning: "Un allarme non sostituisce una porta buona. Prima la porta, poi l'allarme."
+warning: "Un allarme non sostituisce una porta buona. Prima la porta, poi l'allarme. In affitto, chiedi il permesso al proprietario prima di cambiare la porta."
 proBox: "Il telaio fa parte della struttura: se è rovinato o la porta non chiude, chiama un fabbro. Se l'allarme va collegato alla corrente di casa, chiama un elettricista."
 noProBox: "Chiama un fabbro se la serratura gira a vuoto, se il cilindro si muove o se la porta non chiude bene."
 bridge: "Il furto in casa è coperto dal piano Contenuto di Mama. Se le chiavi si rompono o la porta è compromessa, Assistenza casa manda un fabbro 24 ore su 24."

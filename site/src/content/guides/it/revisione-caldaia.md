@@ -5,7 +5,7 @@ translationOf: revisione-caldaia
 category: impianti-e-elettricita
 titleA: "Revisione caldaia"
 titleB: "cosa chiedere al tecnico"
-summary: "La manutenzione segue il manuale, di solito una volta l'anno. Il controllo di efficienza con l'analisi dei fumi ha una scadenza sua, per il gas di solito ogni 4 anni."
+summary: "La manutenzione segue il manuale, di solito una volta l'anno. Il controllo di efficienza con l'analisi dei fumi ha una scadenza sua: per il gas di solito ogni 4 anni, ma dipende da potenza e combustibile."
 keywords: [revisione caldaia, controllo fumi, manutenzione caldaia, libretto di impianto, bollino caldaia, controllo efficienza caldaia]
 difficulty: easy
 time: "10 min"
@@ -15,16 +15,16 @@ heroCredit: TODO source and licence
 tools: [Il libretto di impianto, Il rapporto dell'ultimo controllo, Il manuale della caldaia]
 steps:
   - title: "Distingui manutenzione e controllo."
-    text: "La manutenzione la fa il tecnico secondo il manuale. Il controllo di efficienza misura consumi e fumi, e la legge ne fissa la scadenza in base alla potenza."
+    text: "La manutenzione la fa il tecnico secondo il manuale. Il controllo di efficienza misura consumi e fumi, e la legge ne fissa la scadenza in base al combustibile e alla potenza."
     image: /guides/revisione-caldaia/step1.svg
   - title: "Cerca il libretto di impianto."
-    text: "Il libretto registra ogni intervento. Se non c'è, chiedi al tecnico come aggiornarlo o come farne uno nuovo."
+    text: "Il libretto registra ogni intervento. Se non c'è, chiedi al tecnico come aggiornarlo o come farne uno nuovo. Se vivi in affitto, di solito la caldaia è sotto la tua responsabilità anche se è del proprietario: chiedi libretto e ultimo rapporto al momento della consegna."
     image: /guides/revisione-caldaia/step2.svg
   - title: "Leggi la scadenza sul rapporto."
-    text: "Il rapporto di controllo riporta la data del prossimo controllo. In alcune regioni serve anche un bollino o la registrazione in un catasto: chiedi al tuo comune o guarda il sito della regione."
+    text: "Il rapporto di controllo riporta la data del prossimo controllo. In alcune regioni il rapporto va registrato in un catasto regionale: CURIT in Lombardia, CRITER in Emilia-Romagna, SIERT in Toscana. Chiedi al tuo comune o guarda il sito della regione."
     image: /guides/revisione-caldaia/step3.svg
   - title: "Fai le domande giuste."
-    text: "Chiedi quanto costa e cosa include. Chiedi il rapporto firmato, il libretto aggiornato e la data del prossimo controllo."
+    text: "Chiedi quanto costa e cosa include. Chiedi il rapporto di controllo tipo 1 firmato, il libretto aggiornato e la data del prossimo controllo. Chiedi se il tecnico lo carica nel catasto regionale."
     image: /guides/revisione-caldaia/step4.svg
 tip: "Chiedi il preventivo per iscritto, con IVA inclusa."
 warning: "Un controllo fatto da te non vale. Serve un tecnico abilitato."
