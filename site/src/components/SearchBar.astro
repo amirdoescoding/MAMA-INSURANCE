@@ -1,72 +1,173 @@
 ---
 /**
- * SearchBar: filters guides on the client as you type. Enter opens the first match.
- * Use on home and category pages. Not for site-wide full-text search (add Pagefind when there are 50+ guides).
+ * SearchBar: filters guides on the client as you type. Any word can match (first 4 letters), results ranked by
+ * words hit. Arrows move, Enter opens, Esc closes. No match shows `popular` chips and `browse` links, never a dead end.
+ * Use on home. Not for site-wide full-text search (add Pagefind when there are 50+ guides).
  */
 import { ui, type Lang } from '../i18n/ui';
 
-export interface SearchItem { title: string; url: string; keywords: string[] }
-interface Props { lang: Lang; items: SearchItem[]; id: string; placeholder?: string }
-const { lang, items, id, placeholder } = Astro.props;
+export interface SearchItem { a: string; b: string; url: string; keywords: string[] }
+export interface SearchLink { title: string; url: string; meta?: string }
+interface Props { lang: Lang; items: SearchItem[]; id: string; popular: SearchLink[]; browse: SearchLink[]; placeholder?: string }
+const { lang, items, id, popular, browse, placeholder } = Astro.props;
 const t = ui[lang];
 ---
 
-<form class="search" role="search" data-search action="#">
+<form
+  class="search"
+  role="search"
+  data-search
+  action="#"
+  data-none-for={t.searchNoneFor('%s')}
+  data-count-one={t.searchCount(1)}
+  data-count-many={t.searchCount(2).replace('2', '%n')}
+>
   <label class="sr-only" for={id}>{t.searchLabel}</label>
-  <input id={id} type="search" autocomplete="off" placeholder={placeholder ?? t.searchPh} />
-  <button type="submit">{t.searchBtn}</button>
-  <ul class="results" hidden></ul>
-  <p class="none" hidden>{t.searchNone}</p>
+  <input
+    id={id}
+    type="search"
+    autocomplete="off"
+    placeholder={placeholder ?? t.searchPh}
+    role="combobox"
+    aria-expanded="false"
+    aria-controls={`${id}-list`}
+    aria-autocomplete="list"
+  />
+  <button type="button" class="clear" aria-label={t.searchClear} hidden>×</button>
+  <button type="submit" class="go">{t.searchBtn}</button>
+  <div class="pop results" hidden>
+    <p class="count" aria-hidden="true"></p>
+    <ul id={`${id}-list`} role="listbox" aria-label={t.searchLabel}></ul>
+  </div>
+  <div class="pop none" hidden>
+    <p><strong class="none-q"></strong><span>{t.searchTry}</span></p>
+    <ul class="chips">{popular.map((p) => <li><a href={p.url}>{p.title}</a></li>)}</ul>
+    <ul class="browse">{browse.map((b) => <li><a href={b.url}>{b.title}<span>{b.meta}</span></a></li>)}</ul>
+  </div>
+  <p class="sr-only" aria-live="polite"></p>
   <script type="application/json" set:html={JSON.stringify(items)} />
 </form>
 
 <script>
   import { track } from '../lib/track';
 
-  interface Item { title: string; url: string; keywords: string[] }
+  interface Item { a: string; b: string; url: string; keywords: string[] }
   const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
   document.querySelectorAll<HTMLFormElement>('[data-search]').forEach((form) => {
     const input = form.querySelector('input')!;
-    const list = form.querySelector<HTMLUListElement>('.results')!;
-    const none = form.querySelector<HTMLParagraphElement>('.none')!;
+    const clear = form.querySelector<HTMLButtonElement>('.clear')!;
+    const results = form.querySelector<HTMLDivElement>('.results')!;
+    const list = results.querySelector('ul')!;
+    const count = results.querySelector('.count')!;
+    const none = form.querySelector<HTMLDivElement>('.none')!;
+    const live = form.querySelector('[aria-live]')!;
     const items: Item[] = JSON.parse(form.querySelector('script[type="application/json"]')!.textContent ?? '[]');
+    const d = form.dataset;
+    const countText = (n: number) => (n === 1 ? d.countOne! : d.countMany!.replace('%n', String(n)));
     let hits: Item[] = [];
+    let active = -1;
+    let logged = '';
+    let timer = 0;
 
+    // Any word can match; a word matches on its first 4 letters ("rotto" finds "rotta"). Ranked by words hit.
     const match = (q: string) => {
-      const words = norm(q).split(/\s+/).filter(Boolean);
-      return items.filter((it) => {
-        const hay = norm([it.title, ...it.keywords].join(' '));
-        return words.every((w) => hay.includes(w));
-      });
+      const words = norm(q).split(/[^a-z0-9]+/).filter((w) => w.length > 1).map((w) => w.slice(0, 4));
+      return items
+        .map((it, i) => {
+          const hay = norm([it.a, it.b, ...it.keywords].join(' '));
+          return { it, i, n: words.filter((w) => hay.includes(w)).length };
+        })
+        .filter((h) => h.n > 0)
+        .sort((x, y) => y.n - x.n || x.i - y.i)
+        .map((h) => h.it);
     };
 
-    input.addEventListener('input', () => {
+    const log = (q: string) => {
+      if (q && q !== logged) { logged = q; track('search', { query: q.slice(0, 60), results: hits.length }); }
+    };
+
+    const setActive = (i: number) => {
+      active = i;
+      list.querySelectorAll('a').forEach((a, j) => a.setAttribute('aria-selected', String(j === i)));
+      const a = list.children[i]?.querySelector('a');
+      if (a) input.setAttribute('aria-activedescendant', a.id);
+      else input.removeAttribute('aria-activedescendant');
+    };
+
+    const close = () => {
+      results.hidden = true;
+      none.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      setActive(-1);
+    };
+
+    const render = () => {
       const q = input.value.trim();
+      clear.hidden = !q;
       hits = q ? match(q) : [];
       list.replaceChildren(
-        ...hits.map((h) => {
+        ...hits.map((h, i) => {
           const li = document.createElement('li');
           const a = document.createElement('a');
+          const b1 = document.createElement('span');
+          const b2 = document.createElement('span');
           a.href = h.url;
-          a.textContent = h.title;
+          a.id = `${input.id}-o${i}`;
+          a.setAttribute('role', 'option');
+          b1.className = 'a';
+          b1.textContent = h.a;
+          b2.className = 'b';
+          b2.textContent = h.b;
+          a.append(b1, b2);
+          li.setAttribute('role', 'presentation');
           li.append(a);
           return li;
         }),
       );
-      list.hidden = hits.length === 0;
-      none.hidden = !q || hits.length > 0;
+      count.textContent = countText(hits.length);
+      none.querySelector('.none-q')!.textContent = d.noneFor!.replace('%s', q);
+      setActive(-1);
+      if (!q) {
+        close();
+        live.textContent = '';
+        return;
+      }
+      results.hidden = hits.length === 0;
+      none.hidden = hits.length > 0;
+      input.setAttribute('aria-expanded', String(hits.length > 0));
+      live.textContent = hits.length ? countText(hits.length) : d.noneFor!.replace('%s', q);
+      clearTimeout(timer);
+      timer = window.setTimeout(() => log(q), 1200);
+    };
+
+    input.addEventListener('input', render);
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { close(); return; }
+      if (results.hidden || !hits.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); setActive((active + 1) % hits.length); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active <= 0 ? hits.length - 1 : active - 1); }
     });
+
+    clear.addEventListener('click', () => { input.value = ''; render(); input.focus(); });
+
+    // The whole bar is the tap target, not just the text field.
+    form.addEventListener('click', (e) => { if (e.target === form) input.focus(); });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const q = input.value.trim();
       if (!q) return;
       hits = match(q);
-      track('search', { query: q.slice(0, 60), results: hits.length });
-      if (hits[0]) location.href = hits[0].url;
-      else none.hidden = false;
+      clearTimeout(timer);
+      log(q);
+      const pick = hits[Math.max(active, 0)];
+      if (pick) location.href = pick.url;
+      else render();
     });
+
+    document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) close(); });
   });
 </script>
 
@@ -76,34 +177,33 @@ const t = ui[lang];
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    min-height: 60px;
-    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    min-height: 64px;
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
     border-radius: var(--radius-card);
     background: var(--surface-card);
     box-shadow: var(--shadow-card);
+    cursor: text;
   }
 
   input {
     flex: 1;
+    align-self: stretch;
     min-width: 0;
+    min-height: var(--touch);
     border: 0;
     background: transparent;
     color: var(--color-text);
     font: inherit;
-    font-size: 1.0625rem;
+    font-size: var(--text-body);
   }
 
   input::placeholder { color: var(--color-muted); }
+  input::-webkit-search-cancel-button { appearance: none; }
   input:focus-visible { outline: none; }
   .search:focus-within { outline: 3px solid var(--color-title); outline-offset: 2px; }
 
   button {
-    min-height: 44px;
-    padding-inline: var(--space-4);
     border: 0;
-    border-radius: var(--radius-button);
-    background: var(--surface-ink);
-    color: var(--text-on-ink);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
@@ -112,7 +212,29 @@ const t = ui[lang];
 
   button:active { transform: scale(0.97); }
 
-  .results, .none {
+  .go {
+    min-height: 44px;
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-button);
+    background: var(--surface-ink);
+    color: var(--text-on-ink);
+  }
+
+  .clear {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-pill);
+    color: var(--color-title);
+    font-size: 1.125rem;
+    line-height: 1;
+  }
+
+  .clear:focus-visible, .go:focus-visible { outline: 3px solid var(--color-title); outline-offset: 2px; }
+
+  /* Pops in from the field's top edge (Emil rules: scale from 0.95, ease-out, origin at the trigger). */
+  .pop {
     position: absolute;
     top: calc(100% + var(--space-2));
     left: 0;
@@ -122,20 +244,78 @@ const t = ui[lang];
     border-radius: var(--radius-card);
     background: var(--surface-card);
     box-shadow: var(--shadow-card);
-    list-style: none;
+    cursor: auto;
+    transform-origin: top center;
+    transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out);
   }
 
-  .none { padding: var(--space-3) var(--space-4); color: var(--color-muted); }
+  @starting-style {
+    .pop { opacity: 0; transform: scale(0.95); }
+  }
+
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .count {
+    padding: var(--space-2) var(--space-3) var(--space-1);
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
 
   .results a {
-    display: block;
-    padding: var(--space-3);
+    display: grid;
+    gap: 2px;
+    min-height: var(--touch);
+    padding: 10px var(--space-3);
     border-radius: var(--radius-button);
+    text-decoration: none;
+  }
+
+  .results a[aria-selected='true'] { background: var(--surface-cream); }
+  .results :global(.a) { color: var(--color-title); font-weight: 700; }
+  .results :global(.b) { color: var(--color-muted); font-size: 0.9375rem; }
+
+  .none { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-2); }
+  .none p { display: grid; gap: 2px; }
+  .none strong { color: var(--color-title); font-size: 1.0625rem; }
+  .none p span { color: var(--color-muted); font-size: 0.9375rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--surface-cream);
+    color: var(--color-title);
+    font-size: 0.9375rem;
     font-weight: 500;
     text-decoration: none;
   }
 
+  .browse { border-top: 1px solid var(--color-line); }
+
+  .browse a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--touch);
+    padding-inline: var(--space-1);
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-title);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .browse a span { color: var(--color-muted); font-size: 0.875rem; }
+
   @media (hover: hover) and (pointer: fine) {
-    .results a:hover { background: var(--surface-cream); }
+    .results a:hover, .chips a:hover { background: var(--surface-cream); }
+    .browse a:hover { color: var(--color-action-text); }
   }
 </style>
