@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaWiki polish round 1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playpen+Sans:wght@800&display=swap">
+<style>
+/* VOICE: calm review board, Mama tone
+   IDEA: a designer's pin-up wall: real screens, one decision per row
+   PICTURE: the mockups themselves, rendered on the real site
+   COLOUR and TYPE: brand white, ink, one orange; DM Sans + Playpen Sans for the second title line
+   LAYOUT: one section per item, screens side by side, spec notes beside them */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181614);--ink:light-dark(#212121,#f2eee9);--muted:light-dark(#5e5e5e,#b9b2aa);--cream:light-dark(#fcf7f1,#24201c);--orange:#d73e17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1,h2{margin:0;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,52px)}h2{font-size:clamp(26px,3vw,38px)}
+.hand{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;color:var(--orange)}
+.lead{max-width:62ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+section{border-top:1px solid light-dark(#ece7e1,#332e29)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;margin-top:28px;align-items:start}
+.shots{display:flex;gap:20px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+figure{margin:0;flex:none;scroll-snap-align:start}
+figure img{display:block;border-radius:15px;box-shadow:0 4px 10px rgb(0 0 0/.15);background:#fff}
+.ph img{width:300px}.dk img{width:min(720px,80vw)}
+figcaption{margin-top:10px;font-size:14px;color:var(--muted)}figcaption b{color:var(--ink)}
+.notes{background:var(--cream);border-radius:20px;padding:20px 22px}
+.notes h3{margin:0 0 8px;font-size:17px}.notes ul{margin:0;padding-left:18px}.notes li{margin:6px 0}
+.small{font-size:14px;color:var(--muted);margin-top:12px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>MamaWiki polish<span class="hand">round 1 mockups</span></h1>
+  <p class="lead">Three fixes from the critique, mocked on the real site (real CSS, real guides). Approve, change or drop each one. Nothing is built yet.</p>
+</header>
+
+<section class="band">
+  <h2>1. Search<span class="hand">that finds and never dead-ends</span></h2>
+  <div class="grid">
+    <div class="shots">
+      <figure class="ph"><img src="search-results-390.png" alt="Search results for tubo rotto at 390 px"><figcaption><b>Results, 390 px.</b> "tubo rotto" now finds 3 guides (today: 0).</figcaption></figure>
+      <figure class="ph"><img src="search-empty-390.png" alt="Search empty state at 390 px"><figcaption><b>No match, 390 px.</b> Popular guides + categories instead of a dead end.</figcaption></figure>
+      <figure class="dk"><img src="search-results-1440.png" alt="Search results at 1440 px"><figcaption><b>Results, 1440 px.</b></figcaption></figure>
+    </div>
+    <div class="notes">
+      <h3>What changes</h3>
+      <ul>
+        <li>Any word can match; results ranked by how many words hit. Matches word beginnings (first 4 letters), so "rotto" also finds "rotta".</li>
+        <li>Two-line result rows: title in ink, second line muted. "3 guide" count on top.</li>
+        <li>Whole bar is tappable (64 px), field 48 px. Round × clears the query.</li>
+        <li>Empty state: "Nessuna guida per «…»" + 4 most-searched chips (D2) + 4 category links. Logged as a <code>search</code> event with 0 results.</li>
+        <li>Keyboard: ↑ ↓ move, Enter opens, Esc closes. Results announced with <code>aria-live</code>.</li>
+        <li>Motion: dropdown fades + scales 0.95 → 1 from the field's top edge, 200 ms ease-out. Fade only under reduced motion.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>2. Home on a phone<span class="hand">six chips, then categories</span></h2>
+  <div class="grid">
+    <div class="shots">
+      <figure class="ph"><img src="home-before-390.png" alt="Home today at 390 px"><figcaption><b>Today.</b> 20 chips, Mia, then categories.</figcaption></figure>
+      <figure class="ph"><img src="home-after-390.png" alt="Proposed home at 390 px"><figcaption><b>Proposed.</b> 6 chips, photo tiles, Mia closes the page.</figcaption></figure>
+    </div>
+    <div class="notes">
+      <h3>What changes</h3>
+      <ul>
+        <li>"Le più cercate": 6 chips picked by D2 monthly volume: autolettura gas 50k, trasloco 27k, voltura luce 22k, muffa 22k, porta blindata 18k, lavatrice 15k. Chips 44 px tall.</li>
+        <li>Categories start right after the chips, instead of about 1,300 px down.</li>
+        <li>Each tile gets the photo of its top guide (88 px strip), name, count. "In arrivo" tiles stay cream with no photo.</li>
+        <li>Mia moves below the categories on phones. Desktop keeps Mia beside the title.</li>
+        <li>All 20 guides stay reachable through categories and search.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>3. Guide on desktop<span class="hand">drawing beside its step</span></h2>
+  <div class="grid">
+    <div class="shots">
+      <figure class="dk"><img src="guide-before-1440.png" alt="Guide steps today at 1440 px"><figcaption><b>Today, 1440 px.</b> One step per screen.</figcaption></figure>
+      <figure class="dk"><img src="guide-after-1440.png" alt="Proposed guide steps at 1440 px"><figcaption><b>Proposed, 1440 px.</b> Three steps per screen.</figcaption></figure>
+      <figure class="dk"><img src="guide-after-1024.png" alt="Proposed guide steps at 1024 px"><figcaption><b>Proposed, 1024 px.</b></figcaption></figure>
+    </div>
+    <div class="notes">
+      <h3>What changes</h3>
+      <ul>
+        <li>From 1024 px: drawing 40%, text 60%, text capped at 62ch, 18 px body.</li>
+        <li>Header, "Cosa ti serve", warnings and "Hai risolto?" stay in the 720 px column.</li>
+        <li>Mia's tip sits under its step's text.</li>
+        <li>Phone and tablet unchanged. No sticky "Cosa ti serve" yet (guides are 4 steps).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small">Mockups are the live site with injected CSS/JS (scripts beside this page in the repo, <code>assets/mamawiki/mockups/polish-1/</code>).</p>
+</section>
+</body>
+</html>
