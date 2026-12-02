@@ -10,6 +10,8 @@ keywords: [ceiling stain, water stain ceiling, water through ceiling, damp ceili
 difficulty: easy
 time: 10 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/macchia-soffitto.jpg
+heroCredit: TODO source and licence
 tools: [A bucket and a cloth, Your phone for photos, The upstairs neighbour's or the building manager's contact]
 steps:
   - title: Stop the water if it still drips.

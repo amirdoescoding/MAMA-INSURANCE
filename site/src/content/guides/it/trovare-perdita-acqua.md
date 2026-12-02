@@ -10,6 +10,8 @@ keywords: [perdita acqua, perdita d'acqua, contatore acqua, perdita nascosta, tu
 difficulty: medium
 time: 15 min + 1 h
 cost: 0 €
+heroPhoto: ../../../assets/guides/perdita-acqua-hero.jpeg
+heroCredit: TODO source and licence
 tools: [Il contatore dell'acqua, Carta e penna o il telefono, Un panno asciutto, Una torcia]
 steps:
   - title: Chiudi tutti i rubinetti e ferma gli elettrodomestici.

@@ -10,6 +10,8 @@ keywords: [water leak, leak, water meter, hidden leak, dripping pipe, water runn
 difficulty: medium
 time: 15 min + 1 h
 cost: 0 €
+heroPhoto: ../../../assets/guides/perdita-acqua-hero.jpeg
+heroCredit: TODO source and licence
 tools: [Your water meter, Paper and a pen or your phone, A dry cloth, A torch]
 steps:
   - title: Close every tap and switch off the appliances.
