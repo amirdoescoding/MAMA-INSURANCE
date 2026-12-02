@@ -1,0 +1,56 @@
+/* The only file allowed raw colours, px sizes and durations (Stylelint enforces it). Names follow role, not value. */
+:root {
+  /* colour: brand kit + mamainsurance.it (.claude/DESIGN.md) */
+  --color-action: #d73e17;
+  --color-action-text: #c2380f; /* orange as text on light grounds, passes AA */
+  --color-on-action: #fff;
+  --color-title: #212121;
+  --color-text: #000;
+  --color-lead: #434343;
+  --color-muted: #5e5e5e;
+  --color-line: #ece7e1;
+  --color-placeholder: #d9d4cc;
+  --color-success: #1d6b3a;
+  --surface-page: #fff;
+  --surface-card: #fff;
+  --surface-cream: #fcf7f1;
+  --surface-soft: #f4f4f4;
+  --surface-pill: #f2eee9;
+  --surface-ink: #212121;
+  --text-on-ink: #fff;
+  --text-on-ink-soft: #e8e8e8;
+  --shadow-card: 0 4px 10px rgb(0 0 0 / 15%);
+  --shadow-pill: 0 1px 3px rgb(0 0 0 / 15%);
+
+  /* type */
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-hand: 'Playpen Sans', 'DM Sans', sans-serif;
+  --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.375rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 1.3vw, 2.5rem);
+  --text-h3: 1.0625rem;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-body: 1rem;
+  --text-small: 0.8125rem;
+  --text-tiny: 0.75rem;
+
+  /* space and shape */
+  --gutter: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --page-max: 1200px;
+  --radius-section: 20px;
+  --radius-card: 15px;
+  --radius-button: 12px;
+  --radius-pill: 999px;
+  --touch: 48px;
+
+  /* motion (Emil Kowalski rules) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 120ms;
+  --duration-reveal: 240ms;
+}
