@@ -36,3 +36,7 @@
   tap saved as a tracking event, "Altro" has a text box + Invia). Italian main, English second (`/en/`).
   Step visuals: 2D drawings in brand palette (Remotion later), hero photos from Pexels/Unsplash picked by hand.
 
+- 2026-12-03: all 20 launch guides live (IT + EN). Bridges: salvavita = Assistenza casa elettricista + fenomeno
+  elettrico (not incendio); grondaie = eventi atmosferici, no payout promise for poor upkeep; spese condominiali =
+  general Casa bridge; alluvione = no CTA, no consent. Bridges never say cover starts on move-in day: it starts when
+  the policy is issued. Review fixes applied; unverified legal points stay as "di solito", no article numbers.

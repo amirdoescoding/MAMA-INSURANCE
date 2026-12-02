@@ -24,7 +24,10 @@ steps:
     text: "Imballa quello che non usi. Scatta una foto di mobili e oggetti di valore, poi decidi cosa regalare o buttare."
     image: /guides/checklist-trasloco/step3.svg
   - title: "Il giorno prima: controlla e chiudi."
-    text: "Leggi i contatori, raccogli le chiavi e controlla i documenti. Chiudi le finestre e spegni gli elettrodomestici."
+    text: "Leggi e fotografa i contatori, raccogli le chiavi e controlla i documenti. Chiudi le finestre e spegni gli elettrodomestici."
+    image: /guides/checklist-trasloco/step4.svg
+  - title: "Dopo il trasloco: cambia residenza."
+    text: "Dichiara la residenza al Comune entro 20 giorni da quando entri. Di solito puoi farlo online con SPID o CIE, oppure allo sportello. Il giorno di entrata, leggi e fotografa di nuovo i contatori."
     image: /guides/checklist-trasloco/step4.svg
 tip: "Metti in una borsa a parte documenti, chiavi, medicine e caricabatterie. Non finire nel camion."
 warning: "Non fidarti di un trasloco senza preventivo scritto. Chiedi il costo con IVA prima di firmare."

@@ -46,7 +46,7 @@ actually covers on mamainsurance.it.** If Mama doesn't cover it, the bridge beco
 | 5 | Lavatrice che non scarica | `lavatrice-non-scarica` | acqua-e-muffa | D2 "lavatrice non scarica": 14,836/mo, ≈178k/yr, €0.29 | no | Danni da acqua (allagamento da elettrodomestico) |
 | 6 | Caldaia in blocco: come ripartire | `caldaia-in-blocco` | impianti-e-elettricita | D2 "caldaia in blocco": 11,941/mo, ≈143k/yr, €1.15 | yes (gas) | Assistenza casa: tecnico caldaia entro 24 h (2026-12-02) |
 | 7 | Revisione caldaia: cosa chiedere | `revisione-caldaia` | impianti-e-elettricita | D2 "revisione caldaia": 9,953/mo, ≈119k/yr, €1.44 | yes (gas) | Assistenza casa for breakdowns only; Mama does not do the service (2026-12-02) |
-| 8 | Il salvavita scatta sempre: cosa controllare | `salvavita-scatta` | impianti-e-elettricita | GAP: no D2 or D1 keyword, low evidence | yes (electrical) | Incendio |
+| 8 | Il salvavita scatta sempre: cosa controllare | `salvavita-scatta` | impianti-e-elettricita | GAP: no D2 or D1 keyword, low evidence | yes (electrical) | Assistenza casa: elettricista if power is out in the whole house; fenomeno elettrico in Casa (2026-12-02). Not incendio |
 | 9 | Voltura della luce: passare il contratto | `voltura-luce` | trasloco-e-nuova-casa | D2 "voltura luce": 22,452/mo, ≈269k/yr, €1.18 | no | Casa in affitto |
 | 10 | Checklist per il trasloco | `checklist-trasloco` | trasloco-e-nuova-casa | D2 "checklist trasloco": 1,276/mo, ≈15k/yr, €0.39 | no | Contenuto casa |
 | 11 | Come organizzare un trasloco | `organizzare-trasloco` | trasloco-e-nuova-casa | D2 "trasloco": 27,306/mo, ≈328k/yr, €1.49. D1 moving theme: 11% of answers (report p6) | no | Contenuto casa |
@@ -54,9 +54,9 @@ actually covers on mamainsurance.it.** If Mama doesn't cover it, the bridge beco
 | 13 | Disdire il contratto d'affitto | `disdire-contratto-affitto` | trasloco-e-nuova-casa | D2 "disdetta contratto affitto": 9,943/mo, ≈119k/yr, €0.41 | no | Casa in affitto |
 | 14 | Allarme e porta blindata: cosa controllare | `allarme-porta-blindata` | sicurezza-casa | D2 "allarme casa": 14,669/mo, ≈176k/yr, €2.67. D2 "porta blindata": 18,235/mo, ≈219k/yr, €1.63 | no | Furto |
 | 15 | Cosa fare dopo un furto in casa | `cosa-fare-dopo-furto` | sicurezza-casa | D2 "cosa fare dopo un furto in casa": 590/mo, ≈7k/yr, €0.58. Low volume, high trust value | no | Furto (refer to policy wording, no claim advice) |
-| 16 | Spese condominiali: leggere il consuntivo | `spese-condominiali` | condominio | D2 "spese condominiali": 8,023/mo, ≈96k/yr, €0.41 | no | none |
+| 16 | Spese condominiali: leggere il consuntivo | `spese-condominiali` | condominio | D2 "spese condominiali": 8,023/mo, ≈96k/yr, €0.41 | no | General bridge (Casa plan), like autolettura gas (2026-12-02) |
 | 17 | Chi paga se l'acqua finisce al vicino | `chi-paga-danno-vicino` | condominio | D2 "rc capofamiglia": 8,003/mo, ≈96k/yr, €2.99 | no | RC capofamiglia (danni a terzi) |
-| 18 | Pulire le grondaie prima della pioggia | `pulire-grondaie` | pulizie | GAP: no D2 keyword. D1 cleaning theme is "big but weak fit" (report p6) | yes (heights) | Danni da acqua |
+| 18 | Pulire le grondaie prima della pioggia | `pulire-grondaie` | pulizie | GAP: no D2 keyword. D1 cleaning theme is "big but weak fit" (report p6) | yes (heights) | Eventi atmosferici / bomba d'acqua in Casa, no promise on damage from poor upkeep (2026-12-02) |
 | 19 | Alluvione in casa: prepararsi prima | `alluvione-prepararsi` | prepararsi-a-eventi-naturali | D2 "assicurazione catastrofale casa": 2,394/mo, ≈29k/yr, €3.11 (demand proxy) | no | none (Mama doesn't sell nat-cat yet). No CTA, no consent block |
 | 20 | Autolettura del gas | `autolettura-gas` | risparmio-energia | D2 "autolettura gas": 50,077/mo, ≈601k/yr, €0.30 | yes (gas meter: reading only, never open the cabinet) | none |
 
