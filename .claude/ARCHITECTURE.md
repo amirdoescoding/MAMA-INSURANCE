@@ -35,7 +35,7 @@ Google / AI chats ─┴─> MamaWiki guide ──> last step ──> "Hai risol
 
 ## 3. Tool stack
 
-MamaWiki (2026-12-02), scaffolded in `site/` (placeholder page only):
+MamaWiki v1 (2026-12-02) in `site/`: home, category, guide pages in IT (`/`) and EN (`/en/`). Layout: `src/views/` (one view per page type, shared by IT/EN routes in `src/pages/`), `src/components/` (index in `site/COMPONENTS.md`), `src/content/guides/<lang>/*.md` (typed schema in `src/content.config.ts`), `src/i18n/ui.ts` (strings, routes, categories), `src/styles/tokens.css` (only place for raw values), `src/lib/track.ts` (events).
 - **Astro** static site, guides as Markdown content collection, `@astrojs/sitemap` for `sitemap.xml`.
 - `robots.txt` allowing AI crawlers, `llms.txt`, JSON-LD per page type (spec in `docs/mamawiki/sitemap.md`).
 - **Umami Cloud** free Hobby plan (no card, no cookies): custom events + funnel report. Script loads only when `PUBLIC_UMAMI_ID` is set (Vercel env). Chosen over PostHog on 2026-12-02 because PostHog asked for a card.

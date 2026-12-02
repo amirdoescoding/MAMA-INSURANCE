@@ -17,20 +17,33 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 
 ## MamaWiki platform (Exhibit 5)
 - [x] Logo: variant D (tilted label) final in `assets/mamawiki/`, favicon = Mama m
+- [ ] **Header logo looks blurry** (user, 2026-12-02). Cause: `Base.astro` renders the PNG at 44 px high at 1x only,
+  so retina screens upscale it. Fix: add `densities={[1, 2, 3]}` to the `<Image>` (source is 500 px wide, enough
+  for 3x), then check at 390 and 1440 px. Long term: ask Mama for a vector logo
 - [ ] Ask Mama for a vector logo (source PNG is 500 px, soft when large)
 - [x] Sitemap / IA + AI-visibility spec (`docs/mamawiki/sitemap.md`)
-- [ ] Mockups via canvas-design: home, category, guide page (mobile first), get approval
+- [x] Mockups via canvas-design: home, category, guide page (mobile first), get approval
 - [x] Scaffold Astro in `site/` + `@astrojs/sitemap`, Vercel project `mamawiki` (root `site`, GitHub connected)
-- [ ] Token file (semantic tokens) + Stylelint (no raw colours/durations, no ease-in) + ESLint + `astro check` strict
-- [ ] GitHub Action: check, lint, build on every PR (fails on token/prop misuse)
-- [ ] `site/COMPONENTS.md`: when to use each component
-- [ ] Guide content collection with a typed schema
+- [x] Token file (semantic tokens) + Stylelint (no raw colours/durations, no ease-in) + ESLint + `astro check` strict
+- [x] GitHub Action: check, lint, build on every PR (fails on token/prop misuse)
+- [x] `site/COMPONENTS.md`: when to use each component
+- [x] Guide content collection with a typed schema
 - [ ] `robots.txt` (allow AI crawlers), `llms.txt`, JSON-LD per page type
-- [ ] Write the first ~20 launch guides (Italian, stop-slop pass, disclaimer, "Quando chiamare un professionista" box)
-- [ ] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`
-- [ ] Separate marketing consent block (GDPR text, opt-in unticked)
-- [ ] Umami: create the site on cloud.umami.is, set `PUBLIC_UMAMI_ID` in Vercel, build the funnel report (events wired in `site/src/lib/track.ts`)
-- [ ] Cookie banner / privacy page
+- [x] Guide 1 live in IT + EN: "Come togliere la muffa dal bagno" (hero photo + 4 step drawings)
+- [ ] **More guides:** the other 19 from `docs/mamawiki/sitemap.md` §2, IT + EN each (one `.md` per language in
+  `site/src/content/guides/`). Per guide: stop-slop pass, disclaimer, pro box when electricity/gas/structure/heights,
+  insurance bridge checked against mamainsurance.it (none for nat-cat), 2D step drawings in brand palette, hero photo
+  with source + licence in `heroCredit`. Start with the high-volume ones: autolettura gas, trasloco, voltura luce,
+  muffa → lavatrice non scarica, lavandino intasato
+- [ ] Hero photo credit: source and licence for `muffa-bagno-hero.png` (`heroCredit` says TODO)
+- [x] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`
+- [x] Separate marketing consent block (GDPR text, opt-in unticked)
+- [x] Umami: create the site on cloud.umami.is, set `PUBLIC_UMAMI_ID` in Vercel, build the funnel report (events wired in `site/src/lib/track.ts`)
+- [x] Privacy page (no cookie banner needed: Umami is cookieless)
+- [ ] **UI/UX polish pass** (mockup first for anything visual): run `impeccable` critique + `/qa` on the live
+  preview; candidates: search results dropdown motion and empty state, desktop guide layout (2 columns: steps +
+  sticky "Cosa ti serve"), category tiles on home (photo or icon-free accent), step drawing quality (Remotion
+  pipeline), Mia's hair edge on the cutout, focus states, slow-3G load of fonts and hero
 - [ ] Browser test protocol (5 widths, touch, 3G, before/after screenshots) on every UI PR
 - [ ] Production deploy for the demo, works on phone, core task < 3 min
 - [ ] Remove the `noindex` placeholder and set the final `site` URL when the domain is decided
