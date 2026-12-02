@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 220"><rect width="358" height="220" fill="#FCF7F1"/><g stroke="#E8DCCD" stroke-width="3"><path d="M0 55H358M0 110H358M0 165H358M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220"/></g> <g fill="#212121"><circle cx="120" cy="110" r="5" opacity=".55"/><circle cx="128" cy="104" r="3" opacity=".4"/><circle cx="112" cy="116" r="3.5" opacity=".45"/><circle cx="180" cy="57" r="4" opacity=".5"/><circle cx="188" cy="52" r="2.5" opacity=".35"/><circle cx="174" cy="61" r="3" opacity=".4"/><circle cx="180" cy="110" r="6" opacity=".6"/><circle cx="190" cy="106" r="3" opacity=".4"/><circle cx="172" cy="116" r="4" opacity=".5"/><circle cx="186" cy="118" r="2.5" opacity=".35"/><circle cx="240" cy="165" r="5" opacity=".5"/><circle cx="248" cy="160" r="3" opacity=".35"/><circle cx="234" cy="170" r="3" opacity=".4"/><circle cx="120" cy="165" r="3.5" opacity=".4"/></g>
+<g fill="#212121" opacity=".22"><circle cx="150" cy="104" r="3"/><circle cx="160" cy="96" r="2.5"/><circle cx="152" cy="118" r="2"/><circle cx="165" cy="112" r="3"/><circle cx="145" cy="92" r="2"/><circle cx="170" cy="124" r="2.5"/></g>
+<g transform="translate(232 70) rotate(-12)">
+<rect x="20" y="58" width="72" height="104" rx="18" fill="#D73E17"/>
+<rect x="34" y="88" width="44" height="40" rx="6" fill="#fff"/><text x="56" y="114" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="13" fill="#212121">ACETO</text>
+<path d="M38 58V36h40v22z" fill="#212121"/><path d="M38 36V22h-26v10h14v4z" fill="#212121"/>
+<path d="M66 44h18l6 26" stroke="#212121" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g></svg>

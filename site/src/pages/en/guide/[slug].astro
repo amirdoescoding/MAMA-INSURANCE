@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import GuideView from '../../../views/GuideView.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', (g) => g.data.lang === 'en');
+  return guides.map((guide) => ({ params: { slug: guide.data.slug }, props: { guide } }));
+}
+const { guide } = Astro.props;
+---
+<GuideView guide={guide} />

@@ -1,0 +1,183 @@
+---
+/**
+ * GuideView: one guide (mockup Guida A + Fine A). Order from DESIGN.md: title, summary and facts, "Cosa ti serve",
+ * steps, tip and warning, "Hai risolto?", CTA (inside ResolvedPrompt), related guides, disclaimer.
+ */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ResolvedPrompt from '../components/ResolvedPrompt.astro';
+import GuideCard from '../components/GuideCard.astro';
+import miaFace from '../assets/mia-face.png';
+import { ui, routes, categories } from '../i18n/ui';
+
+interface Props { guide: CollectionEntry<'guides'> }
+const g = Astro.props.guide.data;
+const lang = g.lang;
+const t = ui[lang];
+const r = routes[lang];
+const cat = categories.find((c) => c.key === g.category)!;
+const all = await getCollection('guides');
+const twin = all.find((x) => x.data.translationOf === g.translationOf && x.data.lang !== lang);
+const other = lang === 'it' ? 'en' : 'it';
+const altUrl = twin ? routes[other].guide(twin.data.slug) : routes[other].home;
+const related = all.filter((x) => x.data.lang === lang && x.data.slug !== g.slug && x.data.category === g.category).slice(0, 2);
+const reviewed = g.reviewed.toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const last = g.steps.length - 1;
+---
+
+<Base lang={lang} title={`${g.titleA} ${g.titleB}: MamaWiki`} description={g.summary} altUrl={altUrl}>
+  <article class="wrap guide" data-guide-page={g.translationOf}>
+    <header class="top">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={r.home}>{t.home}</a> › <a href={r.category(g.category)}>{cat[lang]}</a></nav>
+      <h1>{g.titleA}<span class="hand">{g.titleB}</span></h1>
+      <p class="lead">{g.summary}</p>
+      <dl class="facts">
+        <div><dt>{t.difficulty}</dt><dd>{t[g.difficulty]}</dd></div>
+        <div><dt>{t.time}</dt><dd>{g.time}</dd></div>
+        <div><dt>{t.cost}</dt><dd>{g.cost}</dd></div>
+      </dl>
+      {g.heroPhoto && <img class="hero" src={g.heroPhoto} alt="" />}
+    </header>
+
+    <section aria-labelledby="need">
+      <h2 id="need">{t.need}</h2>
+      <ul class="need">{g.tools.map((x) => <li>{x}</li>)}</ul>
+    </section>
+
+    <ol class="steps">
+      {g.steps.map((s, i) => (
+        <li class="step" data-last-step={i === last ? '' : undefined}>
+          <div class="art">
+            {s.loop
+              ? <video src={s.loop} poster={s.image} autoplay muted loop playsinline preload="none" aria-label={s.title} />
+              : <img src={s.image} alt={s.title} loading={i < 2 ? 'eager' : 'lazy'} width="358" height="220" />}
+          </div>
+          <div class="row"><span class="num" aria-hidden="true">{i + 1}</span><p><strong>{s.title}</strong> {s.text}</p></div>
+          {i === 1 && g.tip && (
+            <aside class="mia">
+              <Image src={miaFace} alt="" width={44} height={44} class="face" />
+              <p><span class="who">{t.tipTitle}</span>{g.tip}</p>
+            </aside>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    {g.warning && <aside class="warn"><h3>{t.warn}</h3><p>{g.warning}</p></aside>}
+    {g.proBox && <aside class="pro"><h3>{t.pro}</h3><p>{g.proBox}</p></aside>}
+
+    <ResolvedPrompt lang={lang} guide={g.translationOf} bridge={g.bridge} softBridge={g.softBridge} noProBox={g.noProBox} />
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related">
+        <h2 id="related">{t.related}</h2>
+        {related.map((x) => (
+          <GuideCard lang={lang} size="compact" href={r.guide(x.data.slug)} title={`${x.data.titleA} ${x.data.titleB}`}
+            image={x.data.heroPhoto ?? x.data.steps[0].image} difficulty={x.data.difficulty} time={x.data.time} />
+        ))}
+      </section>
+    )}
+
+    <p class="disc">{t.disclaimer} <a href={r.disclaimer}>{t.disclaimerLink}</a>. {t.reviewed} {reviewed}.</p>
+  </article>
+</Base>
+
+<script>
+  import { track } from '../lib/track';
+
+  const page = document.querySelector<HTMLElement>('[data-guide-page]');
+  const lastStep = document.querySelector('[data-last-step]');
+  if (page) {
+    const guide = page.dataset.guidePage ?? '';
+    track('guide_view', { guide });
+    if (lastStep) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          track('guide_last_step', { guide });
+          io.disconnect();
+        }
+      }, { threshold: 0.6 });
+      io.observe(lastStep);
+    }
+  }
+</script>
+
+<style>
+  .guide { max-width: 720px; display: grid; gap: var(--space-6); padding-top: var(--space-2); }
+  .top { display: grid; gap: var(--space-4); }
+  .crumbs { color: var(--color-muted); font-size: var(--text-small); font-weight: 500; }
+  .lead { color: var(--color-lead); font-size: var(--text-lead); font-weight: 500; line-height: 1.45; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+  .facts div { padding: var(--space-3); border-radius: var(--radius-button); background: var(--surface-cream); }
+
+  dt {
+    color: var(--color-muted);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  dd { margin: 0; color: var(--color-title); font-weight: 700; line-height: 1.3; }
+  .hero { width: 100%; border-radius: var(--radius-section); aspect-ratio: 16 / 10; object-fit: cover; }
+
+  .need { margin-top: var(--space-2); padding: 0; list-style: none; }
+
+  .need li {
+    display: flex;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .need li::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: var(--color-action);
+  }
+
+  .steps { display: grid; gap: var(--space-6); padding: 0; list-style: none; }
+  .step { display: grid; gap: var(--space-4); }
+  .art { overflow: hidden; border-radius: var(--radius-card); background: var(--surface-cream); }
+  .art img, .art video { width: 100%; height: auto; display: block; }
+  .row { display: flex; gap: var(--space-3); }
+
+  .num {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--color-action);
+    color: var(--color-on-action);
+    font-weight: 700;
+  }
+
+  .row strong { color: var(--color-title); }
+
+  .mia { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-4); border-radius: var(--radius-card); background: var(--surface-cream); }
+  .face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-action); flex: none; }
+  .mia p { color: var(--color-title); font-size: 0.9375rem; }
+  .who { display: block; color: var(--color-action-text); font-size: var(--text-small); font-weight: 700; }
+
+  .warn { padding: var(--space-4); border-radius: var(--radius-card); background: var(--surface-soft); }
+  .warn p, .pro p { margin-top: var(--space-1); font-size: 0.9375rem; }
+  .pro { padding: var(--space-4); border-radius: var(--radius-card); background: var(--surface-ink); color: var(--text-on-ink-soft); }
+  .pro h3 { color: var(--text-on-ink); }
+
+  .related { display: grid; gap: var(--space-3); }
+
+  .disc {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: var(--text-tiny);
+  }
+</style>

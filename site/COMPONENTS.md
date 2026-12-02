@@ -1,0 +1,14 @@
+# Components
+
+| Component | Use it for | Don't use it for |
+|---|---|---|
+| `layouts/Base.astro` | Every page: head, header with IT/EN switch, footer, tracking init. Pass `altUrl` for the other language | |
+| `components/SearchBar.astro` | Guide search on home (client-side filter, Enter opens first hit) | Full-text search: add Pagefind past ~50 guides |
+| `components/CategoryTile.astro` | Category grid on home. No `href` = "In arrivo" | Guide lists |
+| `components/GuideCard.astro` | Guide in a list. `size: 'large' \| 'compact'`. Falls back to the first step drawing without a hero photo | |
+| `components/ResolvedPrompt.astro` | End of every guide: "Hai risolto?", the one quote CTA, the "No" branch with feedback, marketing consent | Anywhere mid-guide. Without `bridge` it shows no CTA (nat-cat) |
+| `views/*View.astro` | One view per page type, shared by IT and EN routes | |
+
+Tokens live in `src/styles/tokens.css` only. Stylelint fails on raw colours, raw durations and `ease-in` elsewhere.
+Events (`src/lib/track.ts`): `guide_view`, `guide_last_step`, `resolved_tap`, `quote_click`, `guide_feedback`,
+`consent_given`, `search`.

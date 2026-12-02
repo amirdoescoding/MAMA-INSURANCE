@@ -1,0 +1,37 @@
+---
+/**
+ * CategoryTile: one category on the home grid. Empty categories render as "In arrivo" and are not links.
+ * Use only on the home page.
+ */
+interface Props { name: string; count: string; href?: string }
+const { name, count, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+
+<Tag class:list={['tile', { soon: !href }]} href={href}>
+  <span class="name">{name}</span>
+  <span class="count">{count}</span>
+</Tag>
+
+<style>
+  .tile {
+    min-height: 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  a.tile:active { transform: scale(0.97); }
+
+  .name { color: var(--color-title); font-weight: 700; line-height: 1.25; }
+  .count { color: var(--color-action-text); font-size: var(--text-small); font-weight: 500; }
+  .soon { box-shadow: none; background: var(--surface-cream); }
+  .soon .count { color: var(--color-muted); }
+</style>

@@ -1,0 +1,321 @@
+---
+/**
+ * ResolvedPrompt: the end of every guide. "Hai risolto?" (the activation tap), then the single quote CTA,
+ * the "No" branch with feedback, and the separate marketing consent.
+ * Use once per guide, after the last step. Without `bridge` (nat-cat guides) it shows no CTA and no consent.
+ */
+import { Image } from 'astro:assets';
+import miaFace from '../assets/mia-face.png';
+import mamaM from '../assets/mama-m.svg';
+import { ui, QUOTE_URL, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  guide: string;
+  bridge?: string;
+  softBridge?: string;
+  noProBox: string;
+}
+const { lang, guide, bridge, softBridge, noProBox } = Astro.props;
+const t = ui[lang];
+---
+
+<section class="end" data-resolved data-guide={guide} aria-labelledby="resolved-q">
+  <div class="ask">
+    <div class="ask-head">
+      <Image src={miaFace} alt="Mia" width={56} height={56} class="face" />
+      <h2 id="resolved-q">{t.resolved}</h2>
+    </div>
+    <div class="yn">
+      <button type="button" data-answer="yes" aria-pressed="false">{t.yes}</button>
+      <button type="button" data-answer="no" aria-pressed="false">{t.no}</button>
+    </div>
+  </div>
+
+  {bridge && (
+    <div class="cta-block reveal" data-show="yes" hidden>
+      <img src={mamaM.src} alt="" aria-hidden="true" class="m" />
+      <h2>{t.okA}<span class="hand">{t.okB}</span></h2>
+      <p>{bridge}</p>
+      <a class="cta" href={QUOTE_URL} data-quote="yes" rel="noopener" target="_blank">
+        <strong>{t.ctaBold}</strong><small>{t.ctaSmall}</small>
+      </a>
+      <p class="opt">{t.optional}</p>
+    </div>
+  )}
+
+  <div class="no reveal" data-show="no" hidden>
+    <div class="bubble-row">
+      <Image src={miaFace} alt="" width={48} height={48} class="face small" />
+      <p class="bubble"><span class="who">Mia</span>{t.noMia}</p>
+    </div>
+
+    <fieldset class="fb" data-feedback>
+      <legend><span class="h3">{t.fbTitle}</span><span class="hint">{t.fbHint}</span></legend>
+      <div class="chips">
+        {t.fb.map((label, i) => (
+          <button type="button" class="chip" data-reason={i} aria-pressed="false">{label}</button>
+        ))}
+      </div>
+      <form class="other" data-other hidden>
+        <label class="sr-only" for={`fb-other-${guide}`}>{t.fbOtherPh}</label>
+        <input id={`fb-other-${guide}`} type="text" maxlength="280" placeholder={t.fbOtherPh} />
+        <button type="submit" class="chip">{t.fbSend}</button>
+      </form>
+      <p class="saved" role="status" data-saved data-text={`✓ ${t.fbSaved}`} hidden></p>
+    </fieldset>
+
+    <div class="pro">
+      <h3>{t.pro}</h3>
+      <p>{noProBox}</p>
+    </div>
+
+    <slot name="no-related" />
+
+    {softBridge && (
+      <div class="soft">
+        <h3>{t.softA}</h3>
+        <p>{softBridge}</p>
+        <a class="cta-o" href={QUOTE_URL} data-quote="no" rel="noopener" target="_blank">
+          <strong>{t.ctaBold}</strong><small>{t.ctaSmall}</small>
+        </a>
+      </div>
+    )}
+  </div>
+
+  {bridge && (
+    <form class="consent reveal" data-show="any" data-consent hidden novalidate
+      data-bad-email={lang === 'en' ? 'Check your email address.' : 'Controlla l\u2019indirizzo email.'}
+      data-need-check={t.consentNeedCheck} data-done={t.consentDone}>
+      <h3>{t.consentTitle}</h3>
+      <p>{t.consentText}</p>
+      <label class="sr-only" for={`consent-email-${guide}`}>{t.consentEmail}</label>
+      <input id={`consent-email-${guide}`} type="email" required autocomplete="email" placeholder={t.consentEmail} />
+      <label class="check">
+        <input type="checkbox" required />
+        <span>{t.consentCheck}</span>
+      </label>
+      <button type="submit" class="btn2">{t.consentBtn}</button>
+      <p class="msg" role="status"></p>
+    </form>
+  )}
+</section>
+
+<script>
+  import { track } from '../lib/track';
+
+  document.querySelectorAll<HTMLElement>('[data-resolved]').forEach((root) => {
+    const guide = root.dataset.guide ?? '';
+
+    const show = (el: HTMLElement, on: boolean) => {
+      if (!on) { el.hidden = true; el.classList.remove('in'); return; }
+      if (!el.hidden) return;
+      el.hidden = false;
+      requestAnimationFrame(() => el.classList.add('in'));
+    };
+
+    // Activation: either answer counts. Re-taps switch the branch but only the first tap is tracked.
+    let answered = false;
+    root.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const answer = btn.dataset.answer as 'yes' | 'no';
+        root.querySelectorAll<HTMLButtonElement>('[data-answer]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        if (!answered) track('resolved_tap', { guide, answer });
+        answered = true;
+        root.querySelectorAll<HTMLElement>('[data-show]').forEach((el) => {
+          show(el, el.dataset.show === 'any' || el.dataset.show === answer);
+        });
+      });
+    });
+
+    root.querySelectorAll<HTMLAnchorElement>('[data-quote]').forEach((a) => {
+      a.addEventListener('click', () => track('quote_click', { guide, placement: a.dataset.quote ?? '' }));
+    });
+
+    // Feedback: multi-select, each tap saved on the spot.
+    const saved = root.querySelector<HTMLElement>('[data-saved]');
+    const other = root.querySelector<HTMLFormElement>('[data-other]');
+    const chips = root.querySelectorAll<HTMLButtonElement>('[data-reason]');
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const on = chip.getAttribute('aria-pressed') !== 'true';
+        chip.setAttribute('aria-pressed', String(on));
+        track('guide_feedback', { guide, reason: Number(chip.dataset.reason), selected: on });
+        if (Number(chip.dataset.reason) === chips.length - 1 && other) other.hidden = !on;
+        if (saved) { saved.hidden = false; saved.textContent = saved.dataset.text ?? ''; }
+      });
+    });
+    other?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = other.querySelector('input')!;
+      const text = input.value.trim();
+      if (!text) return;
+      track('guide_feedback', { guide, reason: chips.length - 1, text: text.slice(0, 280) });
+      input.value = '';
+      if (saved) { saved.hidden = false; saved.textContent = saved.dataset.text ?? ''; }
+    });
+
+    // Marketing consent: separate, unticked, needs an explicit tick.
+    const consent = root.querySelector<HTMLFormElement>('[data-consent]');
+    consent?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = consent.querySelector<HTMLInputElement>('input[type=email]')!;
+      const box = consent.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+      const msg = consent.querySelector<HTMLElement>('.msg')!;
+      if (!email.checkValidity()) { msg.textContent = consent.dataset.badEmail ?? ''; email.focus(); return; }
+      if (!box.checked) { msg.textContent = consent.dataset.needCheck ?? ''; box.focus(); return; }
+      // ponytail: the email travels in the event until Mama's CRM is wired in; disclosed on the privacy page.
+      track('consent_given', { guide, email: email.value.trim() });
+      msg.textContent = consent.dataset.done ?? '';
+      consent.querySelectorAll('input, button').forEach((el) => el.setAttribute('disabled', ''));
+    });
+  });
+</script>
+
+<style>
+  .end { display: grid; gap: var(--space-4); }
+
+  .ask { padding: var(--space-5) var(--space-4); border-radius: var(--radius-section); background: var(--surface-cream); }
+  .ask-head { display: flex; align-items: center; gap: var(--space-3); }
+  .ask h2 { font-size: 1.625rem; }
+
+  .face { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-action); flex: none; }
+  .face.small { width: 48px; height: 48px; }
+
+  .yn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-4); }
+
+  .yn button, .chip {
+    min-height: 52px;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: var(--surface-card);
+    color: var(--color-title);
+    box-shadow: inset 0 0 0 1.5px var(--color-title);
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  .yn button:active, .chip:active { transform: scale(0.97); }
+  .yn button[aria-pressed='true'], .chip[aria-pressed='true'] { background: var(--surface-ink); color: var(--text-on-ink); }
+
+  .reveal { opacity: 0; transform: translateY(8px); transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .cta-block {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    border-radius: var(--radius-section);
+    background: var(--color-action);
+    color: var(--color-on-action);
+  }
+
+  .cta-block > :not(.m) { position: relative; }
+  .cta-block h2, .cta-block .hand { color: var(--color-on-action); }
+  .cta-block p { margin-top: var(--space-3); }
+
+  .m {
+    position: absolute;
+    right: -70px;
+    bottom: -60px;
+    width: 260px;
+    opacity: 0.24;
+    filter: brightness(0) invert(1);
+  }
+
+  .cta {
+    display: block;
+    min-height: 64px;
+    margin-top: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--surface-card);
+    color: var(--color-action-text);
+    text-decoration: none;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  .cta:active, .cta-o:active { transform: scale(0.97); }
+  .cta strong, .cta-o strong { display: block; font-size: 1.125rem; line-height: 1.3; }
+  .cta small { color: var(--color-title); font-size: var(--text-small); }
+  .opt { font-size: var(--text-tiny); }
+
+  .no { display: grid; gap: var(--space-4); }
+  .bubble-row { display: flex; gap: var(--space-3); align-items: flex-start; }
+
+  .bubble {
+    padding: var(--space-3) var(--space-4);
+    border-radius: 4px 18px 18px;
+    background: var(--surface-cream);
+    color: var(--color-title);
+    font-weight: 500;
+  }
+
+  .who { display: block; color: var(--color-action-text); font-size: var(--text-small); font-weight: 700; }
+
+  .fb { margin: 0; padding: 0; border: 0; }
+  .fb legend { display: grid; gap: 2px; padding: 0; }
+  .h3 { color: var(--color-title); font-size: var(--text-h3); font-weight: 700; }
+  .hint, .saved { color: var(--color-muted); font-size: var(--text-small); }
+  .saved { margin-top: var(--space-2); color: var(--color-success); font-weight: 500; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  .chip { min-height: 44px; padding-inline: var(--space-4); border-radius: var(--radius-pill); font-size: 0.9375rem; font-weight: 500; }
+
+  .other { display: flex; gap: var(--space-2); margin-top: var(--space-3); }
+  .other .chip { border-radius: var(--radius-button); }
+
+  input[type='text'], input[type='email'] {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding-inline: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-button);
+    box-shadow: inset 0 0 0 1.5px var(--color-title);
+    font: inherit;
+  }
+
+  .pro { padding: var(--space-4); border-radius: var(--radius-card); background: var(--surface-ink); color: var(--text-on-ink-soft); }
+  .pro h3 { color: var(--text-on-ink); margin-bottom: var(--space-2); }
+
+  .soft, .consent { padding: var(--space-4); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .soft p, .consent > p { margin-top: var(--space-1); }
+
+  .cta-o {
+    display: block;
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-card);
+    background: var(--color-action);
+    color: var(--color-on-action);
+    text-decoration: none;
+    transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  .cta-o small { font-size: var(--text-small); }
+
+  .consent { display: grid; gap: var(--space-3); }
+  .check { display: flex; gap: var(--space-3); align-items: flex-start; color: var(--color-title); font-size: 0.875rem; line-height: 1.45; }
+  .check input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--surface-ink); }
+
+  .btn2 {
+    justify-self: start;
+    min-height: 48px;
+    padding-inline: var(--space-4);
+    border: 0;
+    border-radius: var(--radius-button);
+    background: var(--surface-card);
+    color: var(--color-action-text);
+    box-shadow: inset 0 0 0 1.5px var(--color-action);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .msg { color: var(--color-title); font-size: var(--text-small); font-weight: 500; }
+  .msg:empty { display: none; }
+</style>
