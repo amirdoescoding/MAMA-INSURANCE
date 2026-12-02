@@ -22,7 +22,12 @@
   result navigates); keyboard path verified. Placeholder fits at 360 in IT and EN after the field went to 16 px.
 - Screens: `.logs/2026-12/03/screens/` (logo-blur, safety-warning, card-title, placeholder, home-{before,after}-<w>,
   guide-steps-after-<w>, search-after-empty-390).
-- Slow 3G: measured by the critique run only (FCP 4.3 s on the guide with warm font cache). Not re-measured after.
+- Search re-check after review: script-built rows were unstyled (scoped CSS), fixed with `:global(a)`; short words
+  skipped, rare words weigh more, top 5. Tested: tubo rotto, caldaia, frigo rumoroso, perdita di gas, come togliere la
+  muffa, bolletta luce; EN shows 6 chips + 4 + 4 suggestions.
+- Slow 3G (CDP, 2 s latency, 50 KB/s, warm cache): FCP home 4.2 → 4.1 s, guide 4.4 → 4.4 s (prod vs local preview).
+  Full load is not comparable (local preview server vs Vercel CDN): re-check on the PR preview.
+- `/qa` skill not run as a separate pass: the same protocol (5 widths, touch, 3G, before/after) was run by hand.
 
 ## Left for later
 - Google Fonts CSS is render-blocking, Playpen is 62 KB for a few words: self-host or subset.
