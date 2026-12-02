@@ -1,5 +1,11 @@
 # Restart
 
-**Last session (2026-11-24):** re-pointed `.claude/` setup from the previous case to Mama Tools, built graphify, wrote DESIGN.md. Branch `chore/mama-setup`.
+**Last session (2026-12-02):** the squad chose **MamaWiki**. Setup PR from `docs/mamawiki-setup`: CLAUDE/DESIGN/
+ARCHITECTURE/MEMORY/TODOS re-pointed, logo lockup in `assets/mamawiki/`, sitemap and AI spec in
+`docs/mamawiki/sitemap.md`. Log: `.logs/2026-12/02/mamawiki-setup.md`.
 
-**Next:** analyse D1 to D3, list ≥8 tool ideas, score them (demand, frequency, insurance fit, effort), pick the tool.
+**Waiting on the user:** approve the logo board (`assets/mamawiki/mamawiki-logo-board.png`), and decide the freemium
+line and the domain.
+
+**Next session (new branch, one PR):** canvas-design mockups of the home, category and guide pages (mobile first),
+get approval, then scaffold Astro. In parallel: add MamaWiki to the scoring table in the brainstorm memo.
