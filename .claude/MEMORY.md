@@ -40,3 +40,5 @@
   elettrico (not incendio); grondaie = eventi atmosferici, no payout promise for poor upkeep; spese condominiali =
   general Casa bridge; alluvione = no CTA, no consent. Bridges never say cover starts on move-in day: it starts when
   the policy is issued. Review fixes applied; unverified legal points stay as "di solito", no article numbers.
+- 2026-12-03: AI visibility shipped (robots.txt, llms.txt, JSON-LD, canonical). `noindex` stays until the domain is
+  chosen (user). JSON-LD author = Mama Insurance org, never an invented reviewer. No rich results promised.

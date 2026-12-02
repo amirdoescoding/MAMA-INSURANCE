@@ -1,6 +1,10 @@
 # Restart
 
-**Last session (2026-12-03, branch `feat/guides-batch-2`, one PR):** the last 4 guides (salvavita, grondaie, spese
+**Latest (2026-12-03, branch `feat/ai-visibility`):** robots.txt and llms.txt endpoints, JSON-LD (guide: Article +
+HowTo + Breadcrumb; category: Breadcrumb; home: Organization + WebSite), canonical + hreflang. noindex kept until the
+domain is chosen. Log: `.logs/2026-12/03/ai-visibility.md`. Next: UI polish pass (mockup first).
+
+**Earlier session (2026-12-03, branch `feat/guides-batch-2`, one PR):** the last 4 guides (salvavita, grondaie, spese
 condominiali, alluvione with no CTA) in IT + EN with step SVGs, and the legal, technical and evidence review fixes
 applied to the 16 older guides. Check, lint, build pass (62 pages, 20 guides per language); 5 widths checked on the new
 pages. Log: `.logs/2026-12/03/guides-batch-2.md`.

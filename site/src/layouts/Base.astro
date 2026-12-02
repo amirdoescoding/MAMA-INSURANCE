@@ -2,6 +2,7 @@
 /**
  * Base: every page. Head (with the Umami script when PUBLIC_UMAMI_ID is set), header (logo + IT/EN switch), footer.
  * Use for all pages. Pass `altUrl` so the language switch lands on the same page in the other language.
+ * Pass `jsonLd` (nodes from src/lib/jsonld.ts or inline) to emit one schema.org @graph. Canonical is set here.
  */
 import '../styles/global.css';
 import { Image } from 'astro:assets';
@@ -13,8 +14,9 @@ interface Props {
   title: string;
   description: string;
   altUrl: string;
+  jsonLd?: Record<string, unknown>[];
 }
-const { lang, title, description, altUrl } = Astro.props;
+const { lang, title, description, altUrl, jsonLd } = Astro.props;
 const t = ui[lang];
 const r = routes[lang];
 const other: Lang = lang === 'it' ? 'en' : 'it';
@@ -29,7 +31,10 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" hreflang={lang} href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" hreflang={other} href={new URL(altUrl, Astro.site)} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })} />}
     {umamiId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId}></script>}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

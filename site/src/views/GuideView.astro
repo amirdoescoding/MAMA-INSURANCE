@@ -10,6 +10,7 @@ import ResolvedPrompt from '../components/ResolvedPrompt.astro';
 import GuideCard from '../components/GuideCard.astro';
 import miaFace from '../assets/mia-face.png';
 import { ui, routes, categories } from '../i18n/ui';
+import { org, breadcrumb } from '../lib/jsonld';
 
 interface Props { guide: CollectionEntry<'guides'> }
 const g = Astro.props.guide.data;
@@ -24,9 +25,26 @@ const altUrl = twin ? routes[other].guide(twin.data.slug) : routes[other].home;
 const related = all.filter((x) => x.data.lang === lang && x.data.slug !== g.slug && x.data.category === g.category).slice(0, 2);
 const reviewed = g.reviewed.toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const last = g.steps.length - 1;
+
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href;
+const name = `${g.titleA}: ${g.titleB}`;
+const heroUrl = g.heroPhoto && abs(g.heroPhoto.src);
+// ponytail: only plain "N min/h" times map to ISO 8601; ranges like "15 min + 2 h" are left out.
+const m = g.time.match(/^(\d+) (min|h|ora|hour)$/);
+const totalTime = m && `PT${m[1]}${m[2] === 'min' ? 'M' : 'H'}`;
+const jsonLd = [
+  { '@type': 'Article', headline: name, description: g.summary, inLanguage: lang, image: heroUrl,
+    datePublished: g.reviewed.toISOString().slice(0, 10), dateModified: g.reviewed.toISOString().slice(0, 10),
+    author: org(site), publisher: { '@id': 'https://www.mamainsurance.it/#org' }, mainEntityOfPage: abs(r.guide(g.slug)) },
+  { '@type': 'HowTo', name, description: g.summary, inLanguage: lang, image: heroUrl, totalTime: totalTime || undefined,
+    tool: g.tools.map((x) => ({ '@type': 'HowToTool', name: x })),
+    step: g.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.text, image: abs(s.image) })) },
+  breadcrumb(site, [{ name: t.home, url: r.home }, { name: cat[lang], url: r.category(g.category) }, { name, url: r.guide(g.slug) }]),
+];
 ---
 
-<Base lang={lang} title={`${g.titleA} ${g.titleB}: MamaWiki`} description={g.summary} altUrl={altUrl}>
+<Base lang={lang} title={`${g.titleA} ${g.titleB}: MamaWiki`} description={g.summary} altUrl={altUrl} jsonLd={jsonLd}>
   <article class="wrap guide" data-guide-page={g.translationOf}>
     <header class="top">
       <nav class="crumbs" aria-label="Breadcrumb"><a href={r.home}>{t.home}</a> › <a href={r.category(g.category)}>{cat[lang]}</a></nav>
