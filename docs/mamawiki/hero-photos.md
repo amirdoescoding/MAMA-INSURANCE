@@ -32,7 +32,7 @@ heroCredit: Photo by <Name> on Pexels (Pexels licence), <url>
 | sicurezza-porta | Allarme e porta blindata | Front door with a solid lock, or an alarm keypad | front door lock, alarm keypad | [ ] |
 | dopo-furto | Cosa fare dopo un furto | Calm image: door frame with a damaged lock, no mess or drama | broken door lock, door frame damage | [ ] |
 | autolettura-gas | Autolettura del gas | Close-up of a gas meter with readable digits | gas meter, meter reading | [ ] |
-| salvavita | Il salvavita scatta sempre | Electrical panel with a hand on a breaker lever | electrical panel breaker, fuse box | [ ] |
-| spese-condominiali | Spese condominiali | Papers and a calculator on a table, apartment block window | bills calculator table, apartment building | [ ] |
-| grondaie | Pulire le grondaie | Gutter full of leaves seen from a ladder, gloved hand | gutter leaves, gutter cleaning | [ ] |
-| alluvione | Alluvione in casa: prepararsi | Calm image: emergency bag and documents in a waterproof pouch, no disaster photos | emergency kit, waterproof documents | [ ] |
+| salvavita | Il salvavita scatta sempre | Electrical panel with a hand on a breaker lever | electrical panel breaker, fuse box | [x] |
+| spese-condominiali | Spese condominiali | Papers and a calculator on a table, apartment block window | bills calculator table, apartment building | [x] |
+| grondaie | Pulire le grondaie | Gutter full of leaves seen from a ladder, gloved hand | gutter leaves, gutter cleaning | [x] |
+| alluvione | Alluvione in casa: prepararsi | Calm image: emergency bag and documents in a waterproof pouch, no disaster photos | emergency kit, waterproof documents | [x] |

@@ -5,7 +5,7 @@ condominiali, alluvione with no CTA) in IT + EN with step SVGs, and the legal, t
 applied to the 16 older guides. Check, lint, build pass (62 pages, 20 guides per language); 5 widths checked on the new
 pages. Log: `.logs/2026-12/03/guides-batch-2.md`.
 
-**Waiting on the user:** 4 hero photos for the new guides, credits for all, freemium line, domain.
+**Waiting on the user:** hero credits for all 20 guides, freemium line, domain.
 
 **Next session (new branch, one PR):** AI visibility (robots.txt, llms.txt, JSON-LD) or the UI polish pass; then the
 primary-source checks listed in the log.

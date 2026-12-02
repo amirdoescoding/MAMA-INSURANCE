@@ -10,6 +10,8 @@ keywords: [what to do in a flood, how to prepare for a flood, flood at home, tow
 difficulty: easy
 time: "20 min"
 cost: "€0 (the kit costs a few euros)"
+heroPhoto: ../../../assets/guides/alluvione-hero.jpg
+heroCredit: TODO source and licence
 tools: [Your town's emergency plan, A waterproof bag for documents and medicines, A torch and a battery radio]
 steps:
   - title: "Check the risk and the alerts."

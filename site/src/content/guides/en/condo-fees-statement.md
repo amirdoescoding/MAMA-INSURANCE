@@ -10,6 +10,8 @@ keywords: [condo fees, condo statement, how to read condo fees, condo millesimi,
 difficulty: medium
 time: "15 min"
 cost: "€0"
+heroPhoto: ../../../assets/guides/spese-condominiali-hero.jpg
+heroCredit: TODO source and licence
 tools: [The final statement from the administrator, The millesimi table, A calculator]
 steps:
   - title: "Compare the budget and the final statement."

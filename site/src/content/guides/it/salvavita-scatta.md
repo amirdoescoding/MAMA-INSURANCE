@@ -10,6 +10,8 @@ keywords: ["salvavita scatta", "salvavita scatta sempre", "salvavita scatta subi
 difficulty: easy
 time: "15 min"
 cost: "0 € (elettricista a parte)"
+heroPhoto: ../../../assets/guides/salvavita-hero.jpg
+heroCredit: TODO source and licence
 tools: ["Una torcia", "La bolletta o il contratto della luce", "L'apparecchio che usavi quando è scattato"]
 steps:
   - title: "Trova l'interruttore scattato."

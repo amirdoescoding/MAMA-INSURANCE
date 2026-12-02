@@ -10,6 +10,8 @@ keywords: [alluvione cosa fare, prepararsi alluvione, alluvione in casa, piano d
 difficulty: easy
 time: "20 min"
 cost: "0 € (il kit costa qualche euro)"
+heroPhoto: ../../../assets/guides/alluvione-hero.jpg
+heroCredit: TODO source and licence
 tools: [Il piano di emergenza del tuo Comune, Una busta impermeabile per documenti e medicine, Una torcia e una radio a pile]
 steps:
   - title: "Controlla il rischio e le allerte."

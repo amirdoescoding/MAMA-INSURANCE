@@ -10,6 +10,8 @@ keywords: ["circuit breaker keeps tripping", "RCD keeps tripping", "RCD trips wh
 difficulty: easy
 time: "15 min"
 cost: "€0 (electrician extra)"
+heroPhoto: ../../../assets/guides/salvavita-hero.jpg
+heroCredit: TODO source and licence
 tools: ["A torch", "Your electricity bill or contract", "The appliance you were using when it tripped"]
 steps:
   - title: "Find the switch that tripped."

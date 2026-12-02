@@ -40,7 +40,7 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
   `docs/mamawiki/research/`, then one PR applies the fixes
 - [x] Autolettura gas: general bridge added (Casa plan from €9.90/month), 2026-12-02
 - [ ] **Primary-source checks** left from the reviews and batch 2: see `.logs/2026-12/03/guides-batch-2.md`
-- [ ] Hero photos for the 4 new guides (rows in `docs/mamawiki/hero-photos.md`)
+- [x] Hero photos for the 4 new guides (2026-12-03, credits TODO)
 - [ ] Step drawings are simple placeholders: review/upgrade (Remotion pipeline)
 - [ ] Hero photo credit: source and licence for `muffa-bagno-hero.png` (`heroCredit` says TODO)
 - [x] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`

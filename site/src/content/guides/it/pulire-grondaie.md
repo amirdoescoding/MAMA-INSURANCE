@@ -10,6 +10,8 @@ keywords: ["pulire grondaie", "pulire le grondaie", "grondaia intasata", "gronda
 difficulty: medium
 time: "1 h"
 cost: "0 € (se hai già scala e guanti)"
+heroPhoto: ../../../assets/guides/grondaie-hero.jpg
+heroCredit: TODO source and licence
 tools: ["Guanti", "Una paletta o un secchio", "Un tubo da giardino", "Una scala stabile"]
 steps:
   - title: "Prepara la scala."

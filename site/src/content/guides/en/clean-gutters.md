@@ -10,6 +10,8 @@ keywords: ["clean gutters", "clean gutters diy", "blocked gutter", "clogged gutt
 difficulty: medium
 time: "1 h"
 cost: "€0 (if you already have a ladder and gloves)"
+heroPhoto: ../../../assets/guides/grondaie-hero.jpg
+heroCredit: TODO source and licence
 tools: ["Gloves", "A scoop or a bucket", "A garden hose", "A stable ladder"]
 steps:
   - title: "Set up the ladder."

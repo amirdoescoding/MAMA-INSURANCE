@@ -10,6 +10,8 @@ keywords: [spese condominiali, consuntivo condominio, come leggere spese condomi
 difficulty: medium
 time: "15 min"
 cost: "0 €"
+heroPhoto: ../../../assets/guides/spese-condominiali-hero.jpg
+heroCredit: TODO source and licence
 tools: [Il consuntivo dell'amministratore, La tabella millesimale, Una calcolatrice]
 steps:
   - title: "Confronta preventivo e consuntivo."
