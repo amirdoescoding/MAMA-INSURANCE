@@ -33,11 +33,13 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [x] 15 more guides IT + EN (batches A water, B moving/renting, C boiler/security/gas), 2026-12-02
 - [ ] **Last 4 guides:** salvavita, spese condominiali, pulire grondaie, alluvione (no CTA) from
   `docs/mamawiki/sitemap.md` §2
-- [ ] **Hero photos:** find the rest by hand, list in `docs/mamawiki/hero-photos.md`. Perdita and macchia soffitto are
-  in but only 768 to 800 px wide (soft on desktop) and need credits
-- [ ] **Fact check before the pitch:** RLI 30 days + €67 (disdetta), deposit cap under L. 431/1998, DPR 74/2013 cadence
-  (revisione caldaia), EN 1627 classes (porta blindata). Agents used secondary sources for these
-- [ ] Decide: autolettura gas (601k/yr searches) has no bridge, so no CTA. Keep, or add a generic Mama line?
+- [x] Hero photos for all 16 guides (2026-12-02)
+- [ ] **Hero credits:** `heroCredit` is "TODO source and licence" on every guide. Several photos are under 800 px wide
+  (lavandino 470, lavatrice 600, trasloco 640): swap for bigger ones if they look soft on desktop
+- [ ] **Research PR (next):** research-analyst (legal/admin), data-researcher (technical/regulatory),
+  scientific-literature-researcher (mould, chemicals, gas, leaks) fact-check every guide claim. Reports go in
+  `docs/mamawiki/research/`, then one PR applies the fixes
+- [x] Autolettura gas: general bridge added (Casa plan from €9.90/month), 2026-12-02
 - [ ] Step drawings are simple placeholders: review/upgrade (Remotion pipeline)
 - [ ] Hero photo credit: source and licence for `muffa-bagno-hero.png` (`heroCredit` says TODO)
 - [x] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`
