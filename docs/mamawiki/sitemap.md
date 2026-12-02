@@ -42,10 +42,10 @@ actually covers on mamainsurance.it.** If Mama doesn't cover it, the bridge beco
 | 1 | Come togliere la muffa dal bagno | `come-togliere-la-muffa-bagno` | acqua-e-muffa | D2 "come togliere la muffa": 22,091/mo, ≈265k/yr, CPC €0.41. D1 mould/damp theme | no | Danni da acqua (only if the damp comes from a leak) |
 | 2 | Come trovare una perdita d'acqua | `trovare-perdita-acqua` | acqua-e-muffa | D2 "perdita acqua": 6,664/mo, ≈80k/yr, €1.66 | no (yes if the pipe runs in a wall) | Danni da acqua |
 | 3 | Macchia d'acqua sul soffitto: cosa fare | `macchia-acqua-soffitto` | acqua-e-muffa | D2 "infiltrazioni acqua soffitto": 4,367/mo, ≈52k/yr, €1.26 | yes (structural) | Danni da acqua |
-| 4 | Lavandino intasato, senza idraulico | `lavandino-intasato` | acqua-e-muffa | D2 "lavandino intasato": 9,911/mo, ≈119k/yr, €0.89 | no | none |
+| 4 | Lavandino intasato, senza idraulico | `lavandino-intasato` | acqua-e-muffa | D2 "lavandino intasato": 9,911/mo, ≈119k/yr, €0.89 | no | Assistenza casa: idraulico per scarichi otturati (2026-12-02) |
 | 5 | Lavatrice che non scarica | `lavatrice-non-scarica` | acqua-e-muffa | D2 "lavatrice non scarica": 14,836/mo, ≈178k/yr, €0.29 | no | Danni da acqua (allagamento da elettrodomestico) |
-| 6 | Caldaia in blocco: come ripartire | `caldaia-in-blocco` | impianti-e-elettricita | D2 "caldaia in blocco": 11,941/mo, ≈143k/yr, €1.15 | yes (gas) | none confirmed |
-| 7 | Revisione caldaia: cosa chiedere | `revisione-caldaia` | impianti-e-elettricita | D2 "revisione caldaia": 9,953/mo, ≈119k/yr, €1.44 | yes (gas) | none confirmed |
+| 6 | Caldaia in blocco: come ripartire | `caldaia-in-blocco` | impianti-e-elettricita | D2 "caldaia in blocco": 11,941/mo, ≈143k/yr, €1.15 | yes (gas) | Assistenza casa: tecnico caldaia entro 24 h (2026-12-02) |
+| 7 | Revisione caldaia: cosa chiedere | `revisione-caldaia` | impianti-e-elettricita | D2 "revisione caldaia": 9,953/mo, ≈119k/yr, €1.44 | yes (gas) | Assistenza casa for breakdowns only; Mama does not do the service (2026-12-02) |
 | 8 | Il salvavita scatta sempre: cosa controllare | `salvavita-scatta` | impianti-e-elettricita | GAP: no D2 or D1 keyword, low evidence | yes (electrical) | Incendio |
 | 9 | Voltura della luce: passare il contratto | `voltura-luce` | trasloco-e-nuova-casa | D2 "voltura luce": 22,452/mo, ≈269k/yr, €1.18 | no | Casa in affitto |
 | 10 | Checklist per il trasloco | `checklist-trasloco` | trasloco-e-nuova-casa | D2 "checklist trasloco": 1,276/mo, ≈15k/yr, €0.39 | no | Contenuto casa |
