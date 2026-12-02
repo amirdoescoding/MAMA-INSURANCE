@@ -1,5 +1,7 @@
 # Brainstorm record: Mama Tools ideas for the squad (office hours, 2026-12-01)
 
+> **Superseded 2026-12-02:** the squad chose MamaWiki (see `.claude/MEMORY.md`). It still needs scoring here on the same criteria.
+
 Status: brainstorm only, no building. Decision on the lead tool goes to the squad.
 Only action after approval: save this record as `docs/memos/tool-brainstorm-2026-12-01.md` on a new branch
 `docs/tool-brainstorm` (no code), so the squad can argue the scores.
