@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Guida B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Playpen+Sans:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000}a:hover{color:#D73E17}
+.r{width:390px;min-height:1800px;background:#fff;color:#000;font:400 16px/24px 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.g{padding:0 16px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.9)}
+.lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button.on{background:#212121;color:#fff}
+h1{margin:0;font:700 32px/1.05 'DM Sans',sans-serif;letter-spacing:-.02em;color:#fff}
+h2{margin:0;font:700 22px/1.1 'DM Sans',sans-serif;letter-spacing:-.015em;color:#212121}
+.cur{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.hero{position:relative;height:400px;background:#9b948a}
+.phl{position:absolute;right:12px;top:70px;font:500 11px/16px 'DM Sans',sans-serif;color:#fff;background:rgba(0,0,0,.55);padding:1px 7px;border-radius:6px}
+.strip{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:5px 12px;border-radius:999px;background:#FCF7F1;font:500 14px/20px 'DM Sans',sans-serif;color:#212121}
+.pill b{font-weight:700}
+.prog{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.bar{flex:1;height:6px;border-radius:3px;background:#ECE7E1;overflow:hidden}
+.bar i{display:block;width:25%;height:100%;background:#D73E17}
+.art{border-radius:15px;overflow:hidden;background:#FCF7F1}
+.art img{display:block;width:100%}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:#D73E17;color:#fff;font:700 17px/34px 'DM Sans',sans-serif;text-align:center}
+.st b{color:#212121}
+.mia{display:flex;gap:12px;padding:14px;border-radius:15px;background:#FCF7F1;align-items:flex-start}
+.mia img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #D73E17}
+.who{display:block;font:700 13px/18px 'DM Sans',sans-serif;color:#C2380F}
+</style>
+</helmet>
+<div class="r">
+<div class="hero">
+<span class="phl">{{t.photo}}</span>
+<div style="position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.95))"><img src="/_blob/93cc2f50d210b2e1f315a81fca4ceafe" alt="MamaWiki" style="height:40px"><div class="lang"><button class="{{itCls}}" onClick="{{setIt}}">IT</button><button class="{{enCls}}" onClick="{{setEn}}">EN</button></div></div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:70px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;flex-direction:column;gap:8px">
+<p style="font:500 13px 'DM Sans',sans-serif;color:#fff">Home › {{t.cat}}</p>
+<h1>{{t.h1a}}<span class="cur" style="color:#fff">{{t.h1b}}</span></h1>
+</div></div>
+<div class="g" style="padding-top:18px;display:flex;flex-direction:column;gap:14px">
+<p style="font:500 18px/26px 'DM Sans',sans-serif;color:#434343">{{t.sum}}</p>
+<div class="strip"><sc-for list="{{t.facts}}" as="f" hint-placeholder-count="3"><span class="pill">{{f}}</span></sc-for></div>
+<h2 style="margin-top:12px">{{t.needT}}</h2>
+<div class="strip"><sc-for list="{{t.need}}" as="x" hint-placeholder-count="4"><span class="pill" style="background:#fff;box-shadow:inset 0 0 0 1.5px #ECE7E1">{{x}}</span></sc-for></div>
+</div>
+<div class="prog" style="margin-top:24px"><span style="font:700 13px 'DM Sans',sans-serif;color:#212121;white-space:nowrap">{{t.prog}}</span><div class="bar"><i></i></div></div>
+<div class="g" style="padding-top:24px;padding-bottom:40px;display:flex;flex-direction:column;gap:28px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;gap:12px"><span class="num">{{s.n}}</span><p class="st"><b>{{s.b}}</b> {{s.p}}</p></div><div class="art"><img src="{{s.img}}" alt="{{s.b}}"></div></div></sc-for>
+<div class="mia"><img src="/_blob/0bcb6dafa254f227e95853acad95ac34" alt="Mia"><div><span class="who">{{t.tipT}}</span><p style="font-size:15px;line-height:22px;color:#212121">{{t.tip}}</p></div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["it","en"],"default":"it"},"$preview":{"width":390,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      it: { cat: 'Acqua e muffa', h1a: 'Muffa in bagno', h1b: 'via in 20 minuti', photo: 'foto stock a tutta pagina (Pexels)',
+        sum: 'Spruzza aceto bianco, aspetta un’ora, strofina le fughe e asciuga. Poi apri la finestra dopo ogni doccia.',
+        facts: ['Facile', '20 min + 1 h', '~3 € IVA incl.'], needT: 'Cosa ti serve', need: ['Aceto bianco', 'Spazzolino vecchio', 'Guanti e mascherina', 'Panno asciutto'],
+        prog: 'Passo 1 di 4',
+        s: [['Apri la finestra e metti i guanti.', 'L’aceto ha un odore forte e la muffa irrita naso e occhi.'], ['Spruzza l’aceto sulle macchie.', 'Bagna bene le fughe nere e lascia agire un’ora. Non risciacquare.'], ['Strofina le fughe con lo spazzolino.', 'Piccoli cerchi, poca forza. Ripassa l’aceto dove resta nero.']],
+        tipT: 'Il consiglio di Mia', tip: 'Mai mischiare aceto e candeggina. Insieme fanno un gas tossico.' },
+      en: { cat: 'Water and mould', h1a: 'Bathroom mould', h1b: 'gone in 20 minutes', photo: 'full-width stock photo (Pexels)',
+        sum: 'Spray white vinegar, wait an hour, scrub the grout and dry. Then open the window after every shower.',
+        facts: ['Easy', '20 min + 1 h', '~€3 incl. VAT'], needT: 'What you need', need: ['White vinegar', 'Old toothbrush', 'Gloves and a mask', 'Dry cloth'],
+        prog: 'Step 1 of 4',
+        s: [['Open the window and put on gloves.', 'Vinegar smells strong and mould irritates your nose and eyes.'], ['Spray vinegar on the stains.', 'Soak the black grout and leave it for an hour. Don’t rinse.'], ['Scrub the grout with the toothbrush.', 'Small circles, light pressure. Spray again where it stays black.']],
+        tipT: 'Mia’s tip', tip: 'Never mix vinegar and bleach. Together they make a toxic gas.' }
+    };
+    const imgs = ['/_blob/351c560a2a60ecacac0e944da4b61cea', '/_blob/e2fc6d7ece7e4547560c5272d18e718d', '/_blob/8d300241b749a4718914974b8d1f7087'];
+    const lang = (this.state && this.state.lang) || this.props.lang || 'it';
+    const t = T[lang];
+    return { t: t, steps: t.s.map((x, i) => ({ n: i + 1, b: x[0], p: x[1], img: imgs[i] })),
+      itCls: lang === 'it' ? 'on' : '', enCls: lang === 'en' ? 'on' : '',
+      setIt: () => this.setState({ lang: 'it' }), setEn: () => this.setState({ lang: 'en' }) };
+  }
+}
+</script>
+</body>
+</html>

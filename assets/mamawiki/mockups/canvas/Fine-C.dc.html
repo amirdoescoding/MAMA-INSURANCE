@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fine C</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;family=Playpen+Sans:wght@800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#000}a:hover{color:#D73E17}
+.r{width:390px;min-height:2300px;background:#fff;color:#000;font:400 16px/24px 'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+.g{padding:0 16px}
+.lang{display:flex;gap:2px;padding:3px;border-radius:999px;background:#F2EEE9}
+.lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button.on{background:#fff;color:#212121;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+h2{margin:0;font:700 24px/1.1 'DM Sans',sans-serif;letter-spacing:-.015em;color:#212121}
+h3{margin:0;font:700 17px/22px 'DM Sans',sans-serif;color:#212121}
+.cur{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;letter-spacing:-.01em}
+p{margin:0}
+.art{border-radius:15px;overflow:hidden;background:#FCF7F1;position:relative}
+.art img{display:block;width:100%}
+.loop{position:absolute;top:10px;right:10px;font:500 11px/16px 'DM Sans',sans-serif;background:#212121;color:#fff;padding:2px 8px;border-radius:6px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:#D73E17;color:#fff;font:700 17px/34px 'DM Sans',sans-serif;text-align:center}
+.st b{color:#212121}
+.warn{padding:14px 16px;border-radius:15px;background:#F4F4F4}
+.res{padding:22px 16px;border-radius:20px;background:#FCF7F1}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.btn{height:52px;border:0;border-radius:12px;font:700 17px 'DM Sans',sans-serif;background:#fff;color:#212121;box-shadow:inset 0 0 0 1.5px #212121;cursor:pointer}
+.btn.on{background:#D73E17;color:#fff;box-shadow:none}
+.cta-block{position:relative;overflow:hidden;padding:24px 16px 20px;border-radius:20px;background:#D73E17;color:#fff}
+.cta{display:block;margin-top:18px;padding:11px 18px;border-radius:14px;background:#fff;text-decoration:none;min-height:64px;box-sizing:border-box}
+.cta b{display:block;font:700 18px/22px 'DM Sans',sans-serif;color:#C2380F}
+.cta small{font:500 13px/18px 'DM Sans',sans-serif;color:#212121}
+.soft{padding:18px 16px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.cta-o{display:block;margin-top:14px;padding:10px 18px;border-radius:14px;background:#D73E17;color:#fff;text-decoration:none}
+.cta-o b{display:block;font:700 17px/22px 'DM Sans',sans-serif}
+.cta-o small{font:500 13px/18px 'DM Sans',sans-serif}
+.pro{padding:16px;border-radius:15px;background:#212121;color:#fff}
+.consent{padding:18px 16px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.check{display:flex;gap:10px;margin-top:12px;font-size:14px;line-height:20px;color:#212121;align-items:flex-start}
+.check input{width:22px;height:22px;margin:0;accent-color:#212121;flex:none}
+.btn2{margin-top:14px;height:44px;padding:0 18px;border:0;border-radius:12px;font:700 15px 'DM Sans',sans-serif;background:#fff;color:#C2380F;box-shadow:inset 0 0 0 1.5px #D73E17}
+.gc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:10px;align-items:center;background:#fff;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.ph{height:80px;border-radius:11px;background:#d9d4cc}
+.meta{font:500 13px/18px 'DM Sans',sans-serif;color:#5e5e5e;margin-top:4px}
+.disc{padding:16px;border-top:1px solid #ECE7E1;font-size:12px;line-height:18px;color:#5e5e5e}
+.foot{padding:22px 16px 26px;background:#212121;color:#d0d0d0;font-size:13px;line-height:20px}
+.hint{font:500 13px/18px 'DM Sans',sans-serif;color:#5e5e5e;text-align:center}
+</style>
+</helmet>
+<div class="r">
+<div style="display:flex;justify-content:flex-end;padding:14px 16px 0"><div class="lang"><button class="{{itCls}}" onClick="{{setIt}}">IT</button><button class="{{enCls}}" onClick="{{setEn}}">EN</button></div></div>
+<div class="g" style="padding-top:14px;padding-bottom:32px;display:flex;flex-direction:column;gap:24px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:14px"><div class="art"><img src="{{s.img}}" alt="{{s.b}}"><sc-if value="{{s.loop}}" hint-placeholder-val="{{ false }}"><span class="loop">loop 4 s</span></sc-if></div><div style="display:flex;gap:12px"><span class="num">{{s.n}}</span><p class="st"><b>{{s.b}}</b> {{s.p}}</p></div></div></sc-for>
+<div class="warn"><h3>{{t.warnT}}</h3><p style="font-size:15px;line-height:22px;margin-top:4px">{{t.warn}}</p></div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-radius:15px;background:#212121"><p style="flex:1;font:700 18px/22px 'DM Sans',sans-serif;color:#fff">{{t.q}}</p><button class="{{yesCls}}" onClick="{{yes}}" style="width:64px;height:44px">{{t.yes}}</button><button class="{{noCls}}" onClick="{{no}}" style="width:64px;height:44px">{{t.no}}</button></div>
+<sc-if value="{{none}}" hint-placeholder-val="{{ true }}"><p class="hint">{{t.hint}}</p></sc-if>
+<sc-if value="{{tapped}}" hint-placeholder-val="{{ false }}">
+<a href="https://www.mamainsurance.it/?utm_source=mama_tools&amp;utm_medium=mamawiki&amp;utm_campaign=albert_bdd" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:15px;background:#D73E17;color:#fff;text-decoration:none"><span style="flex:1"><b style="display:block;font:700 17px/22px 'DM Sans',sans-serif">{{t.ctaB}}</b><small style="font:500 13px/18px 'DM Sans',sans-serif">{{t.short}}</small></span><span style="font:700 22px 'DM Sans',sans-serif">›</span></a>
+</sc-if>
+<sc-if value="{{tapped}}" hint-placeholder-val="{{ false }}">
+<label class="check" for="mk" style="padding:14px 16px;border-radius:15px;background:#FCF7F1;margin-top:0"><input id="mk" type="checkbox"><span>{{t.conShort}}</span></label>
+</sc-if>
+<h2 style="margin-top:8px">{{t.relT}}</h2>
+<sc-for list="{{t.rel}}" as="x" hint-placeholder-count="2"><div class="gc"><div class="ph"></div><div><h3 style="font-size:16px;line-height:21px">{{x.n}}</h3><p class="meta">{{x.m}}</p></div></div></sc-for>
+</div>
+<div class="disc">{{t.disc}}</div>
+<div class="foot"><b style="color:#fff">MamaWiki</b> {{t.foot}}</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lang":{"editor":"enum","options":["it","en"],"default":"it"},"$preview":{"width":390,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      it: { s: [['Strofina le fughe con lo spazzolino.', 'Piccoli cerchi, poca forza. Ripassa l’aceto dove resta nero.'], ['Asciuga tutto con il panno.', 'La muffa torna dove resta umido.']],
+        warnT: 'Attenzione', warn: 'Se la muffa è più grande di un metro quadro o torna in pochi giorni, può essere un’infiltrazione nel muro.',
+        q: 'Hai risolto?', yes: 'Sì', no: 'No', hint: 'Tocca Sì o No: il resto compare dopo.',
+        ok1: 'Ottimo lavoro.', ok2: 'Ora pensa al resto', bridge: 'Se la muffa nasce da un tubo che perde, il danno da acqua può pesare. Mama ti copre anche i danni al vicino.',
+        ctaB: 'Calcola il tuo prezzo', ctaS: 'in 1 minuto, su mamainsurance.it', opt: 'Facoltativo. La guida resta gratis comunque.',
+        proT: 'Quando chiamare un professionista', pro: 'La macchia supera un metro quadro. Il muro è freddo o gonfio. Senti odore di muffa anche con la finestra aperta.',
+        softT: 'Se è una perdita, Mama ti copre', soft: 'L’assicurazione casa copre i danni da acqua di un tubo rotto, anche quelli al vicino.',
+        short: 'Facoltativo. Se la muffa viene da una perdita, Mama copre i danni da acqua.', conShort: 'Mandami i consigli di stagione di Mama (una mail al mese, marketing). Posso annullare quando voglio.', conT: 'Consigli di stagione', con: 'Una mail al mese da Mama: cosa controllare in casa prima di pioggia e freddo.', conC: 'Sì, voglio ricevere comunicazioni di marketing da Mama Insurance. Posso annullare quando voglio.', conB: 'Iscrivimi',
+        relT: 'Guide vicine', rel: [{ n: 'Come trovare una perdita d’acqua', m: 'Media · 40 min' }, { n: 'Macchia d’acqua sul soffitto', m: 'Media · 15 min' }],
+        disc: 'Guida a scopo informativo. Non sostituisce il parere di un tecnico. Leggi le avvertenze. Revisionata il 2 dicembre 2026.',
+        foot: 'è un progetto gratuito di Mama Insurance (Tomorrow Labs S.r.l.).' },
+      en: { s: [['Scrub the grout with the toothbrush.', 'Small circles, light pressure. Spray again where it stays black.'], ['Dry everything with the cloth.', 'Mould comes back where things stay damp.']],
+        warnT: 'Watch out', warn: 'If the mould is bigger than a square metre or comes back within days, water may be getting into the wall.',
+        q: 'Did it work?', yes: 'Yes', no: 'No', hint: 'Tap Yes or No: the rest shows up after.',
+        ok1: 'Nice work.', ok2: 'Now think about the rest', bridge: 'If the mould comes from a leaking pipe, water damage can get expensive. Mama also covers damage to your neighbour.',
+        ctaB: 'Get your price', ctaS: 'in 1 minute, on mamainsurance.it (in Italian)', opt: 'Optional. The guide stays free either way.',
+        proT: 'When to call a professional', pro: 'The stain is bigger than a square metre. The wall is cold or swollen. It smells musty even with the window open.',
+        softT: 'If it’s a leak, Mama has you covered', soft: 'Home insurance covers water damage from a burst pipe, including damage to your neighbour.',
+        short: 'Optional. If the mould comes from a leak, Mama covers water damage.', conShort: 'Send me Mama\u2019s seasonal tips (one email a month, marketing). I can unsubscribe any time.', conT: 'Seasonal tips', con: 'One email a month from Mama: what to check at home before rain and cold.', conC: 'Yes, I want marketing emails from Mama Insurance. I can unsubscribe any time.', conB: 'Sign me up',
+        relT: 'Related guides', rel: [{ n: 'How to find a water leak', m: 'Medium · 40 min' }, { n: 'Water stain on the ceiling', m: 'Medium · 15 min' }],
+        disc: 'For information only. It doesn’t replace advice from a professional. Read the disclaimer. Reviewed on 2 December 2026.',
+        foot: 'is a free project by Mama Insurance (Tomorrow Labs S.r.l.).' }
+    };
+    const imgs = ['/_blob/8d300241b749a4718914974b8d1f7087', '/_blob/337be6004e7393b74937ae16b5ea36d9'];
+    const st = this.state || {};
+    const lang = st.lang || this.props.lang || 'it';
+    const t = T[lang];
+    const r = st.r === undefined ? 'si' : st.r;
+    return { t: t, steps: t.s.map((x, i) => ({ n: i + 3, b: x[0], p: x[1], img: imgs[i], loop: i === 0 })),
+      none: !r, tapped: !!r, isYes: r === 'si', isNo: r === 'no',
+      yesCls: r === 'si' ? 'btn on' : 'btn', noCls: r === 'no' ? 'btn on' : 'btn',
+      yes: () => this.setState({ r: r === 'si' ? null : 'si' }), no: () => this.setState({ r: r === 'no' ? null : 'no' }),
+      itCls: lang === 'it' ? 'on' : '', enCls: lang === 'en' ? 'on' : '',
+      setIt: () => this.setState({ lang: 'it' }), setEn: () => this.setState({ lang: 'en' }) };
+  }
+}
+</script>
+</body>
+</html>
