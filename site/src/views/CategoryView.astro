@@ -8,6 +8,7 @@ import Base from '../layouts/Base.astro';
 import GuideCard from '../components/GuideCard.astro';
 import mamaM from '../assets/mama-m.svg';
 import { ui, routes, categories, type Lang, type CategoryKey } from '../i18n/ui';
+import { breadcrumb } from '../lib/jsonld';
 
 interface Props { lang: Lang; category: CategoryKey }
 const { lang, category } = Astro.props;
@@ -18,9 +19,10 @@ const guides = (await getCollection('guides')).filter((g) => g.data.lang === lan
 const other = lang === 'it' ? 'en' : 'it';
 const name = cat[lang];
 const [first, ...rest] = name.split(' ');
+const jsonLd = [breadcrumb(Astro.site!, [{ name: t.home, url: r.home }, { name, url: r.category(category) }])];
 ---
 
-<Base lang={lang} title={`${name}: MamaWiki`} description={lang === 'it' ? cat.leadIt : cat.leadEn} altUrl={routes[other].category(category)}>
+<Base lang={lang} title={`${name}: MamaWiki`} description={lang === 'it' ? cat.leadIt : cat.leadEn} altUrl={routes[other].category(category)} jsonLd={jsonLd}>
   <section class="wrap">
     <div class="band">
       <img src={mamaM.src} alt="" aria-hidden="true" class="m" />
