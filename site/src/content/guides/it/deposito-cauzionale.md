@@ -10,6 +10,8 @@ keywords: ["deposito cauzionale", "cauzione affitto", "restituzione cauzione", "
 difficulty: easy
 time: "30 min + tempi di restituzione"
 cost: "0 €"
+heroPhoto: ../../../assets/guides/deposito-cauzionale-hero.jpg
+heroCredit: TODO source and licence
 tools: ["Il contratto di affitto", "Foto datate della casa", "Il verbale d'ingresso", "Il tuo IBAN"]
 steps:
   - title: "Controlla l'importo nel contratto."

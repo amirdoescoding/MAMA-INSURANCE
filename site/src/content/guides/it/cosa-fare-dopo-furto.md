@@ -10,6 +10,8 @@ keywords: [cosa fare dopo un furto, furto in casa, denuncia furto, furto apparta
 difficulty: easy
 time: "1 ora"
 cost: "0 € (fabbro a parte)"
+heroPhoto: ../../../assets/guides/dopo-furto-hero.jpg
+heroCredit: TODO source and licence
 tools: [Il telefono carico, Un foglio o il telefono per la lista, Foto o fatture degli oggetti]
 steps:
   - title: "Non entrare se hai un dubbio."

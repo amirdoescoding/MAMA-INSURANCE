@@ -10,6 +10,8 @@ keywords: [lavatrice non scarica, lavatrice acqua dentro, filtro lavatrice, lava
 difficulty: medium
 time: 30 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/lavatrice-non-scarica-hero.jpg
+heroCredit: TODO source and licence
 tools: [Asciugamani, Una vaschetta bassa, Un panno, Una torcia]
 steps:
   - title: Stacca la spina.

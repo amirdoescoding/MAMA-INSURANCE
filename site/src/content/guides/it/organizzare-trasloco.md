@@ -10,6 +10,8 @@ keywords: ["trasloco", "come organizzare trasloco", "preventivo trasloco", "scat
 difficulty: medium
 time: "2 settimane di preparazione"
 cost: "Preventivo, IVA incl."
+heroPhoto: ../../../assets/guides/organizzare-trasloco-hero.jpeg
+heroCredit: TODO source and licence
 tools: ["Tre preventivi scritti", "Pennarello e nastro adesivo per gli scatoloni", "Il telefono per le foto", "Una lista delle utenze"]
 steps:
   - title: "Confronta più preventivi."

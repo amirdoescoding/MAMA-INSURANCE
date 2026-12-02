@@ -10,6 +10,8 @@ keywords: ["electricity contract transfer", "switch electricity contract", "elec
 difficulty: easy
 time: "15 min + a few days"
 cost: "See offer, incl. VAT"
+heroPhoto: ../../../assets/guides/voltura-luce-hero.webp
+heroCredit: TODO source and licence
 tools: ["An old bill or the POD code", "ID and tax code", "IBAN for direct debit", "A photo of the meter"]
 steps:
   - title: "Find the POD code."

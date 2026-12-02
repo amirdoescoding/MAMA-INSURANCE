@@ -10,6 +10,8 @@ keywords: [lavandino intasato, scarico otturato, sturare lavandino, tubo lavandi
 difficulty: easy
 time: 15 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/lavandino-intasato-hero.jpg
+heroCredit: TODO source and licence
 tools: [Acqua calda dal rubinetto, Una ventosa per lavandini, Uno straccio, Un secchio, Guanti]
 steps:
   - title: Versa acqua calda nello scarico.

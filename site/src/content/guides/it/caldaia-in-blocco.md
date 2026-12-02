@@ -10,6 +10,8 @@ keywords: [caldaia in blocco, caldaia bloccata, caldaia non si accende, pression
 difficulty: easy
 time: "10 min"
 cost: "0 € (tecnico a parte)"
+heroPhoto: ../../../assets/guides/caldaia-blocco-hero.jpg
+heroCredit: TODO source and licence
 tools: [Il manuale della caldaia, Il telefono per fotografare il display, Un fornello da provare]
 steps:
   - title: "Leggi il codice sul display."

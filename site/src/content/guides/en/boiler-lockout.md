@@ -10,6 +10,8 @@ keywords: [boiler lockout, boiler not working, boiler error code, boiler pressur
 difficulty: easy
 time: "10 min"
 cost: "€0 (technician extra)"
+heroPhoto: ../../../assets/guides/caldaia-blocco-hero.jpg
+heroCredit: TODO source and licence
 tools: [Your boiler manual, Your phone to photograph the display, A hob to test]
 steps:
   - title: "Read the code on the display."

@@ -10,6 +10,8 @@ keywords: [what to do after a burglary, burglary at home, report a theft, break-
 difficulty: easy
 time: "1 hour"
 cost: "€0 (locksmith extra)"
+heroPhoto: ../../../assets/guides/dopo-furto-hero.jpg
+heroCredit: TODO source and licence
 tools: [A charged phone, A sheet of paper or your phone for the list, Photos or receipts of the items]
 steps:
   - title: "Do not go in if in doubt."

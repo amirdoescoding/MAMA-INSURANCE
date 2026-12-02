@@ -10,6 +10,8 @@ keywords: [armoured door, security door, door class RC2, european cylinder, home
 difficulty: medium
 time: "20 min"
 cost: "€0 (new door extra)"
+heroPhoto: ../../../assets/guides/sicurezza-porta-hero.jpeg
+heroCredit: TODO source and licence
 tools: [The door and its label, A torch, The alarm manual]
 steps:
   - title: "Find the door class."

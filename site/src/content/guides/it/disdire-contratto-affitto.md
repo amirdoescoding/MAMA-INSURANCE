@@ -10,6 +10,8 @@ keywords: ["disdetta contratto affitto", "disdire affitto", "preavviso affitto",
 difficulty: medium
 time: "20 min"
 cost: "~67 € imposta, no IVA"
+heroPhoto: ../../../assets/guides/disdetta-affitto-hero.jpeg
+heroCredit: TODO source and licence
 tools: ["Il contratto di affitto", "Raccomandata A/R o PEC", "Il codice fiscale", "Un documento di identità"]
 steps:
   - title: "Leggi la clausola di recesso."

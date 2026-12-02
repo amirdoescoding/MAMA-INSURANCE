@@ -10,6 +10,8 @@ keywords: [boiler service, boiler check, flue gas check, boiler log book, boiler
 difficulty: easy
 time: "10 min"
 cost: "Quote, incl. VAT"
+heroPhoto: ../../../assets/guides/revisione-caldaia-hero.webp
+heroCredit: TODO source and licence
 tools: [The boiler log book, The last check report, The boiler manual]
 steps:
   - title: "Know the two checks apart."

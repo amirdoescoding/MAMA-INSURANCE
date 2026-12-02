@@ -10,6 +10,8 @@ keywords: [danno vicino acqua, chi paga danno vicino, perdita vicino, infiltrazi
 difficulty: easy
 time: 10 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/danno-vicino-hero.jpg
+heroCredit: TODO source and licence
 tools: [Il telefono per le foto, Una mail o un messaggio, Il contatto dell'amministratore, La polizza di casa]
 steps:
   - title: Capisci di chi è il tubo.

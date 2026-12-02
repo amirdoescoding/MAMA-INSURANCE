@@ -10,6 +10,8 @@ keywords: ["end rental contract Italy", "rental notice period", "tenant notice",
 difficulty: medium
 time: "20 min"
 cost: "~€67 tax, no VAT"
+heroPhoto: ../../../assets/guides/disdetta-affitto-hero.jpeg
+heroCredit: TODO source and licence
 tools: ["The rental contract", "Registered letter (A/R) or PEC", "Your tax code", "An ID document"]
 steps:
   - title: "Read the termination clause."

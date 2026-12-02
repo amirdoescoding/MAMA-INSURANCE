@@ -10,6 +10,8 @@ keywords: [autolettura gas, lettura contatore gas, come leggere contatore gas, a
 difficulty: easy
 time: "2 min"
 cost: "0 €"
+heroPhoto: ../../../assets/guides/autolettura-gas-hero.jpeg
+heroCredit: TODO source and licence
 tools: [Il contatore del gas, La bolletta con il codice cliente, Il telefono per la foto]
 steps:
   - title: "Trova il contatore."
@@ -28,6 +30,8 @@ tip: "Fai una foto del contatore il giorno della lettura. Così hai la prova se 
 warning: "Se il contatore è smart, di solito non devi inviare nulla: si legge da solo."
 proBox: "Leggi soltanto. Non aprire il contatore, non toccare le valvole e non togliere coperchi. Se senti odore di gas, apri le finestre, non usare interruttori ed esci. Chiama il pronto intervento gas del tuo distributore (il numero è in bolletta). Se non lo trovi, chiama il 112 da fuori casa."
 noProBox: "Chiama il fornitore se il display non mostra cifre o se la lettura non torna con la bolletta. Chiama il pronto intervento gas se senti odore di gas."
+bridge: "Le bollette le tieni in ordine tu. Gli imprevisti in casa li copre Mama: acqua, incendio, eventi atmosferici. Da 9,90 € al mese."
+softBridge: "Mama assicura la casa da 9,90 € al mese: danni da acqua, incendio ed eventi atmosferici."
 reviewed: 2026-12-02
 source: 'D2 "autolettura gas": 50,077/mo, CPC €0.30.'
 ---

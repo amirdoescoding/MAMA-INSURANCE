@@ -10,6 +10,8 @@ keywords: [revisione caldaia, controllo fumi, manutenzione caldaia, libretto di 
 difficulty: easy
 time: "10 min"
 cost: "Preventivo, IVA incl."
+heroPhoto: ../../../assets/guides/revisione-caldaia-hero.webp
+heroCredit: TODO source and licence
 tools: [Il libretto di impianto, Il rapporto dell'ultimo controllo, Il manuale della caldaia]
 steps:
   - title: "Distingui manutenzione e controllo."

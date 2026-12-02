@@ -10,6 +10,8 @@ keywords: ["rental deposit Italy", "deposit back", "security deposit rental", "c
 difficulty: easy
 time: "30 min + return time"
 cost: "€0"
+heroPhoto: ../../../assets/guides/deposito-cauzionale-hero.jpg
+heroCredit: TODO source and licence
 tools: ["The rental contract", "Dated photos of the flat", "The entry report", "Your IBAN"]
 steps:
   - title: "Check the amount in the contract."

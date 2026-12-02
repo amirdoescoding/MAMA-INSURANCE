@@ -10,7 +10,7 @@ keywords: [macchia soffitto, infiltrazioni soffitto, acqua dal soffitto, soffitt
 difficulty: easy
 time: 10 min
 cost: 0 €
-heroPhoto: ../../../assets/guides/macchia-soffitto.jpg
+heroPhoto: ../../../assets/guides/macchia-soffitto-hero.jpg
 heroCredit: TODO source and licence
 tools: [Un secchio e uno straccio, Il telefono per le foto, Il contatto del vicino di sopra o dell'amministratore]
 steps:

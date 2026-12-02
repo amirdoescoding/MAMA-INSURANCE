@@ -10,6 +10,8 @@ keywords: ["moving checklist", "moving to do list", "what to do before moving", 
 difficulty: easy
 time: "1 month of preparation"
 cost: "€0"
+heroPhoto: ../../../assets/guides/checklist-trasloco-hero.jpeg
+heroCredit: TODO source and licence
 tools: ["A sheet of paper or a reminder app", "Your phone", "Boxes and packing tape"]
 steps:
   - title: "One month before: book the movers."

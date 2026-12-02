@@ -10,6 +10,8 @@ keywords: ["voltura luce", "voltura contratto luce", "subentro luce", "cambio in
 difficulty: easy
 time: "15 min + pochi giorni"
 cost: "Vedi offerta, IVA incl."
+heroPhoto: ../../../assets/guides/voltura-luce-hero.webp
+heroCredit: TODO source and licence
 tools: ["Una bolletta vecchia o il codice POD", "Documento e codice fiscale", "IBAN per l'addebito", "Una foto del contatore"]
 steps:
   - title: "Trova il codice POD."

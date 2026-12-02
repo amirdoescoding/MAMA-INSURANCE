@@ -10,6 +10,8 @@ keywords: [blocked sink, clogged sink, slow drain, sink plunger, drain trap, unb
 difficulty: easy
 time: 15 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/lavandino-intasato-hero.jpg
+heroCredit: TODO source and licence
 tools: [Hot tap water, A sink plunger, A cloth, A bucket, Gloves]
 steps:
   - title: Pour hot water down the drain.

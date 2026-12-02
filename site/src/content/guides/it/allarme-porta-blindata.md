@@ -10,6 +10,8 @@ keywords: [porta blindata, allarme casa, classe porta blindata, cilindro europeo
 difficulty: medium
 time: "20 min"
 cost: "0 € (porta nuova a parte)"
+heroPhoto: ../../../assets/guides/sicurezza-porta-hero.jpeg
+heroCredit: TODO source and licence
 tools: [La porta e la sua targhetta, Una torcia, Il manuale dell'allarme]
 steps:
   - title: "Cerca la classe della porta."

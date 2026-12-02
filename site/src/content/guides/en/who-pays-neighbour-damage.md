@@ -10,6 +10,8 @@ keywords: [neighbour water damage, who pays water damage neighbour, leak to down
 difficulty: easy
 time: 10 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/danno-vicino-hero.jpg
+heroCredit: TODO source and licence
 tools: [Your phone for photos, An email or message, The building manager's contact, Your home insurance policy]
 steps:
   - title: Find out whose pipe it is.

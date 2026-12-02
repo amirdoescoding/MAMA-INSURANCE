@@ -10,6 +10,8 @@ keywords: ["how to organise a move", "moving house", "moving quote", "moving box
 difficulty: medium
 time: "2 weeks of preparation"
 cost: "Quote, incl. VAT"
+heroPhoto: ../../../assets/guides/organizzare-trasloco-hero.jpeg
+heroCredit: TODO source and licence
 tools: ["Three written quotes", "A marker and packing tape", "Your phone for photos", "A list of your utilities"]
 steps:
   - title: "Compare several quotes."

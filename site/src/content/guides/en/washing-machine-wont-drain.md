@@ -10,6 +10,8 @@ keywords: [washing machine not draining, washing machine water inside, washing m
 difficulty: medium
 time: 30 min
 cost: 0 €
+heroPhoto: ../../../assets/guides/lavatrice-non-scarica-hero.jpg
+heroCredit: TODO source and licence
 tools: [Towels, A shallow tray, A cloth, A torch]
 steps:
   - title: Unplug the machine.

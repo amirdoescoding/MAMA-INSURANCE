@@ -10,6 +10,8 @@ keywords: ["checklist trasloco", "lista trasloco", "cosa fare prima del trasloco
 difficulty: easy
 time: "1 mese di preparazione"
 cost: "0 €"
+heroPhoto: ../../../assets/guides/checklist-trasloco-hero.jpeg
+heroCredit: TODO source and licence
 tools: ["Un foglio o un'app per le scadenze", "Il telefono", "Scatoloni e nastro adesivo"]
 steps:
   - title: "Un mese prima: prenota la ditta."
