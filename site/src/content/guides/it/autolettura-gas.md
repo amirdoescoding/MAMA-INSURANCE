@@ -1,0 +1,33 @@
+---
+lang: it
+slug: autolettura-gas
+translationOf: autolettura-gas
+category: risparmio-energia
+titleA: "Autolettura del gas"
+titleB: "in due minuti"
+summary: "Leggi le cifre nere del contatore, quelle prima della virgola. Mandale al fornitore nel periodo scritto in bolletta."
+keywords: [autolettura gas, lettura contatore gas, come leggere contatore gas, autolettura bolletta gas, contatore gas]
+difficulty: easy
+time: "2 min"
+cost: "0 €"
+tools: [Il contatore del gas, La bolletta con il codice cliente, Il telefono per la foto]
+steps:
+  - title: "Trova il contatore."
+    text: "Di solito è in un armadio esterno, sul balcone o in cantina. Sui contatori elettronici premi il pulsante finché compare la lettura."
+    image: /guides/autolettura-gas/step1.svg
+  - title: "Leggi solo le cifre nere."
+    text: "Sul contatore meccanico leggi le cifre nei riquadri neri, prima della virgola. Le cifre rosse non servono."
+    image: /guides/autolettura-gas/step2.svg
+  - title: "Controlla il periodo e il codice cliente."
+    text: "Il periodo utile per l'autolettura è scritto in bolletta, nella sezione autolettura. Il codice cliente è nella prima pagina."
+    image: /guides/autolettura-gas/step3.svg
+  - title: "Invia la lettura."
+    text: "Usa l'app, il sito, il numero verde o l'SMS del tuo fornitore. Scrivi solo le cifre prima della virgola."
+    image: /guides/autolettura-gas/step4.svg
+tip: "Fai una foto del contatore il giorno della lettura. Così hai la prova se la bolletta non torna."
+warning: "Se il contatore è smart, di solito non devi inviare nulla: si legge da solo."
+proBox: "Leggi soltanto. Non aprire il contatore, non toccare le valvole e non togliere coperchi. Se senti odore di gas, apri le finestre, non usare interruttori ed esci. Chiama il pronto intervento gas del tuo distributore (il numero è in bolletta). Se non lo trovi, chiama il 112 da fuori casa."
+noProBox: "Chiama il fornitore se il display non mostra cifre o se la lettura non torna con la bolletta. Chiama il pronto intervento gas se senti odore di gas."
+reviewed: 2026-12-02
+source: 'D2 "autolettura gas": 50,077/mo, CPC €0.30.'
+---

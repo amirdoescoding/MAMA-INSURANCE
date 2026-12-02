@@ -1,0 +1,38 @@
+---
+lang: it
+slug: cosa-fare-dopo-furto
+translationOf: dopo-furto
+category: sicurezza-casa
+titleA: "Dopo un furto in casa"
+titleB: "un passo alla volta"
+summary: "Se chi ha rubato potrebbe essere ancora dentro, non entrare e chiama il 112. Poi non toccare nulla, fai la lista e denuncia il furto."
+keywords: [cosa fare dopo un furto, furto in casa, denuncia furto, furto appartamento, porta forzata, cosa fare se mi rubano]
+difficulty: easy
+time: "1 ora"
+cost: "0 € (fabbro a parte)"
+tools: [Il telefono carico, Un foglio o il telefono per la lista, Foto o fatture degli oggetti]
+steps:
+  - title: "Non entrare se hai un dubbio."
+    text: "Se la porta è forzata o aperta, o se pensi che qualcuno sia ancora dentro, non entrare. Chiama il 112 dall'esterno."
+    image: /guides/dopo-furto/step1.svg
+  - title: "Non toccare nulla."
+    text: "Lascia tutto com'è, così chi indaga può trovare impronte e tracce. Se devi chiudere la porta, usa un panno."
+    image: /guides/dopo-furto/step2.svg
+  - title: "Fai la lista di ciò che manca."
+    text: "Scrivi gli oggetti, il valore più preciso che puoi e i numeri di serie. Cerca foto, scontrini e fatture. Ti servono per la denuncia e per la polizza."
+    image: /guides/dopo-furto/step3.svg
+  - title: "Fai la denuncia."
+    text: "Vai in una stazione dei Carabinieri o in un commissariato di Polizia di Stato, di solito entro uno o due giorni. Per un furto in casa di solito serve andarci di persona. Porta la lista e chiedi una copia della denuncia."
+    image: /guides/dopo-furto/step4.svg
+  - title: "Blocca carte e SIM."
+    text: "Chiama la banca per bloccare le carte e l'operatore per la SIM. Se la serratura è forzata, chiama un fabbro. Se hai una polizza, leggila e chiama la tua assicurazione."
+    image: /guides/dopo-furto/step5.svg
+tip: "Non scrivere sui social che la casa è vuota o che sei via."
+warning: "Se qualcuno ti minaccia o è ferito, chiama subito il 112."
+proBox: "La porta fa parte della struttura. Se è forzata, chiama un fabbro e non provare a sistemarla da solo."
+noProBox: "Chiama il 112 se chi ha rubato potrebbe essere ancora in casa. Chiama un fabbro se non riesci a chiudere la porta."
+bridge: "Il furto in casa è coperto dal piano Contenuto di Mama. Se la porta è compromessa, Assistenza casa manda un fabbro 24 ore su 24."
+softBridge: "Se la porta è compromessa, Assistenza casa di Mama manda un fabbro 24 ore su 24."
+reviewed: 2026-12-02
+source: 'D2 "cosa fare dopo un furto in casa": 590/mo, CPC €0.58. Basso volume, alto valore di fiducia.'
+---
