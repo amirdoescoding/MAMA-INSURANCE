@@ -30,11 +30,17 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [x] Guide content collection with a typed schema
 - [ ] `robots.txt` (allow AI crawlers), `llms.txt`, JSON-LD per page type
 - [x] Guide 1 live in IT + EN: "Come togliere la muffa dal bagno" (hero photo + 4 step drawings)
-- [ ] **More guides:** the other 19 from `docs/mamawiki/sitemap.md` §2, IT + EN each (one `.md` per language in
-  `site/src/content/guides/`). Per guide: stop-slop pass, disclaimer, pro box when electricity/gas/structure/heights,
-  insurance bridge checked against mamainsurance.it (none for nat-cat), 2D step drawings in brand palette, hero photo
-  with source + licence in `heroCredit`. Start with the high-volume ones: autolettura gas, trasloco, voltura luce,
-  muffa → lavatrice non scarica, lavandino intasato
+- [x] 15 more guides IT + EN (batches A water, B moving/renting, C boiler/security/gas), 2026-12-02
+- [ ] **Last 4 guides:** salvavita, spese condominiali, pulire grondaie, alluvione (no CTA) from
+  `docs/mamawiki/sitemap.md` §2
+- [x] Hero photos for all 16 guides (2026-12-02)
+- [ ] **Hero credits:** `heroCredit` is "TODO source and licence" on every guide. Several photos are under 800 px wide
+  (lavandino 470, lavatrice 600, trasloco 640): swap for bigger ones if they look soft on desktop
+- [ ] **Research PR (next):** research-analyst (legal/admin), data-researcher (technical/regulatory),
+  scientific-literature-researcher (mould, chemicals, gas, leaks) fact-check every guide claim. Reports go in
+  `docs/mamawiki/research/`, then one PR applies the fixes
+- [x] Autolettura gas: general bridge added (Casa plan from €9.90/month), 2026-12-02
+- [ ] Step drawings are simple placeholders: review/upgrade (Remotion pipeline)
 - [ ] Hero photo credit: source and licence for `muffa-bagno-hero.png` (`heroCredit` says TODO)
 - [x] "Hai risolto?" block (activation event) → CTA block after it, UTM `utm_medium=mamawiki`
 - [x] Separate marketing consent block (GDPR text, opt-in unticked)
