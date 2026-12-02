@@ -10,6 +10,8 @@ keywords: [mould, mold, bathroom, grout, black spots, damp, vinegar, shower]
 difficulty: easy
 time: 20 min + 1 h
 cost: ~€3 incl. VAT
+heroPhoto: ../../../assets/guides/muffa-bagno-hero.png
+heroCredit: TODO source and licence
 tools: [White vinegar in a spray bottle, An old toothbrush, Gloves and a mask, A dry cloth]
 steps:
   - title: Open the window and put on gloves.

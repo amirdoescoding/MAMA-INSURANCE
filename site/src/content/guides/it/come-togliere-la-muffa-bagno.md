@@ -10,6 +10,8 @@ keywords: [muffa, bagno, fughe, macchie nere, umidità, aceto, doccia]
 difficulty: easy
 time: 20 min + 1 h
 cost: ~3 € IVA incl.
+heroPhoto: ../../../assets/guides/muffa-bagno-hero.png
+heroCredit: TODO source and licence
 tools: [Aceto bianco in uno spruzzino, Spazzolino da denti vecchio, Guanti e mascherina, Un panno asciutto]
 steps:
   - title: Apri la finestra e metti i guanti.

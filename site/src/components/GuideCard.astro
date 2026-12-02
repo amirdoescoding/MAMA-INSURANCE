@@ -3,13 +3,15 @@
  * GuideCard: big photo card linking to a guide (Categoria B in the mockups).
  * Use in category lists and "related guides". Falls back to the first step drawing when there is no hero photo yet.
  */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
   href: string;
   title: string;
-  image: string;
+  image: ImageMetadata | string;
   difficulty: 'easy' | 'medium' | 'hard';
   time: string;
   badge?: string;
@@ -21,7 +23,9 @@ const t = ui[lang];
 
 <a class:list={['card', size]} href={href}>
   <span class="pic">
-    <img src={image} alt="" loading="lazy" />
+    {typeof image === 'string'
+      ? <img src={image} alt="" loading="lazy" />
+      : <Image src={image} alt="" widths={[400, 800]} sizes="(min-width: 768px) 400px, 100vw" />}
     {badge && <span class="badge">{badge}</span>}
   </span>
   <span class="body">

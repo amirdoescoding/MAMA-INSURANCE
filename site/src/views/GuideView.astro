@@ -37,7 +37,7 @@ const last = g.steps.length - 1;
         <div><dt>{t.time}</dt><dd>{g.time}</dd></div>
         <div><dt>{t.cost}</dt><dd>{g.cost}</dd></div>
       </dl>
-      {g.heroPhoto && <img class="hero" src={g.heroPhoto} alt="" />}
+      {g.heroPhoto && <Image class="hero" src={g.heroPhoto} alt="" widths={[400, 800, 1200]} sizes="(min-width: 760px) 720px, 100vw" loading="eager" />}
     </header>
 
     <section aria-labelledby="need">
