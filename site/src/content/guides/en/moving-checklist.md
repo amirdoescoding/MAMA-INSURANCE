@@ -24,7 +24,10 @@ steps:
     text: "Pack what you don't use. Take a photo of furniture and valuables, then decide what to give away or throw out."
     image: /guides/checklist-trasloco/step3.svg
   - title: "The day before: check and close."
-    text: "Read the meters, collect the keys and check your documents. Close the windows and switch off the appliances."
+    text: "Read and photograph the meters, collect the keys and check your documents. Close the windows and switch off the appliances."
+    image: /guides/checklist-trasloco/step4.svg
+  - title: "After the move: change your residence."
+    text: "Declare your residence to the Comune within 20 days of moving in. You can often do it online with SPID or CIE, or at the counter. On the day you move in, read and photograph the meters again."
     image: /guides/checklist-trasloco/step4.svg
 tip: "Put documents, keys, medicine and chargers in a separate bag. Don't let them end up on the truck."
 warning: "Don't trust a move without a written quote. Ask for the cost with VAT before you sign."
