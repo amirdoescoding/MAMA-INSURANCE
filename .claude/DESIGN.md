@@ -109,8 +109,11 @@ Same tags everywhere. Log every click as a funnel event.
 
 - **Logo is a lockup, not a redraw.** Brand kit: resize the Mama logo only proportionally. Never stretch, recolour,
   redraw it or add effects, and leave free space around it. All the identity comes from how "wiki" is set: Playpen
-  Sans 800 (the cursive fallback). v1 (plain DM Sans) was rejected as dull. The v2 variants (A signature, B orange
-  label, C stacked, D tilted label) are in `assets/mamawiki/v2/`, waiting for the user's pick.
+  Sans 800 (the cursive fallback). v1 (plain DM Sans) was rejected as dull. **Final: variant D**
+  ("post-it", a white-on-orange "wiki" label tilted 8° at the top right), chosen by the user 2026-12-02:
+  `assets/mamawiki/mamawiki-logo-{orange,white}.png`. The label gets hard to read below ~40 px logo height, so in
+  the header use ≥ 40 px, and at favicon size use the Mama m alone (`site/public/favicon.svg`). Older rounds are in
+  `v1/` and `v2/`.
 - **wikiHow structure, Mama look.** We borrow the structure: numbered steps, one picture per step, "Cosa ti serve",
   tips and warnings, difficulty and time. We don't borrow its colours, logo or illustration style.
 - **Step illustrations are content.** This is the one exception to the "no graphics" rule: one illustration per step,

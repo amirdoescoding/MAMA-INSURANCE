@@ -28,5 +28,5 @@
   guides, fed by short-form video, Google and AI chats. Evidence: task searches 9.23M/yr vs 0.72M for insurance, at 1/5
   of the CPC (D2). Activation = last step + "Hai risolto?" tap. CTA only after that. Home only: Mama sells home cover
   only, and nat-cat and accident cover are "in development" (deck slide 12). Logo = lockup (brand kit forbids
-  redrawing). Stack: Astro + PostHog. Workflow: one PR per session, canvas-design mockup before any UI. The user
+  redrawing). Final logo: variant D, a tilted "wiki" label in Playpen Sans 800. Favicon: the Mama m. Stack: Astro + PostHog. Workflow: one PR per session, canvas-design mockup before any UI. The user
   owns the platform and the video.

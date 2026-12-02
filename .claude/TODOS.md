@@ -16,7 +16,8 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [ ] Illustration pipeline for step pictures (AI-generated in brand palette vs photos)
 
 ## MamaWiki platform (Exhibit 5)
-- [ ] Logo: v1 rejected (dull). Pick a v2 variant in `assets/mamawiki/v2/` (A signature, B label, C stacked, D tilted label), then export the final files + favicon
+- [x] Logo: variant D (tilted label) final in `assets/mamawiki/`, favicon = Mama m
+- [ ] Ask Mama for a vector logo (source PNG is 500 px, soft when large)
 - [x] Sitemap / IA + AI-visibility spec (`docs/mamawiki/sitemap.md`)
 - [ ] Mockups via canvas-design: home, category, guide page (mobile first), get approval
 - [x] Scaffold Astro in `site/` + `@astrojs/sitemap`, Vercel project `mamawiki` (root `site`, GitHub connected)

@@ -4,7 +4,7 @@
 ARCHITECTURE/MEMORY/TODOS re-pointed, logo lockup in `assets/mamawiki/`, sitemap and AI spec in
 `docs/mamawiki/sitemap.md`. Log: `.logs/2026-12/02/mamawiki-setup.md`.
 
-**Waiting on the user:** pick a logo variant in `assets/mamawiki/v2/mamawiki-logo-v2-board.png`, and decide the freemium
+**Waiting on the user:** decide the freemium
 line and the domain.
 
 **Next session (new branch, one PR):** canvas-design mockups of the home, category and guide pages (mobile first),
