@@ -26,8 +26,8 @@ steps:
   - title: Asciuga tutto con il panno.
     text: Asciuga bene. Senza umidità la muffa non torna. Dopo la doccia apri la finestra per 10 o 15 minuti e asciuga le pareti. Tieni l'umidità sotto il 60%.
     image: /guides/muffa-bagno/step4.svg
-tip: "Non mischiare candeggina con aceto, anticalcare o ammoniaca: fanno gas tossici. L'aceto rovina marmo e pietra naturale: non usarlo lì."
-warning: Se hai asma o allergie, o sei incinta o hai le difese basse, fai pulire a qualcun altro. Se la muffa torna in pochi giorni, può essere un'infiltrazione nel muro.
+tip: "L'aceto rovina marmo e pietra naturale: non usarlo lì."
+warning: "Non mischiare candeggina con aceto, anticalcare o ammoniaca: fanno gas tossici. Se hai asma o allergie, o sei incinta o hai le difese basse, fai pulire a qualcun altro. Se la muffa torna in pochi giorni, può essere un'infiltrazione nel muro."
 noProBox: La macchia supera un metro quadro. Il muro è freddo o gonfio. Senti odore di muffa anche con la finestra aperta. Chiama un idraulico o un tecnico dell'umidità.
 bridge: Se la muffa nasce da un tubo che perde, il piano Casa di Mama copre il danno da acqua condotta. Se fa danni al vicino, interviene la RC Famiglia.
 softBridge: Il piano Casa di Mama copre il danno da acqua condotta.

@@ -17,7 +17,7 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 
 ## MamaWiki platform (Exhibit 5)
 - [x] Logo: variant D (tilted label) final in `assets/mamawiki/`, favicon = Mama m
-- [ ] **Header logo looks blurry** (user, 2026-12-02). Cause: `Base.astro` renders the PNG at 44 px high at 1x only,
+- [x] **Header logo looks blurry** (fixed 2026-12-03, densities 1x/2x/3x) (user, 2026-12-02). Cause: `Base.astro` renders the PNG at 44 px high at 1x only,
   so retina screens upscale it. Fix: add `densities={[1, 2, 3]}` to the `<Image>` (source is 500 px wide, enough
   for 3x), then check at 390 and 1440 px. Long term: ask Mama for a vector logo
 - [ ] Ask Mama for a vector logo (source PNG is 500 px, soft when large)
@@ -48,10 +48,14 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [x] Separate marketing consent block (GDPR text, opt-in unticked)
 - [x] Umami: create the site on cloud.umami.is, set `PUBLIC_UMAMI_ID` in Vercel, build the funnel report (events wired in `site/src/lib/track.ts`)
 - [x] Privacy page (no cookie banner needed: Umami is cookieless)
-- [ ] **UI/UX polish pass** (mockup first for anything visual): run `impeccable` critique + `/qa` on the live
-  preview; candidates: search results dropdown motion and empty state, desktop guide layout (2 columns: steps +
-  sticky "Cosa ti serve"), category tiles on home (photo or icon-free accent), step drawing quality (Remotion
-  pipeline), Mia's hair edge on the cutout, focus states, slow-3G load of fonts and hero
+- [x] **UI polish round 1** (2026-12-03): critique 22/36, search, home chips + photo tiles, desktop guide steps,
+  small fixes. Log `.logs/2026-12/03/ui-polish-1.md`
+- [ ] **After "Sì" moment** (mockup first): Mia thank-you line before the pitch, "Iscrivimi" in ink outline, tick on
+  the chosen answer
+- [ ] **Fonts on slow 3G:** self-host or subset Playpen (62 KB for a few words), drop the render-blocking Google CSS
+- [ ] 768 px Mia stage looks thin; Mia cutout halo
+- [ ] **UI/UX polish pass, rest** (mockup first): step drawing quality (Remotion pipeline); sticky "Cosa ti serve"
+  only once guides reach 6+ steps; re-run `impeccable` critique to compare with 22/36
 - [ ] Browser test protocol (5 widths, touch, 3G, before/after screenshots) on every UI PR
 - [ ] Production deploy for the demo, works on phone, core task < 3 min
 - [ ] Remove the `noindex` placeholder and set the final `site` URL when the domain is decided

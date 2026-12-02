@@ -25,6 +25,10 @@ export const categories = [
 ] as const;
 export type CategoryKey = (typeof categories)[number]['key'];
 
+// Home chips and the search empty state: top 6 guides by D2 monthly volume (translationOf keys).
+// autolettura gas 50k, trasloco 27k, voltura luce 22k, muffa 22k, porta blindata 18k, lavatrice 15k.
+export const popularGuides = ['autolettura-gas', 'organizzare-trasloco', 'voltura-luce', 'muffa-bagno', 'sicurezza-porta', 'lavatrice-non-scarica'];
+
 export const routes = {
   it: { home: '/', category: (c: CategoryKey) => `/categoria/${c}/`, guide: (s: string) => `/guida/${s}/`,
     disclaimer: '/avvertenze/', privacy: '/privacy-e-cookie/' },
@@ -38,6 +42,9 @@ export const ui = {
     lead: 'Guide semplici per i problemi di casa. Gratis, passo dopo passo.',
     searchLabel: 'Cerca una guida', searchPh: 'Cosa è successo? Es. muffa', searchBtn: 'Cerca',
     searchNone: 'Nessuna guida trovata. Prova con una parola più semplice.',
+    searchNoneFor: (q: string) => `Nessuna guida per «${q}».`, searchTry: 'Prova con una di queste:',
+    searchClear: 'Cancella la ricerca', searchCount: (n: number) => (n === 1 ? '1 guida' : `${n} guide`),
+    mostSearchedList: 'Le più cercate',
     popular: ['Muffa in bagno'],
     miaHi: 'Ciao, sono Mia.', miaSub: 'Ti accompagno passo passo. Alla fine ti chiedo solo se ha funzionato.',
     startA: 'Da dove', startB: 'cominciamo?',
@@ -67,6 +74,9 @@ export const ui = {
     lead: 'Simple guides for problems around the house. Free, step by step.',
     searchLabel: 'Search for a guide', searchPh: 'What happened? E.g. mould', searchBtn: 'Search',
     searchNone: 'No guide found. Try a simpler word.',
+    searchNoneFor: (q: string) => `No guide for “${q}”.`, searchTry: 'Try one of these:',
+    searchClear: 'Clear search', searchCount: (n: number) => (n === 1 ? '1 guide' : `${n} guides`),
+    mostSearchedList: 'Most searched',
     popular: ['Bathroom mould'],
     miaHi: 'Hi, I’m Mia.', miaSub: 'I’ll walk you through it. At the end I’ll just ask if it worked.',
     startA: 'Where do we', startB: 'start?',
