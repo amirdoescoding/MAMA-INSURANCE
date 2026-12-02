@@ -26,8 +26,8 @@ steps:
   - title: Dry everything with the cloth.
     text: Dry well. Without moisture, mould doesn't come back. After every shower, open the window for 10 to 15 minutes and dry the walls. Keep humidity under 60%.
     image: /guides/muffa-bagno/step4.svg
-tip: "Never mix bleach with vinegar, descaler or ammonia: they make toxic gas. Vinegar ruins marble and natural stone, so don't use it there."
-warning: If you have asthma or allergies, or you are pregnant or have a weak immune system, get someone else to clean. If mould comes back within days, water may be getting into the wall.
+tip: "Vinegar ruins marble and natural stone, so don't use it there."
+warning: "Never mix bleach with vinegar, descaler or ammonia: they make toxic gas. If you have asthma or allergies, or you are pregnant or have a weak immune system, get someone else to clean. If mould comes back within days, water may be getting into the wall."
 noProBox: The stain is bigger than a square metre. The wall is cold or swollen. It smells musty even with the window open. Call a plumber or a damp specialist.
 bridge: If mould comes from a leaking pipe, Mama's Casa plan covers damage from water in pipes. If it damages your neighbour, Mama's family liability (RC) cover applies.
 softBridge: Mama's Casa plan covers damage from water in pipes.
