@@ -1,7 +1,5 @@
-// Funnel events, one place. PostHog runs cookieless (memory only), so no cookie banner is needed for analytics.
-// Without PUBLIC_POSTHOG_KEY (local dev, previews) events go to the console instead.
-import posthog from 'posthog-js';
-
+// Funnel events, one place. Umami Cloud (free Hobby plan, no cookies, so no cookie banner for analytics).
+// The script tag lives in Base.astro and loads only when PUBLIC_UMAMI_ID is set; otherwise events go to the console.
 export type FunnelEvent =
   | 'guide_view'
   | 'guide_last_step'
@@ -11,22 +9,14 @@ export type FunnelEvent =
   | 'guide_feedback'
   | 'search';
 
-const key = import.meta.env.PUBLIC_POSTHOG_KEY as string | undefined;
-let ready = false;
-
-export function initTracking(): void {
-  if (ready || !key) return;
-  posthog.init(key, {
-    api_host: 'https://eu.i.posthog.com',
-    persistence: 'memory',
-    autocapture: false,
-    capture_pageview: true,
-  });
-  ready = true;
+type Props = Record<string, string | number | boolean>;
+declare global {
+  interface Window { umami?: { track: (event: string, data?: Props) => void } }
 }
 
-export function track(event: FunnelEvent, props: Record<string, string | number | boolean> = {}): void {
-  const lang = document.documentElement.lang;
-  if (ready) posthog.capture(event, { lang, ...props });
-  else console.info('[track]', event, { lang, ...props });
+export function track(event: FunnelEvent, props: Props = {}): void {
+  const data = { lang: document.documentElement.lang, ...props };
+  if (window.umami) window.umami.track(event, data);
+  else if (document.querySelector('script[data-website-id]')) addEventListener('load', () => window.umami?.track(event, data), { once: true });
+  else console.info('[track]', event, data);
 }

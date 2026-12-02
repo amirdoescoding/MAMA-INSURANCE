@@ -2,7 +2,7 @@
 
 Status: draft for the squad, 2026-12-02. Scope: home only. Sources: D1 (synthetic household survey), D2 (synthetic
 search demand, Dec 2025 to Nov 2026, monthly averages), `docs/competitive-analysis.md`, `.claude/MEMORY.md`.
-Domain: `<domain>`. Stack: Astro static site, `@astrojs/sitemap`, PostHog.
+Domain: `<domain>`. Stack: Astro static site, `@astrojs/sitemap`, Umami.
 
 ## 1. Page tree
 
@@ -24,7 +24,7 @@ Domain: `<domain>`. Stack: Astro static site, `@astrojs/sitemap`, PostHog.
 │   ├── /assicurazione-casa/catastrofali            Nat-cat cover: explainer only, no quote CTA yet
 │   └── /assicurazione-casa/obbligatoria            Is home cover mandatory? Mortgage fire cover only
 ├── /chi-siamo                     Who runs MamaWiki (Mama Insurance, Tomorrow Labs S.r.l.)
-├── /privacy-e-cookie              Privacy, cookies, PostHog disclosure
+├── /privacy-e-cookie              Privacy, cookies, Umami disclosure
 └── /avvertenze                    Disclaimer: general, legal, fiscal, technical
 ```
 

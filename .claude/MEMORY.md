@@ -28,11 +28,11 @@
   guides, fed by short-form video, Google and AI chats. Evidence: task searches 9.23M/yr vs 0.72M for insurance, at 1/5
   of the CPC (D2). Activation = last step + "Hai risolto?" tap. CTA only after that. Home only: Mama sells home cover
   only, and nat-cat and accident cover are "in development" (deck slide 12). Logo = lockup (brand kit forbids
-  redrawing). Final logo: variant D, a tilted "wiki" label in Playpen Sans 800. Favicon: the Mama m. Stack: Astro + PostHog. Workflow: one PR per session, canvas-design mockup before any UI. The user
+  redrawing). Final logo: variant D, a tilted "wiki" label in Playpen Sans 800. Favicon: the Mama m. Stack: Astro + Umami (was PostHog; switched 2026-12-02, no card needed). Workflow: one PR per session, canvas-design mockup before any UI. The user
   owns the platform and the video.
 - 2026-12-02 (mockups): picks from the canvas (claude.ai artifact 7hCC8oZmxtM53B5TWnypwP, source in
   `assets/mamawiki/mockups/canvas/`): Home A on phone + B layout on desktop (Mia cutout on full-orange m, she looks
   up at the search), Categoria B (big photos), Guida A, Fine A (orange CTA block), No B (multi-select feedback, each
-  tap saved as a PostHog event, "Altro" has a text box + Invia). Italian main, English second (`/en/`).
+  tap saved as a tracking event, "Altro" has a text box + Invia). Italian main, English second (`/en/`).
   Step visuals: 2D drawings in brand palette (Remotion later), hero photos from Pexels/Unsplash picked by hand.
 
