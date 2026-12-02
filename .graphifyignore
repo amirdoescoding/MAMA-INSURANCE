@@ -10,3 +10,5 @@ assets/videos/
 skills-lock.json
 *.png
 *.svg
+assets/mamawiki/mockups/
+*.jpg
