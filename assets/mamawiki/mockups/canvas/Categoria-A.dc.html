@@ -19,6 +19,7 @@ a{color:#000}a:hover{color:#D73E17}
 .lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
 .lang button.on{background:#fff;color:#212121;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 h1{margin:0;font:700 32px/1.05 'DM Sans',sans-serif;letter-spacing:-.02em;color:#212121}
+.gt{margin:0;font:700 16px/21px 'DM Sans',sans-serif;color:#212121;letter-spacing:0}
 h3{margin:0;font:700 16px/21px 'DM Sans',sans-serif;color:#212121}
 .cur{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;color:#D73E17;letter-spacing:-.01em}
 p{margin:0}
@@ -43,7 +44,7 @@ p{margin:0}
 <h1>{{t.h1a}}<span class="cur">{{t.h1b}}</span></h1>
 <p style="font:500 18px/26px 'DM Sans',sans-serif;color:#434343">{{t.lead}}</p>
 <div class="search" style="margin:6px 0 10px"><input id="ca" type="search" placeholder="{{t.ph}}" aria-label="{{t.ph}}"><button>{{t.btn}}</button></div>
-<sc-for list="{{t.guides}}" as="x" hint-placeholder-count="5"><div class="gc"><div class="ph"><span class="phl">{{t.photo}}</span></div><div><h3>{{x.n}}</h3><div class="meta"><b>{{x.d}}</b><span>{{x.m}}</span></div></div></div></sc-for>
+<sc-for list="{{t.guides}}" as="x" hint-placeholder-count="5"><div class="gc"><div class="ph"><span class="phl">{{t.photo}}</span></div><div><h2 class="gt">{{x.n}}</h2><div class="meta"><b>{{x.d}}</b><span>{{x.m}}</span></div></div></div></sc-for>
 </div>
 <div class="foot"><b>MamaWiki</b> {{t.foot}}</div>
 </div>

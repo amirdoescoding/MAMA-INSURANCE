@@ -19,6 +19,7 @@ a{color:#000}a:hover{color:#D73E17}
 .lang button{border:0;background:transparent;font:700 13px 'DM Sans',sans-serif;color:#5e5e5e;padding:0 12px;border-radius:999px;cursor:pointer;min-height:34px}
 .lang button.on{background:#fff;color:#212121;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 h1{margin:0;font:700 32px/1.05 'DM Sans',sans-serif;letter-spacing:-.02em;color:#fff}
+.gt{margin:0;font:700 19px/24px 'DM Sans',sans-serif;color:#212121;letter-spacing:0}
 h3{margin:0;font:700 19px/24px 'DM Sans',sans-serif;color:#212121}
 .cur{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;color:#fff;letter-spacing:-.01em}
 p{margin:0}
@@ -47,7 +48,7 @@ p{margin:0}
 </div></div>
 <div class="g" style="padding-top:20px;padding-bottom:36px;display:flex;flex-direction:column;gap:16px">
 <div class="tabs"><sc-for list="{{t.tabs}}" as="b" hint-placeholder-count="3"><button class="{{b.cls}}">{{b.n}}</button></sc-for></div>
-<sc-for list="{{t.guides}}" as="x" hint-placeholder-count="3"><div class="big"><div class="ph"><span class="phl">{{t.photo}}</span><sc-if value="{{x.top}}" hint-placeholder-val="{{ false }}"><span class="badge">{{t.top}}</span></sc-if></div><div style="padding:14px 16px 16px"><h3>{{x.n}}</h3><div class="meta"><span class="pill">{{x.d}}</span><span class="pill">{{x.m}}</span></div></div></div></sc-for>
+<sc-for list="{{t.guides}}" as="x" hint-placeholder-count="3"><div class="big"><div class="ph"><span class="phl">{{t.photo}}</span><sc-if value="{{x.top}}" hint-placeholder-val="{{ false }}"><span class="badge">{{t.top}}</span></sc-if></div><div style="padding:14px 16px 16px"><h2 class="gt">{{x.n}}</h2><div class="meta"><span class="pill">{{x.d}}</span><span class="pill">{{x.m}}</span></div></div></div></sc-for>
 </div>
 <div class="foot"><b>MamaWiki</b> {{t.foot}}</div>
 </div>
