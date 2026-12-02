@@ -42,3 +42,6 @@
   the policy is issued. Review fixes applied; unverified legal points stay as "di solito", no article numbers.
 - 2026-12-03: AI visibility shipped (robots.txt, llms.txt, JSON-LD, canonical). `noindex` stays until the domain is
   chosen (user). JSON-LD author = Mama Insurance org, never an invented reviewer. No rich results promised.
+- 2026-12-03: UI polish round 1 approved and built (mockups: claude.ai artifact J4SpTN1cpWNhZy9fS59Vw1, source
+  `assets/mamawiki/mockups/polish-1/`). Home chips = top 6 guides by D2 volume (`popularGuides` in `ui.ts`). Search
+  matches any word by its first 4 letters. Bleach + vinegar warnings go in "Attenzione", never in Mia's tip.

@@ -1,6 +1,11 @@
 # Restart
 
-**Latest (2026-12-03, branch `feat/ai-visibility`):** robots.txt and llms.txt endpoints, JSON-LD (guide: Article +
+**Latest (2026-12-03, branch `feat/ui-polish-1`):** UI polish round 1. Logo sharp on retina, critique 22/36,
+small fixes, then search (any-word ranked, empty state, keyboard), home (6 D2 chips, photo tiles, Mia after categories
+on phones) and desktop guide (drawing beside step) built from approved mockups. Log: `.logs/2026-12/03/ui-polish-1.md`.
+Next: after-"Sì" moment (mockup first), font loading (self-host/subset), then primary-source checks.
+
+**Earlier (2026-12-03, `feat/ai-visibility`):** robots.txt and llms.txt endpoints, JSON-LD (guide: Article +
 HowTo + Breadcrumb; category: Breadcrumb; home: Organization + WebSite), canonical + hreflang. noindex kept until the
 domain is chosen. Log: `.logs/2026-12/03/ai-visibility.md`. Next: UI polish pass (mockup first).
 
