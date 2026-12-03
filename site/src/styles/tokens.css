@@ -23,8 +23,8 @@
   --shadow-pill: 0 1px 3px rgb(0 0 0 / 15%);
 
   /* type */
-  --font-body: 'DM Sans', system-ui, sans-serif;
-  --font-hand: 'Playpen Sans', 'DM Sans', sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-hand: var(--font-playpen), var(--font-dm-sans), sans-serif;
   --text-h1: clamp(2rem, 1.4rem + 2.6vw, 3.375rem);
   --text-h2: clamp(1.5rem, 1.2rem + 1.3vw, 2.5rem);
   --text-h3: 1.0625rem;

@@ -45,3 +45,6 @@
 - 2026-12-03: UI polish round 1 approved and built (mockups: claude.ai artifact J4SpTN1cpWNhZy9fS59Vw1, source
   `assets/mamawiki/mockups/polish-1/`). Home chips = top 6 guides by D2 volume (`popularGuides` in `ui.ts`). Search
   matches any word by its first 4 letters. Bleach + vinegar warnings go in "Attenzione", never in Mia's tip.
+- 2026-12-03: fonts self-hosted via Astro Fonts API (no Google origin), DM Sans keeps `opsz`, no font preload (hurt
+  FCP on slow 3G), page CSS inlined. Slow-3G cold FCP ~4.9 → ~2.4 s (local). After-"Sì" approved and built: Mia
+  thank-you before the offer, tick on the pressed answer, "Iscrivimi" in ink (artifact 95464A777BFzu4Nfrsc3zg).

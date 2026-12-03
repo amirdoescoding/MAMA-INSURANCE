@@ -40,6 +40,8 @@ MamaWiki v1 (2026-12-02) in `site/`: home, category, guide pages in IT (`/`) and
 - `robots.txt` and `llms.txt` are static endpoints in `src/pages/*.txt.ts` (URLs follow `site` in `astro.config.mjs`). JSON-LD helpers in `src/lib/jsonld.ts`, passed to `Base.astro` as `jsonLd` (spec in `docs/mamawiki/sitemap.md`).
 - **Umami Cloud** free Hobby plan (no card, no cookies): custom events + funnel report. Script loads only when `PUBLIC_UMAMI_ID` is set (Vercel env). Chosen over PostHog on 2026-12-02 because PostHog asked for a card.
 - **Vercel** (free) project `mamawiki`: root directory `site`, Node 24.x, GitHub connected (previews per push, `main` = production). Temporary URL `mamawiki.vercel.app`, own domain TBD. We can't deploy on mamainsurance.it.
+- Fonts: Astro Fonts API (`fonts` in `astro.config.mjs`, `<Font>` in `Base.astro`), downloaded at build and served
+  from our origin. Page CSS is inlined (`build.inlineStylesheets: 'always'`) for slow 3G.
 - Guardrails: semantic tokens, typed props, Stylelint/ESLint, CI check (rules in `.claude/DESIGN.md`).
 Constraints: mobile first, public link, follows `.claude/DESIGN.md`.
 
