@@ -1,5 +1,10 @@
 # Restart
 
+**Latest (2026-12-03, branch `feat/primary-source-checks`):** 12 open guide claims checked on primary sources,
+fixes in IT + EN (alert colours, condo split, pre-denuncia pilot, voltura timing, gas line, autolettura). Log:
+`.logs/2026-12/03/primary-source-checks.md`. Next: re-measure 3G on a preview, 768 px Mia stage (mockup first),
+then analysis + marketing plan.
+
 **Latest (2026-12-03, branch `feat/fonts-after-yes`):** fonts self-hosted + page CSS inlined (slow-3G cold FCP
 ~4.9 → ~2.4 s, local), after-"Sì" moment built from the approved mockup. Log: `.logs/2026-12/03/fonts-after-yes.md`.
 Next: re-measure 3G on the PR preview, then primary-source checks; 768 Mia stage.
