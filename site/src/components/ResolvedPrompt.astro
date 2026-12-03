@@ -1,6 +1,6 @@
 ---
 /**
- * ResolvedPrompt: the end of every guide. "Hai risolto?" (the activation tap), then the single quote CTA,
+ * ResolvedPrompt: the end of every guide. "Hai risolto?" (the activation tap), then on "Sì" a thank-you from Mia and the single quote CTA,
  * the "No" branch with feedback, and the separate marketing consent.
  * Use once per guide, after the last step. Without `bridge` (nat-cat guides) it shows no CTA and no consent.
  */
@@ -30,6 +30,11 @@ const t = ui[lang];
       <button type="button" data-answer="yes" aria-pressed="false">{t.yes}</button>
       <button type="button" data-answer="no" aria-pressed="false">{t.no}</button>
     </div>
+  </div>
+
+  <div class="bubble-row reveal" data-show="yes" hidden>
+    <Image src={miaFace} alt="" width={48} height={48} class="face small" />
+    <p class="bubble"><span class="who">Mia</span>{t.yesMia}</p>
   </div>
 
   {bridge && (
@@ -200,6 +205,7 @@ const t = ui[lang];
 
   .yn button:active, .chip:active { transform: scale(0.97); }
   .yn button[aria-pressed='true'], .chip[aria-pressed='true'] { background: var(--surface-ink); color: var(--text-on-ink); }
+  .yn button[aria-pressed='true']::before { content: '✓ ' / ''; } /* aria-pressed already says it */
 
   .reveal { opacity: 0; transform: translateY(8px); transition: opacity var(--duration-reveal) var(--ease-out), transform var(--duration-reveal) var(--ease-out); }
   .reveal.in { opacity: 1; transform: none; }
@@ -309,8 +315,8 @@ const t = ui[lang];
     border: 0;
     border-radius: var(--radius-button);
     background: var(--surface-card);
-    color: var(--color-action-text);
-    box-shadow: inset 0 0 0 1.5px var(--color-action);
+    color: var(--color-title);
+    box-shadow: inset 0 0 0 1.5px var(--color-title);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
