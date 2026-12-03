@@ -21,14 +21,14 @@ steps:
     text: "On a mechanical meter, read the numbers in the black boxes, before the comma. Skip the red digits."
     image: /guides/autolettura-gas/step2.svg
   - title: "Check the window and the customer code."
-    text: "The bill shows the window for your reading, usually in a section on self reading (autolettura). The customer code is on the first page."
+    text: "The bill shows the window for your reading, usually in a section on self reading (autolettura). The customer code is on the first page. If you send your reading in that window, the supplier passes it to the grid operator, who checks it."
     image: /guides/autolettura-gas/step3.svg
   - title: "Send the reading to your supplier."
     text: "Not to the distributor. Use your supplier's app, website, free number or SMS. Send only the digits before the decimal point."
     image: /guides/autolettura-gas/step4.svg
 tip: "Take a photo of the meter on the day you read it. It is proof if the bill looks wrong."
 warning: "Is the meter a smart meter? It usually reads itself. Check if the bill says 'actual reading'."
-proBox: "Read only. Do not open the meter, touch the valves or remove any covers. Broken seal or a blank display? Do not open it. If you smell gas, open the windows, do not use switches and leave. Call your gas distributor's emergency line (the number is on your bill). If you cannot find it, call 112 from outside."
+proBox: "Read only. Do not open the meter, touch the valves or remove any covers. Broken seal or a blank display? Do not open it. If you smell gas, open the windows, do not use switches and leave. Call your gas distributor's emergency line: it is free and open 24 hours a day, and the number is on your bill. If you cannot find it, call 112 from outside."
 noProBox: "Call your supplier if the display shows no digits or if the reading does not match the bill. Call the gas emergency line if you smell gas."
 bridge: "You keep the bills in order. Mama covers the surprises at home: water, fire, weather. From €9.90 a month."
 softBridge: "Mama insures your home from €9.90 a month: water damage, fire and weather."
