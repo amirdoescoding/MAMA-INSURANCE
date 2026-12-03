@@ -15,7 +15,7 @@ heroCredit: TODO source and licence
 tools: [Il piano di emergenza del tuo Comune, Una busta impermeabile per documenti e medicine, Una torcia e una radio a pile]
 steps:
   - title: "Controlla il rischio e le allerte."
-    text: "Chiedi al tuo Comune il piano di emergenza: dice quali zone si allagano e dove andare. Le allerte meteo hanno tre colori: giallo, arancione e rosso. Il rosso è il più grave."
+    text: "Chiedi al tuo Comune il piano di emergenza: dice quali zone si allagano e dove andare. Le allerte meteo hanno quattro colori: verde, giallo, arancione e rosso. Verde vuol dire nessun fenomeno importante previsto. Il rosso è il più grave."
     image: /guides/alluvione/step1.svg
   - title: "Metti documenti e medicine in alto."
     text: "Tieni in una busta impermeabile copie dei documenti, le medicine e i numeri utili. Mettila al piano alto, lontano dall'acqua."
