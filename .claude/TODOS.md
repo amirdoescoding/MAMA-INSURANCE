@@ -50,9 +50,9 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [x] Privacy page (no cookie banner needed: Umami is cookieless)
 - [x] **UI polish round 1** (2026-12-03): critique 22/36, search, home chips + photo tiles, desktop guide steps,
   small fixes. Log `.logs/2026-12/03/ui-polish-1.md`
-- [ ] **After "Sì" moment** (mockup first): Mia thank-you line before the pitch, "Iscrivimi" in ink outline, tick on
+- [x] **After "Sì" moment** (2026-12-03, mockup approved): Mia thank-you line before the pitch, "Iscrivimi" in ink outline, tick on
   the chosen answer
-- [ ] **Fonts on slow 3G:** self-host or subset Playpen (62 KB for a few words), drop the render-blocking Google CSS
+- [x] **Fonts on slow 3G** (2026-12-03): self-hosted, Playpen subset, page CSS inlined. Re-measure on the Vercel preview
 - [ ] 768 px Mia stage looks thin; Mia cutout halo
 - [ ] **UI/UX polish pass, rest** (mockup first): step drawing quality (Remotion pipeline); sticky "Cosa ti serve"
   only once guides reach 6+ steps; re-run `impeccable` critique to compare with 22/36

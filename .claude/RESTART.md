@@ -1,5 +1,9 @@
 # Restart
 
+**Latest (2026-12-03, branch `feat/fonts-after-yes`):** fonts self-hosted + page CSS inlined (slow-3G cold FCP
+~4.9 → ~2.4 s, local), after-"Sì" moment built from the approved mockup. Log: `.logs/2026-12/03/fonts-after-yes.md`.
+Next: re-measure 3G on the PR preview, then primary-source checks; 768 Mia stage.
+
 **Latest (2026-12-03, branch `feat/ui-polish-1`):** UI polish round 1. Logo sharp on retina, critique 22/36,
 small fixes, then search (any-word ranked, empty state, keyboard), home (6 D2 chips, photo tiles, Mia after categories
 on phones) and desktop guide (drawing beside step) built from approved mockups. Log: `.logs/2026-12/03/ui-polish-1.md`.
