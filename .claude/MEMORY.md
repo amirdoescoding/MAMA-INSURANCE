@@ -54,3 +54,6 @@
 - 2026-12-03: home uses the two-column layout (Mia left, search right) from 768 px, not 1024 (mockup
   `assets/mamawiki/mockups/mia-768/`, option A). Mia cutout re-cut (old one had a baked 4 to 5 px outline).
   `.mia-img` needs `max-width: none` or the global img rule squashes her.
+- 2026-12-03: MamaWiki brief written (`docs/memos/mamawiki-brief.md`). As built = D3 model A (≈220 policies at M6);
+  model B (policyholder extras) needed for ≈600. Launch guides target ≈3.0M searches/yr (not the 9.23M total). Video-heavy
+  mix needs ≈300k users for 90k activated. Budget envelope assumes IVA not recoverable (≈€113k incl. IVA).
