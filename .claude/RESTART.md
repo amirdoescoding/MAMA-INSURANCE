@@ -1,5 +1,9 @@
 # Restart
 
+**Latest (2026-12-03, branch `docs/mamawiki-brief`):** full MamaWiki brief (concept, D1 to D3 evidence, brand fit,
+costs, 16 risks with answers) in `docs/memos/mamawiki-brief.md` + `.pdf`. Key finding: as built MamaWiki is D3 model A
+(~220 policies at M6), not B (~600): the freemium line decides it. Next: decide freemium line, then marketing plan.
+
 **Latest (2026-12-03, branch `feat/mia-stage-768`):** Mia cutout re-cut (halo gone), home goes two-column from 768
 (approved option A), Mia squash at 768 fixed. Log: `.logs/2026-12/03/mia-stage-768.md`. Next: re-measure 3G on the
 PR preview, then analysis D1 to D3 and the marketing plan.

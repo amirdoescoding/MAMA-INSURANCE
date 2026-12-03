@@ -11,7 +11,7 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [ ] ≥8 tool ideas scored in one table (memo version)
 
 ## Open decisions
-- [ ] **Freemium line:** what policyholders unlock (e.g. "Chiedi a Mama" chat with an expert, saved guides + seasonal reminders). The case asks for it explicitly
+- [ ] **Freemium line (top priority, see brief §8 to 9: model A ≈220 vs model B ≈600 policies at M6):** what policyholders unlock (e.g. "Chiedi a Mama" chat with an expert, saved guides + seasonal reminders). The case asks for it explicitly
 - [ ] Domain name + hosting (own domain, free plan)
 - [ ] Illustration pipeline for step pictures (AI-generated in brand palette vs photos)
 
@@ -80,6 +80,7 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [ ] Brand: CTA too early feels like a trap. Keep it after "Hai risolto?"
 
 ## Deliverables
+- [x] MamaWiki brief, internal reference (`docs/memos/mamawiki-brief.md` + `.pdf`), 2026-12-03
 - [ ] Strategy memo (4 pages)
 - [ ] Marketing plan
 - [ ] 10-min pitch with live demo
