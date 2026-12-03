@@ -54,7 +54,7 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
 - [x] **After "Sì" moment** (2026-12-03, mockup approved): Mia thank-you line before the pitch, "Iscrivimi" in ink outline, tick on
   the chosen answer
 - [x] **Fonts on slow 3G** (2026-12-03): self-hosted, Playpen subset, page CSS inlined. Re-measure on the Vercel preview
-- [ ] 768 px Mia stage looks thin; Mia cutout halo
+- [x] 768 px Mia stage (two columns from 768, mockup option A) and Mia cutout halo (re-cut), 2026-12-03
 - [ ] **UI/UX polish pass, rest** (mockup first): step drawing quality (Remotion pipeline); sticky "Cosa ti serve"
   only once guides reach 6+ steps; re-run `impeccable` critique to compare with 22/36
 - [ ] Browser test protocol (5 widths, touch, 3G, before/after screenshots) on every UI PR

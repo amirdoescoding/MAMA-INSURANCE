@@ -1,7 +1,8 @@
 ---
 /**
  * HomeView: the home page in one language. Phone: title, search, 6 popular chips, categories, Mia (polish round 1).
- * Desktop: Mia on the left looking up at the title and search on the right (mockup Home B desktop).
+ * Tablet and desktop (768+): Mia on the left looking up at the title and search on the right (mockup Home B desktop,
+ * mia-768 option A).
  */
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -46,7 +47,7 @@ const jsonLd = [org(site), { '@type': 'WebSite', name: 'MamaWiki', url: new URL(
     <figure class="mia">
       <div class="stage">
         <img src={mamaM.src} alt="" aria-hidden="true" class="m" />
-        <Image src={mia} alt="Mia" widths={[320, 640]} sizes="(min-width: 1024px) 420px, 280px" class="mia-img" loading="eager" />
+        <Image src={mia} alt="Mia" widths={[320, 640]} sizes="(min-width: 1024px) 460px, (min-width: 768px) 340px, 300px" class="mia-img" loading="eager" />
       </div>
       <figcaption><strong>{t.miaHi}</strong> {t.miaSub}</figcaption>
     </figure>
@@ -106,6 +107,7 @@ const jsonLd = [org(site), { '@type': 'WebSite', name: 'MamaWiki', url: new URL(
     bottom: 0;
     left: 50%;
     width: auto;
+    max-width: none;
     height: 320px;
     transform: translateX(-50%);
   }
@@ -115,11 +117,19 @@ const jsonLd = [org(site), { '@type': 'WebSite', name: 'MamaWiki', url: new URL(
 
   .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 
-  @media (min-width: 1024px) {
-    .home { grid-template-columns: 460px minmax(0, 1fr); column-gap: var(--space-7); row-gap: var(--space-7); align-items: center; }
+  /* Tablet: the desktop layout with a narrower Mia column, categories stay 2 columns (mockup mia-768, option A). */
+  @media (min-width: 768px) {
+    .home { grid-template-columns: 300px minmax(0, 1fr); column-gap: var(--space-6); row-gap: var(--space-7); align-items: center; }
     .mia { order: 0; grid-column: 1; grid-row: 1; }
     .intro { grid-column: 2; grid-row: 1; }
     .cats { grid-column: 1 / -1; }
+    .stage { height: 400px; }
+    .m { width: 470px; left: -50px; top: -150px; }
+    .mia-img { height: 370px; }
+  }
+
+  @media (min-width: 1024px) {
+    .home { grid-template-columns: 460px minmax(0, 1fr); column-gap: var(--space-7); }
     .stage { height: 540px; }
     .m { width: 620px; left: -60px; top: -200px; }
     .mia-img { left: 40px; height: 500px; transform: none; }

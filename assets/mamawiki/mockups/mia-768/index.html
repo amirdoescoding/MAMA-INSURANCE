@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MamaWiki: Mia at 768 px</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playpen+Sans:wght@800&display=swap">
+<style>
+/* VOICE: calm review board, Mama tone
+   IDEA: a designer's pin-up wall: real screens, current vs proposed
+   PICTURE: the mock rendered on the real built site
+   COLOUR and TYPE: brand white, ink, one orange; DM Sans + Playpen Sans for the second title line
+   LAYOUT: one row per width, screens side by side, notes beside them */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#181614);--ink:light-dark(#212121,#f2eee9);--muted:light-dark(#5e5e5e,#b9b2aa);--cream:light-dark(#fcf7f1,#24201c);--orange:#d73e17}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1,h2{margin:0;font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,52px)}h2{font-size:clamp(26px,3vw,38px)}
+.hand{display:block;font-family:'Playpen Sans','DM Sans',sans-serif;font-weight:800;color:var(--orange)}
+.lead{max-width:62ch;color:var(--muted);font-size:18px;margin:16px 0 0}
+section{border-top:1px solid light-dark(#ece7e1,#332e29)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:40px;margin-top:28px;align-items:start}
+.shots{display:flex;gap:20px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+figure{margin:0;flex:none;scroll-snap-align:start}
+figure img{display:block;border-radius:15px;box-shadow:0 4px 10px rgb(0 0 0/.15);background:#fff}
+.ph img{width:300px}.dk img{width:min(720px,80vw)}
+figcaption{margin-top:10px;font-size:14px;color:var(--muted)}figcaption b{color:var(--ink)}
+.notes{background:var(--cream);border-radius:20px;padding:20px 22px}
+.notes h3{margin:0 0 8px;font-size:17px}.notes ul{margin:0;padding-left:18px}.notes li{margin:6px 0}
+.notes p{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.ph img{width:260px}.tb img{width:384px}
+.zoom img{width:min(760px,90vw)}
+figure{width:min-content}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Mia at 768 px<span class="hand">give her a job on tablets</span></h1>
+  <p class="lead">Mocked on the real local build of the home page. Pick A or B for tablets (768 to 1023 px). Phones (under 768) and desktop (1024 and up) stay as they are. The halo fix below is already applied to the build.</p>
+</header>
+
+<section class="band">
+  <h2>Tablet<span class="hand">768 px</span></h2>
+  <div class="grid">
+    <div class="shots">
+      <figure class="tb"><img src="now-768.png" alt="Current home at 768 px"><figcaption><b>Today.</b> Phone layout stretched. Mia is a wide strip under the categories, half the stage is empty cream, and she looks up at nothing.</figcaption></figure>
+      <figure class="tb"><img src="a-768.png" alt="Option A at 768 px"><figcaption><b>A (recommended).</b> The desktop layout starts at 768: Mia on the left looks up at the title and search. Categories stay 2 columns below.</figcaption></figure>
+      <figure class="tb"><img src="b-768.png" alt="Option B at 768 px"><figcaption><b>B.</b> Phone order kept. Mia becomes a card with her photo beside a bigger caption, at the end of the page.</figcaption></figure>
+    </div>
+    <div class="notes">
+      <h3>Trade-offs</h3>
+      <ul>
+        <li><b>A</b> reuses the approved Home B desktop idea. Search stays above the fold, and Mia is the first thing you see. One media query, no new markup.</li>
+        <li><b>B</b> keeps search full width and categories higher. Mia is still a footer, so most people at 768 won't scroll to her.</li>
+        <li>Both use the same tokens and the same image. No new motion.</li>
+      </ul>
+      <p>For reference, the phone (390) keeps categories before Mia: <a href="now-390.png">now-390.png</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Cutout halo<span class="hand">fixed</span></h2>
+  <div class="grid">
+    <div class="shots">
+      <figure class="zoom"><img src="halo-zoom.png" alt="Hair edge zoomed 3 times: before on the left, after on the right, on cream and on orange"><figcaption><b>Left: before. Right: after.</b> Top on cream, bottom on brand orange, zoomed 3×. The grey and white outline baked into the old cutout is gone.</figcaption></figure>
+      <figure class="tb"><img src="new-cut-1024.png" alt="Home at 1024 px with the new cutout"><figcaption><b>1024 px</b> with the new cutout on the orange m.</figcaption></figure>
+    </div>
+    <div class="notes">
+      <h3>How</h3>
+      <ul>
+        <li>Alpha shrunk by 6 px and softened by 1 px. Stray specks by the right shoulder removed.</li>
+        <li>Same file, same size (640 × 699). No new tool or dependency.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</body>
+</html>
