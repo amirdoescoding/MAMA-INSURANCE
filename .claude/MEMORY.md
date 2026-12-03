@@ -51,3 +51,6 @@
 - 2026-12-03: primary-source checks done (`docs/mamawiki/research/primary-source-checks-2026-12-03.md`). Alert
   scale = 4 colours. Condo split follows art. 9 L. 392/1978 (services, "salvo patto contrario"). Never claim
   "no legal deadline" for burglary reports. Do not cite Cass. SU 9449/2016. DPR 74/2013 still in force.
+- 2026-12-03: home uses the two-column layout (Mia left, search right) from 768 px, not 1024 (mockup
+  `assets/mamawiki/mockups/mia-768/`, option A). Mia cutout re-cut (old one had a baked 4 to 5 px outline).
+  `.mia-img` needs `max-width: none` or the global img rule squashes her.

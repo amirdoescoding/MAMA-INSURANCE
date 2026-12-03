@@ -1,5 +1,9 @@
 # Restart
 
+**Latest (2026-12-03, branch `feat/mia-stage-768`):** Mia cutout re-cut (halo gone), home goes two-column from 768
+(approved option A), Mia squash at 768 fixed. Log: `.logs/2026-12/03/mia-stage-768.md`. Next: re-measure 3G on the
+PR preview, then analysis D1 to D3 and the marketing plan.
+
 **Latest (2026-12-03, branch `feat/primary-source-checks`):** 12 open guide claims checked on primary sources,
 fixes in IT + EN (alert colours, condo split, pre-denuncia pilot, voltura timing, gas line, autolettura). Log:
 `.logs/2026-12/03/primary-source-checks.md`. Next: re-measure 3G on a preview, 768 px Mia stage (mockup first),
