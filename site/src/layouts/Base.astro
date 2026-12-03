@@ -5,7 +5,7 @@
  * Pass `jsonLd` (nodes from src/lib/jsonld.ts or inline) to emit one schema.org @graph. Canonical is set here.
  */
 import '../styles/global.css';
-import { Image } from 'astro:assets';
+import { Image, Font } from 'astro:assets';
 import logo from '../assets/mamawiki-logo-orange.png';
 import { ui, routes, type Lang } from '../i18n/ui';
 
@@ -36,12 +36,8 @@ const umamiId = import.meta.env.PUBLIC_UMAMI_ID as string | undefined;
     <link rel="alternate" hreflang={other} href={new URL(altUrl, Astro.site)} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })} />}
     {umamiId && <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id={umamiId}></script>}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playpen+Sans:wght@800&display=swap"
-    />
+    <Font cssVariable="--font-dm-sans" />
+    <Font cssVariable="--font-playpen" />
   </head>
   <body>
     <header class="wrap hdr">
