@@ -15,7 +15,7 @@ heroCredit: TODO source and licence
 tools: [Your town's emergency plan, A waterproof bag for documents and medicines, A torch and a battery radio]
 steps:
   - title: "Check the risk and the alerts."
-    text: "Ask your town for its emergency plan: it says which areas flood and where to go. Weather alerts have three colours: yellow, orange and red. Red is the most serious."
+    text: "Ask your town for its emergency plan: it says which areas flood and where to go. Weather alerts have four colours: green, yellow, orange and red. Green means nothing significant is expected. Red is the most serious."
     image: /guides/alluvione/step1.svg
   - title: "Keep documents and medicines up high."
     text: "Keep copies of your documents, your medicines and useful numbers in a waterproof bag. Put it on an upper floor, away from water."

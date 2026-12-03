@@ -24,7 +24,7 @@ steps:
     text: "Write down the items, your best estimate of their value and the serial numbers. Find photos, receipts and invoices. If your ID, driving licence or passport was stolen, list it in the same report. You need the list for the report and for your policy."
     image: /guides/dopo-furto/step3.svg
   - title: "Report the theft."
-    text: "Go as soon as you can: the law sets no deadline for a home burglary. Usually you need to go in person, to a Carabinieri station or a Polizia di Stato police station. In some areas you can start the report online and sign it within 48 hours at the police station. Check denunceonline.poliziadistato.it. Bring your list and ask for a copy of the report."
+    text: "Go as soon as you can. Usually you need to go in person, to a Carabinieri station or a Polizia di Stato police station. In a few areas, for now some in Lazio, you can start the report online and confirm it in person within 48 hours, by appointment. Check denunceonline.poliziadistato.it. Bring your list and ask for a copy of the report."
     image: /guides/dopo-furto/step4.svg
   - title: "Block cards, SIM and passwords."
     text: "Call your bank to block the cards and your mobile operator for the SIM. If your SPID or CIE was stolen, block it. If a phone or computer was stolen, change your email and bank passwords."

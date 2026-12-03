@@ -24,7 +24,7 @@ steps:
     text: "Per ogni spesa: importo, per i tuoi millesimi, diviso 1.000. Esempio: 2.000 € con 50 millesimi fanno 100 €."
     image: /guides/spese-condominiali/step3.svg
   - title: "Separa le spese ordinarie dalle straordinarie."
-    text: "Ordinarie: pulizie, luce delle scale, manutenzione di routine. Straordinarie: lavori grossi, come il tetto o la facciata. Di solito l'inquilino paga le ordinarie e il proprietario le straordinarie. Controlla il contratto di affitto."
+    text: "Ordinarie: pulizie, luce delle scale, manutenzione di routine. Straordinarie: lavori grossi, come il tetto o la facciata. Per legge l'inquilino paga i servizi comuni di tutti i giorni: pulizie, luce delle scale, ascensore, riscaldamento, acqua. Di solito il proprietario paga i lavori grossi. Il contratto può cambiare questa divisione: controllalo. Puoi chiedere il dettaglio delle spese e vedere i documenti."
     image: /guides/spese-condominiali/step4.svg
   - title: "Confronta con l'anno prima e chiedi i giustificativi."
     text: "Un salto grande da un anno all'altro va chiarito. Di solito puoi chiedere di vedere i giustificativi, cioè le fatture e le ricevute, dall'amministratore."

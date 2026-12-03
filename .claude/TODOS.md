@@ -40,7 +40,8 @@ Chosen tool: **MamaWiki** (2026-12-02). One PR per session. Mockup with canvas-d
   scientific-literature-researcher (mould, chemicals, gas, leaks) fact-check every guide claim. Reports go in
   `docs/mamawiki/research/`, then one PR applies the fixes
 - [x] Autolettura gas: general bridge added (Casa plan from €9.90/month), 2026-12-02
-- [ ] **Primary-source checks** left from the reviews and batch 2: see `.logs/2026-12/03/guides-batch-2.md`
+- [x] **Primary-source checks** (2026-12-03): table in `docs/mamawiki/research/primary-source-checks-2026-12-03.md`
+- [ ] Recheck after 1 Jan 2027: art. 9 L. 392/1978 (condo split); read D.Lgs. 192/2005 Allegato A (boiler responsabile)
 - [x] Hero photos for the 4 new guides (2026-12-03, credits TODO)
 - [ ] Step drawings are simple placeholders: review/upgrade (Remotion pipeline)
 - [ ] Hero photo credit: source and licence for `muffa-bagno-hero.png` (`heroCredit` says TODO)

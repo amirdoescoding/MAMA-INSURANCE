@@ -24,7 +24,7 @@ steps:
     text: "For each cost: amount, times your millesimi, divided by 1,000. Example: 2,000 € with 50 millesimi makes 100 €."
     image: /guides/spese-condominiali/step3.svg
   - title: "Split routine costs from major works."
-    text: "Routine costs: cleaning, stair lights, everyday upkeep. Major works: big jobs like the roof or the facade. Usually the tenant pays the routine costs and the owner pays the major works. Check your lease."
+    text: "Routine costs: cleaning, stair lights, everyday upkeep. Major works: big jobs like the roof or the facade. By law the tenant pays for everyday shared services: cleaning, stair lights, lift, heating, water. The owner usually pays for major works. Your lease can change this split: check it. You can ask for a breakdown of the costs and see the documents."
     image: /guides/spese-condominiali/step4.svg
   - title: "Compare with last year and ask for the receipts."
     text: "A big jump from one year to the next needs an explanation. Usually you can ask the administrator to see the receipts and invoices behind each cost."

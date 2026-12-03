@@ -24,7 +24,7 @@ steps:
     text: "Scrivi gli oggetti, il valore più preciso che puoi e i numeri di serie. Cerca foto, scontrini e fatture. Se ti hanno rubato documenti (carta d'identità, patente, passaporto), segnalali nella stessa denuncia. Ti servono per la denuncia e per la polizza."
     image: /guides/dopo-furto/step3.svg
   - title: "Fai la denuncia."
-    text: "Vai il prima possibile: per un furto in casa la legge non fissa una scadenza. Di solito devi andarci di persona, in una stazione dei Carabinieri o in un commissariato di Polizia di Stato. In alcune zone puoi iniziare la denuncia online e firmarla entro 48 ore in questura. Controlla su denunceonline.poliziadistato.it. Porta la lista e chiedi una copia della denuncia."
+    text: "Vai il prima possibile. Di solito devi andarci di persona, in una stazione dei Carabinieri o in un commissariato di Polizia di Stato. In poche zone, per ora alcune del Lazio, puoi iniziare la denuncia online e confermarla di persona entro 48 ore, su appuntamento. Controlla su denunceonline.poliziadistato.it. Porta la lista e chiedi una copia della denuncia."
     image: /guides/dopo-furto/step4.svg
   - title: "Blocca carte, SIM e password."
     text: "Chiama la banca per bloccare le carte e l'operatore per la SIM. Se hanno preso SPID o CIE, bloccali. Se ti hanno rubato un telefono o un computer, cambia le password di email e banca."

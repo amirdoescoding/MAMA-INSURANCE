@@ -48,3 +48,6 @@
 - 2026-12-03: fonts self-hosted via Astro Fonts API (no Google origin), DM Sans keeps `opsz`, no font preload (hurt
   FCP on slow 3G), page CSS inlined. Slow-3G cold FCP ~4.9 → ~2.4 s (local). After-"Sì" approved and built: Mia
   thank-you before the offer, tick on the pressed answer, "Iscrivimi" in ink (artifact 95464A777BFzu4Nfrsc3zg).
+- 2026-12-03: primary-source checks done (`docs/mamawiki/research/primary-source-checks-2026-12-03.md`). Alert
+  scale = 4 colours. Condo split follows art. 9 L. 392/1978 (services, "salvo patto contrario"). Never claim
+  "no legal deadline" for burglary reports. Do not cite Cass. SU 9449/2016. DPR 74/2013 still in force.
